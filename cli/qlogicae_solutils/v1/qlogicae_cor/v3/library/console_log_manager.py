@@ -22,8 +22,10 @@ def _allocate():
             "_logger",
             "_options",
         )
-
+        
         def __init__(self):
+            super().__init__()
+
             self.construct()
 
         @property

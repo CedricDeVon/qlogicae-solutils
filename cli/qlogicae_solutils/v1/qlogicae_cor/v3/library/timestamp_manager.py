@@ -20,6 +20,8 @@ def _allocate():
 
     class __TimestampManager(AbstractManager()):
         def __init__(self):
+            super().__init__()
+
             self.construct()
 
         def construct(self):

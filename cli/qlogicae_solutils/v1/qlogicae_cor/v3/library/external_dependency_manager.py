@@ -18,6 +18,8 @@ def _allocate():
         )
 
         def __init__(self):
+            super().__init__()
+
             self.construct()
 
         def __exit__(self, exc_type, exc_value, traceback):
@@ -118,6 +120,54 @@ def _allocate():
         def shutdown(self):
             self.clear_modules()
             return True
+
+        def import_entity(
+            self,
+            **kwargs,
+        ):
+            if not isinstance(kwargs, (dict)) or not kwargs:
+                raise TypeError("")
+
+            target_key = (
+                (kwargs.get("name", "") or "")
+                if "name" in kwargs
+                else (kwargs.get("path", "") or "")
+            )
+            if not isinstance(target_key, (str)):
+                raise TypeError("")
+
+            import_target = None
+            if target_key not in self._import_targets:
+                kwargs["is_pre_allocated"] = (
+                    self._is_pre_allocated
+                )
+
+                import_target = _ImportTarget(
+                    kwargs
+                )
+                if not import_target:
+                    raise TypeError("")
+
+                self._import_targets[target_key] = (
+                    import_target
+                )
+
+            else:
+                import_target = (
+                    self._import_targets[target_key]
+                )
+
+            import_target_allocate = (
+                getattr(
+                    import_target,
+                    "allocate",
+                    None
+                ) or None
+            )
+
+            return (
+                import_target_allocate
+            )
 
         def import_modules(
             self,

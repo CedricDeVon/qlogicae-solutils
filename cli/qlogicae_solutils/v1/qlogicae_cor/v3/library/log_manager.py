@@ -19,6 +19,8 @@ def _allocate():
 
     class __LogManager:
         def __init__(self):
+            super().__init__()
+
             self.construct()
 
         def __exit__(self, exc_type, exc_value, traceback):

@@ -15,6 +15,9 @@ def _allocate():
             "_data_manager",
         )
 
+        def __init__(self):
+            super().__init__()
+
         def base_construct(self, kwargs):
             if not isinstance(kwargs, (dict)):
                 raise TypeError("")

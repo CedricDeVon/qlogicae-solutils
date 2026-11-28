@@ -14,6 +14,8 @@ def _allocate():
 
     class __FilesystemTemplateManager(AbstractManager()):
         def __init__(self):
+            super().__init__()
+
             self.construct()
 
         def construct(self):

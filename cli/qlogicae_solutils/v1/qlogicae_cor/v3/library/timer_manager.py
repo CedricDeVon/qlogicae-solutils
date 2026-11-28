@@ -22,6 +22,8 @@ def _allocate():
         )
 
         def __init__(self):
+            super().__init__()
+
             self.construct()
 
         @property

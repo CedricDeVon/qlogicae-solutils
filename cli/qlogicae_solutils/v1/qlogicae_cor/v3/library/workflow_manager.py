@@ -10,7 +10,7 @@ _HardwareDataManager = None
 _WorkflowDataManager = None
 _ScriptProcessManager = None
 _ScriptProcessDelayManager = None
-
+_FilesystemNavigationManager = None
 
 def _allocate():
     global _allocate
@@ -20,6 +20,8 @@ def _allocate():
 
     class __WorkflowManager(AbstractManager()):
         def __init__(self):
+            super().__init__()
+
             self.construct()
 
         def construct(self):
@@ -33,6 +35,7 @@ def _allocate():
                 global _WorkflowDataManager
                 global _ScriptProcessManager
                 global _ScriptProcessDelayManager
+                global _FilesystemNavigationManager
 
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
@@ -82,6 +85,15 @@ def _allocate():
                             is_member_callable=True,
                         )
                 )
+                _FilesystemNavigationManager = (
+                    _ExternalDependencyManager()
+                        .read_singleton()
+                        .import_module(                    
+                            path="qlogicae_cor.v3.library.filesystem_navigation_manager",
+                            member="FilesystemNavigationManager",
+                            is_member_callable=True,
+                        )
+                )
 
             return True
 
@@ -123,6 +135,11 @@ def _allocate():
 
             command_data_manager = (
                 _CommandDataManager()
+                    .read_singleton()
+            )
+
+            filesystem_navigation_manager = (
+                _FilesystemNavigationManager()
                     .read_singleton()
             )
 
@@ -208,6 +225,17 @@ def _allocate():
                 if not workflow_selection_jobs:
                     return True
 
+                workflow_selection_filesystem_path = (
+                    workflow_data_manager
+                        .read_property(
+                            workflow_selection,
+                            "filesystem_path"
+                        )
+                )
+                filesystem_navigation_manager.navigate(
+                    workflow_selection_filesystem_path
+                )
+
                 workflow_selection_is_failure_optional = (
                     workflow_data_manager
                         .read_property(
@@ -278,13 +306,13 @@ def _allocate():
                             workflow_selection_job_platforms_excluded and
                             current_platform in workflow_selection_job_platforms_excluded
                         ): 
-                            return True
+                            continue
 
                         if (
                             workflow_selection_job_platforms_included and
                             current_platform not in workflow_selection_job_platforms_included
                         ): 
-                            return True
+                            continue
 
                     workflow_selection_job_run = (
                         workflow_data_manager
@@ -296,6 +324,10 @@ def _allocate():
                     if not workflow_selection_job_run:
                         continue
                                     
+                    filesystem_navigation_manager.navigate(
+                        workflow_selection_filesystem_path
+                    )
+
                     workflow_selection_job_is_failure_optional = (
                         workflow_data_manager
                             .read_property(
@@ -405,8 +437,8 @@ def _allocate():
 
                         script_process_result = (
                             script_process_manager.execute_command(
-                                workflow_selection_job_run.
-                                workflow_selection_job_process
+                                workflow_selection_job_run
+                                    .workflow_selection_job_process
                             )
                         )
 

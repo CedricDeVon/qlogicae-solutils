@@ -12,8 +12,10 @@ def _allocate():
 
     from .abstract_manager import AbstractManager
 
-    class __DebugManager(AbstractManager()):
+    class __DebugManager(AbstractManager()):        
         def __init__(self):
+            super().__init__()
+
             self.construct()
 
         def construct(self):

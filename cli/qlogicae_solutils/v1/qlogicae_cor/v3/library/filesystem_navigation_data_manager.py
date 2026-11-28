@@ -1,9 +1,9 @@
 __all__ = (
-    "ConsoleNavigationDataManager",
+    "FilesystemNavigationDataManager",
 )
 
 _ExternalDependencyManager = None
-_ConsoleNavigationDataManager = None
+_FilesystemNavigationDataManager = None
 
 _os = None
 _pathlib = None
@@ -11,16 +11,16 @@ _pathlib = None
 
 def _allocate():
     global _allocate
-    global _ConsoleNavigationDataManager
+    global _FilesystemNavigationDataManager
 
     from .base_data_manager import (
         BaseDataManager
     )
 
-    class __ConsoleNavigationDataManager(BaseDataManager()):
+    class __FilesystemNavigationDataManager(BaseDataManager()):
         def __init__(self):
             super().__init__({
-                "sub_root_key_path": "console_navigation"
+                "sub_root_key_path": "filesystem_navigation"
             })
 
             self.construct()
@@ -143,12 +143,12 @@ def _allocate():
             )
 
 
-    _ConsoleNavigationDataManager = __ConsoleNavigationDataManager
+    _FilesystemNavigationDataManager = __FilesystemNavigationDataManager
     _allocate = lambda: None
 
 
-def ConsoleNavigationDataManager():
-    if _ConsoleNavigationDataManager is None:
+def FilesystemNavigationDataManager():
+    if _FilesystemNavigationDataManager is None:
         _allocate()
 
-    return _ConsoleNavigationDataManager
+    return _FilesystemNavigationDataManager

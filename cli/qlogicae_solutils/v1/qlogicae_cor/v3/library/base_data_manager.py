@@ -21,6 +21,8 @@ def _allocate():
         )
 
         def __init__(self, kwargs):
+            super().__init__()
+
             self.base_construct(kwargs)
 
         @property

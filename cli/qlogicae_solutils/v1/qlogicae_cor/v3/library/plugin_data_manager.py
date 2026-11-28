@@ -21,6 +21,8 @@ def _allocate():
             "_plugin_items",
         )
         def __init__(self):
+            super().__init__()
+
             self.construct()
 
         def read_plugin_items(self):

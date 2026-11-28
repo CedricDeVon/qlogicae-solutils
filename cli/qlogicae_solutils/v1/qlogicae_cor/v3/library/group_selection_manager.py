@@ -11,6 +11,9 @@ def _allocate():
     from .abstract_manager import AbstractManager
 
     class __GroupSelectionManager(AbstractManager()):
+        def __init__(self):
+            super().__init__()
+
         def flatten_group(
             self,
             target,

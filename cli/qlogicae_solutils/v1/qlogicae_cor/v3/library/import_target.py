@@ -29,7 +29,7 @@ def _allocate():
             "_is_member_callable",
         )
 
-        def __init__(self, kwargs):
+        def __init__(self, kwargs):            
             self.construct(kwargs)
 
         def __enter__(self):

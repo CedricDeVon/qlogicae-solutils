@@ -4,7 +4,7 @@ __all__ = (
 
 _WorkflowDataManager = None
 _ExternalDependencyManager = None
-
+_FilesystemNavigationDataManager = None
 
 def _allocate():
     global _allocate
@@ -19,6 +19,31 @@ def _allocate():
             super().__init__({
                 "sub_root_key_path": "workflow"
             })
+
+            self.construct()
+
+        def construct(self):
+            global _ExternalDependencyManager
+
+            if not _ExternalDependencyManager:
+                from .external_dependency_manager import ExternalDependencyManager
+
+                global _FilesystemNavigationDataManager
+                
+                _ExternalDependencyManager = (
+                    ExternalDependencyManager()
+                )
+                _FilesystemNavigationDataManager = (
+                    _ExternalDependencyManager()
+                        .read_singleton()
+                        .import_module(                    
+                            path="qlogicae_cor.v3.library.filesystem_navigation_data_manager",
+                            member="FilesystemNavigationDataManager",
+                            is_member_callable=True,
+                        )
+                )
+
+            return True
 
         def setup_plugin_data(self):
             return (
@@ -41,6 +66,7 @@ def _allocate():
                     return (
                         data.get("workflowp_mana", {}) or {}
                     )
+
 
                 case "is_enabled":
                     return (
@@ -85,6 +111,26 @@ def _allocate():
                 case "selection":
                     return (
                         data.get("selection", {}) or {}
+                    )
+
+                case "filesystem_path":
+                    data = (
+                        data.get(
+                            "filesystem_path",                            
+                        )
+                    )
+                    if not data:
+                        filesystem_navigation_data_manager = (
+                            _FilesystemNavigationDataManager()
+                                .read_singleton()
+                        )
+                        data = (
+                            filesystem_navigation_data_manager
+                                .read_current_executing_filesystem_path()
+                        )
+
+                    return (
+                        data
                     )
 
                 case "jobs":

@@ -1,23 +1,25 @@
 __all__ = (
-    "ConsoleNavigationManager",
+    "FilesystemNavigationManager",
 )
 
-_ConsoleNavigationManager = None
+_FilesystemNavigationManager = None
 _ExternalDependencyManager = None
 
 _os = None
 _pathlib = None
-_ConsoleNavigationDataManager = None
+_FilesystemNavigationDataManager = None
 
 
 def _allocate():
     global _allocate
-    global _ConsoleNavigationManager
+    global _FilesystemNavigationManager
 
     from .abstract_manager import AbstractManager
 
-    class __ConsoleNavigationManager(AbstractManager()):
+    class __FilesystemNavigationManager(AbstractManager()):        
         def __init__(self):
+            super().__init__()
+
             self.construct()
 
         def construct(self):
@@ -28,7 +30,7 @@ def _allocate():
                 
                 global _os
                 global _pathlib
-                global _ConsoleNavigationDataManager
+                global _FilesystemNavigationDataManager
 
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
@@ -44,10 +46,10 @@ def _allocate():
                         path="pathlib"
                     )
                 )
-                _ConsoleNavigationDataManager = (
+                _FilesystemNavigationDataManager = (
                     _ExternalDependencyManager().read_singleton().import_module(
-                        path="qlogicae_cor.v3.library.console_navigation_data_manager",
-                        member="ConsoleNavigationDataManager",
+                        path="qlogicae_cor.v3.library.filesystem_navigation_data_manager",
+                        member="FilesystemNavigationDataManager",
                         is_member_callable=True
                     )
                 )
@@ -58,14 +60,24 @@ def _allocate():
             if not isinstance(filesystem_path, (str, _pathlib().Path)):
                 raise TypeError("")
 
-            console_navigation_data_manager = (
-                _ConsoleNavigationDataManager()
+            filesystem_navigation_data_manager = (
+                _FilesystemNavigationDataManager()
                     .read_singleton()
             )
 
-            console_navigation_data_manager.write_previous_executing_filesystem_path(
-                console_navigation_data_manager
+            filesystem_current_executing_filesystem_path = (
+                filesystem_navigation_data_manager
                     .read_current_executing_filesystem_path()
+            )
+
+            if (
+                filesystem_path is
+                filesystem_current_executing_filesystem_path
+            ):
+                return True
+
+            filesystem_navigation_data_manager.write_previous_executing_filesystem_path(
+                filesystem_current_executing_filesystem_path
             )
 
             filesystem_path = (
@@ -75,7 +87,7 @@ def _allocate():
                     .resolve()
             )
 
-            console_navigation_data_manager.write_current_executing_filesystem_path(
+            filesystem_navigation_data_manager.write_current_executing_filesystem_path(
                 filesystem_path
             )
 
@@ -86,14 +98,14 @@ def _allocate():
             return True
 
 
-    _ConsoleNavigationManager = __ConsoleNavigationManager
+    _FilesystemNavigationManager = __FilesystemNavigationManager
     _allocate = lambda: None
 
 
-def ConsoleNavigationManager():
-    if _ConsoleNavigationManager is None:
+def FilesystemNavigationManager():
+    if _FilesystemNavigationManager is None:
         _allocate()
 
-    return _ConsoleNavigationManager
+    return _FilesystemNavigationManager
 
-# ConsoleNavigationManager().read_singleton()
+# FilesystemNavigationManager().read_singleton()
