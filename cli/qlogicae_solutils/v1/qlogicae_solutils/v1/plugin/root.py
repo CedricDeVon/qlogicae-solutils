@@ -1,5 +1,5 @@
 __all__ = (
-    "export"
+    "export_plugin"
 )
 
 
@@ -9,52 +9,56 @@ def _allocate():
     global _allocate
     global _data
 
+
     description = (
         "A local, OS-independent, CI/CD workflow execution tool for QLogicae projects"
     )
-    _data = {
-        "object_merge": {
-            "level": -1
-        },
-        "qlogicae": {
-            "solutils": {
-                "v1": {
-                    "company-name": "qlogicae",
-                    "project-name": "solutils",
-                    "brand-base-name": "qlogicae-solutils",
-                    "brand-source-name": "qlogicae_solutils",
-                    "project-description": description,
-                    "active-major-version-label": "v1",
-                    "current-version-label": "v1.0.0a1",
-                    "debug": {
-                        "is-enabled": True
-                    },
-                }
+
+    _data = (
+        {
+            "level": 1,
+            "qlogicae_cor_v3_build": {
+                "company_name": "qlogicae",
+                "project_name": "solutils",
+                "brand_base_name": "qlogicae-solutils",
+                "brand_source_name": "qlogicae_solutils",
+                "project_description": (
+                    description
+                ),
+                "current_version_label": "v1.0.0a1",
+                "current_active_major_version_label": "v1",
             },
-            "cliq": {
-                "v1": {
-                    "command": {
-                        "options": {
-                            "kwargs": {
-                                "prog": (
-                                    "qlogicae-solutils"
-                                ),
-                                "description": (
-                                    description
-                                )
-                            },
-                            "commands": [],
-                        },
+        },
+        {
+            "level": 1,
+            "qlogicae_cor_v3_text_encoding": {
+                "selected_encoding_type": "uft-8",
+            },
+        },
+        {
+            "level": 1,
+            "qlogicae_cor_v3_command": {
+                "is_parser_enabled": True,
+                "parser_options": {
+                    "kwargs": {
+                        "prog": (
+                            "qlogicae-solutils"
+                        ),
+                        "description": (
+                            description
+                        )
                     },
-                }
+                    "commands": [],
+                },
             }
         }
-    }
+    )
+    
 
     _allocate = lambda: None
 
 
-def export():
+def export_plugin():
     if not _data:
         _allocate()
 

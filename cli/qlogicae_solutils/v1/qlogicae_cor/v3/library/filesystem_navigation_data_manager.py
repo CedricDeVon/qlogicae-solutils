@@ -64,9 +64,12 @@ def _allocate():
                             _pathlib().Path.cwd().resolve()
                         ),
                         "original_executing_script_filesystem_path": (
-                            _pathlib().Path(__file__).resolve()
+                            _pathlib().Path(__file__).parent.resolve()
                         ),
-                    }         
+                        "entry_executing_script_filesystem_path": (
+                            _pathlib().Path(__file__).parent.parent.parent.parent.resolve()
+                        ),
+                    }
                 })
             )
 
@@ -95,7 +98,14 @@ def _allocate():
             return (
                 self.read_one_data(
                     ("original_executing_script_filesystem_path",),
-                ) or _pathlib().Path(__file__).resolve()
+                ) or _pathlib().Path(__file__).parent.resolve()
+            )
+
+        def read_entry_executing_script_filesystem_path(self):
+            return (
+                self.read_one_data(
+                    ("entry_executing_script_filesystem_path",),
+                ) or _pathlib().Path(__file__).parent.parent.parent.parent.resolve()
             )
 
         def write_original_executing_filesystem_path(self, value):
@@ -138,6 +148,17 @@ def _allocate():
             return (
                 self.write_one_data(
                     ("original_executing_script_filesystem_path",),
+                    value,
+                )
+            )
+
+        def write_entry_executing_script_filesystem_path(self, value):
+            if not isinstance(value, (str, _pathlib().Path,)):
+                raise TypeError("")
+
+            return (
+                self.write_one_data(
+                    ("entry_executing_script_filesystem_path",),
                     value,
                 )
             )

@@ -70,9 +70,7 @@ def _allocate():
 
             folder_paths = tuple(
                 dict.fromkeys(
-                    (
-                        _pathlib().Path.cwd() / path
-                    ).resolve()
+                    _pathlib().Path(path)
                     for path in target_filesystem_paths
                 )
             )
@@ -83,6 +81,7 @@ def _allocate():
             for folder_path in folder_paths:
                 if not folder_path.is_dir():
                     continue
+
 
                 file_paths = (
                     folder_path.rglob("*.py")

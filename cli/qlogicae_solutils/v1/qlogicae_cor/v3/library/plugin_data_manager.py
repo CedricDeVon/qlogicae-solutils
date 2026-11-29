@@ -183,6 +183,7 @@ def _allocate():
                             is_recursive
                         )
                 )
+                
 
             plugin_items = (
                 internal_objects +
@@ -190,11 +191,36 @@ def _allocate():
                 external_objects +
                 external_modules
             )
-            if is_export_call_enabled:
-                plugin_items = [
-                    (plugin_item, self.export_plugin(plugin_item),)
-                    for plugin_item in plugin_items
-                ]
+            if is_export_call_enabled:                
+                temporary_plugin_items = []
+                for plugin_item in plugin_items:
+                    if not isinstance(plugin_item, (object)):
+                        raise TypeError("")
+
+                    export_plugin_data_values = (
+                        self.export_plugin(plugin_item)
+                    )
+                    if isinstance(export_plugin_data_values, (tuple, list)):
+                        for export_plugin_data_value in export_plugin_data_values:
+                            if not isinstance(
+                                export_plugin_data_value,
+                                (dict)
+                            ):
+                                raise TypeError("")
+
+                            temporary_plugin_items.append(
+                                (plugin_item, export_plugin_data_value,)
+                            )
+
+                    else:
+                        temporary_plugin_items.append(
+                            (plugin_item, export_plugin_data_values,)
+                        )
+
+                plugin_items = (
+                    temporary_plugin_items
+                )
+                
             else:
                 plugin_items = [
                     (plugin_item, {},)
@@ -495,7 +521,7 @@ def _allocate():
                 
                 result = (
                     plugin_method()
-                )
+                )                
 
             return (
                 result
