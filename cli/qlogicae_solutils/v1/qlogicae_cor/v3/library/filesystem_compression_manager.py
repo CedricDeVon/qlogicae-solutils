@@ -80,22 +80,27 @@ def _allocate():
 
         def extract_path(
             self,
-            archive_path,
-            destination_path,
-            overwrite=False,
+            kwargs,            
         ):
-            if not isinstance(archive_path, (str, _pathlib().Path)):
+            if not isinstance(kwargs, (dict)) or not kwargs:
                 raise TypeError("")
 
-            if not isinstance(destination_path, (str, _pathlib().Path)):
-                raise TypeError("")
+            input_filesystem_path = kwargs.get(
+                "input_filesystem_path",
+                (),
+            )
+            output_filesystem_path = kwargs.get(
+                "output_filesystem_path",
+                (),
+            )
+            is_overwrite_enabled = kwargs.get(
+                "is_overwrite_enabled",
+                False,
+            )
 
-            if not isinstance(overwrite, (bool)):
-                raise TypeError("")
-
-            fs_archive_path = _pathlib().Path(archive_path)
+            fs_archive_path = _pathlib().Path(input_filesystem_path)
             fs_destination_path = _pathlib().Path(
-                destination_path,
+                output_filesystem_path,
             ).resolve()
 
             fs_destination_path.mkdir(
@@ -117,9 +122,9 @@ def _allocate():
                         fs_destination_path not in target.parents
                         and target != fs_destination_path
                     ):
-                        raise ValueError("")
+                        raise TypeError("")
 
-                    if not overwrite and target.exists():
+                    if not is_overwrite_enabled and target.exists():
                         continue
 
                     archive.extract(
@@ -129,26 +134,26 @@ def _allocate():
 
             return True
 
-        def compress_paths(self, **kwargs):
+        def compress_paths(self, kwargs):
             if not isinstance(kwargs, object) or not kwargs:
-                raise ValueError("")
+                raise TypeError("")
 
             input_filesystem_paths = kwargs.get("input_filesystem_paths", ())
             output_filesystem_paths = kwargs.get("output_filesystem_paths", ())
             excluded_filesystem_paths = kwargs.get("excluded_filesystem_paths", ())
             input_regex_patterns = kwargs.get("input_regex_patterns", ())
             excluded_regex_patterns = kwargs.get("excluded_regex_patterns", ())
-            compression_format = kwargs.get("format", "zip")
-            compression_type = kwargs.get("type", "deflated")
-            compression_level = kwargs.get("level", 6)
+            file_type = kwargs.get("file_type", "zip")
+            compression_type = kwargs.get("compression_type", "deflated")
+            compression_level = kwargs.get("compression_level", 6)
             is_zip_64_allowed = kwargs.get("is_zip_64_allowed", True)
             is_timestamp_strict = kwargs.get("is_timestamp_strict", True)
 
             if not input_filesystem_paths:
-                raise ValueError("")
+                raise TypeError("")
 
             if not output_filesystem_paths:
-                raise ValueError("")
+                raise TypeError("")
 
             def normalize(value):
                 if isinstance(value, (str, _pathlib().Path)):
@@ -162,12 +167,12 @@ def _allocate():
             excluded_regex_patterns = normalize(excluded_regex_patterns)
 
             if len(input_filesystem_paths) != len(output_filesystem_paths):
-                raise ValueError("")
+                raise TypeError("")
 
-            if not isinstance(compression_format, str):
+            if not isinstance(file_type, str):
                 return False
 
-            if compression_format.lower() != "zip":
+            if file_type.lower() != "zip":
                 return False
 
             if not isinstance(compression_type, str):

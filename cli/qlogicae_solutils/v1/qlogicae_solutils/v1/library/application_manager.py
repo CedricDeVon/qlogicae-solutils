@@ -10,20 +10,29 @@ _PluginManager = None
 _BuildPluginManager = None
 _CommandPluginManager = None
 _HardwarePluginManager = None
-_TextEncodingPluginManager = None
-_FilesystemPluginManager = None
-_FilesystemMetadataPluginManager = None
-_FilesystemCompressionPluginManager = None
-_FilesystemNavigationPluginManager = None
 _WorkflowPluginManager = None
+_FilesystemPluginManager = None
+_TextEncodingPluginManager = None
+_FilesystemMetadataPluginManager = None
 _FilesystemNavigationDataManager = None
+_FilesystemNavigationPluginManager = None
+_FilesystemCompressionPluginManager = None
+
+_AboutCommandPluginManager = None
+_DebugCommandPluginManager = None
+_FooterCommandPluginManager = None
+_WorkflowCommandPluginManager = None
+_WorkspaceCommandPluginManager = None
+_FilesystemCommandPluginManager = None
 
 
 def _allocate():
     global _allocate
     global _ApplicationManager
 
-    from qlogicae_cor.v3.library.abstract_manager import AbstractManager
+    from qlogicae_cor.v3.library.abstract_manager import (
+        AbstractManager
+    )
 
     class __ApplicationManager(AbstractManager()):
         def __init__(self):
@@ -33,20 +42,29 @@ def _allocate():
             global _ExternalDependencyManager
 
             if not _ExternalDependencyManager:
-                from qlogicae_cor.v3.library.external_dependency_manager import ExternalDependencyManager
+                from qlogicae_cor.v3.library.external_dependency_manager import (
+                    ExternalDependencyManager
+                )
 
                 global _pathlib
                 global _PluginManager
                 global _BuildPluginManager
                 global _CommandPluginManager
                 global _HardwarePluginManager
-                global _FilesystemPluginManager
-                global _FilesystemMetadataPluginManager
-                global _FilesystemCompressionPluginManager
-                global _FilesystemNavigationPluginManager
-                global _TextEncodingPluginManager
                 global _WorkflowPluginManager
+                global _FilesystemPluginManager
+                global _TextEncodingPluginManager
                 global _FilesystemNavigationDataManager
+                global _FilesystemMetadataPluginManager
+                global _FilesystemNavigationPluginManager
+                global _FilesystemCompressionPluginManager
+
+                global _AboutCommandPluginManager
+                global _DebugCommandPluginManager
+                global _FooterCommandPluginManager
+                global _WorkflowCommandPluginManager
+                global _WorkspaceCommandPluginManager
+                global _FilesystemCommandPluginManager
 
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
@@ -83,14 +101,7 @@ def _allocate():
                         member="TextEncodingPluginManager",
                         is_member_callable=True,
                     )
-                )              
-                _CommandPluginManager = (
-                    _ExternalDependencyManager().read_singleton().import_module(
-                        path="qlogicae_cor.v3.library.command_plugin_manager",
-                        member="CommandPluginManager",
-                        is_member_callable=True,
-                    )
-                )  
+                )                              
                 _FilesystemPluginManager = (
                     _ExternalDependencyManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.filesystem_plugin_manager",
@@ -133,6 +144,57 @@ def _allocate():
                         is_member_callable=True,
                     )
                 )
+                _CommandPluginManager = (
+                    _ExternalDependencyManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.command_plugin_manager",
+                        member="CommandPluginManager",
+                        is_member_callable=True,
+                    )
+                )
+
+
+                _AboutCommandPluginManager = (
+                    _ExternalDependencyManager().read_singleton().import_module(
+                        path="qlogicae_solutils.v1.library.about_command_plugin_manager",
+                        member="AboutCommandPluginManager",
+                        is_member_callable=True,
+                    )
+                )
+                _DebugCommandPluginManager = (
+                    _ExternalDependencyManager().read_singleton().import_module(
+                        path="qlogicae_solutils.v1.library.debug_command_plugin_manager",
+                        member="DebugCommandPluginManager",
+                        is_member_callable=True,
+                    )
+                )
+                _FilesystemCommandPluginManager = (
+                    _ExternalDependencyManager().read_singleton().import_module(
+                        path="qlogicae_solutils.v1.library.filesystem_command_plugin_manager",
+                        member="FilesystemCommandPluginManager",
+                        is_member_callable=True,
+                    )
+                )
+                _WorkflowCommandPluginManager = (
+                    _ExternalDependencyManager().read_singleton().import_module(
+                        path="qlogicae_solutils.v1.library.workflow_command_plugin_manager",
+                        member="WorkflowCommandPluginManager",
+                        is_member_callable=True,
+                    )
+                )
+                _WorkspaceCommandPluginManager = (
+                    _ExternalDependencyManager().read_singleton().import_module(
+                        path="qlogicae_solutils.v1.library.workspace_command_plugin_manager",
+                        member="WorkspaceCommandPluginManager",
+                        is_member_callable=True,
+                    )
+                )
+                _FooterCommandPluginManager = (
+                    _ExternalDependencyManager().read_singleton().import_module(
+                        path="qlogicae_solutils.v1.library.footer_command_plugin_manager",
+                        member="FooterCommandPluginManager",
+                        is_member_callable=True,
+                    )
+                )
 
             return True
 
@@ -155,6 +217,8 @@ def _allocate():
             result = plugin_manager.run({
                 "target_filesystem_paths": (
                     entry_executing_script_filesystem_path / "qlogicae_solutils/v1/plugin",
+                    "qlogicae/solutils/v1/private/plugin",
+                    "qlogicae/solutils/v1/public/plugin",
                 ),
                 "internal_objects": (
                     _HardwarePluginManager().read_singleton(),
@@ -166,18 +230,15 @@ def _allocate():
                     _FilesystemNavigationPluginManager().read_singleton(),
                     _WorkflowPluginManager().read_singleton(),
                     _CommandPluginManager().read_singleton(),
+
+                    _WorkflowCommandPluginManager().read_singleton(),
+                    _WorkspaceCommandPluginManager().read_singleton(),
+                    _FilesystemCommandPluginManager().read_singleton(),
+                    _AboutCommandPluginManager().read_singleton(),
+                    _DebugCommandPluginManager().read_singleton(),
+                    _FooterCommandPluginManager().read_singleton(),
                 ),
-                "is_setup_enabled": True,
-                "is_run_enabled": True,
-                "is_shutdown_enabled": True,
             })
-
-            from qlogicae_cor.v3.library.value_cache_storage_manager import (
-                ValueCacheStorageManager,
-            )
-
-            ValueCacheStorageManager().read_singleton().display_all_data()
-
 
             return (
                 0 if result else 1
@@ -196,88 +257,3 @@ def ApplicationManager():
 
 
 # ApplicationManager()
-
-
-
-
-
-
-# def main():
-#     from qlogicae_cor.v3.library.build_plugin_manager import BuildPluginManager
-#     from qlogicae_cor.v3.library.command_plugin_manager import CommandPluginManager
-#     from qlogicae_cor.v3.library.console_log_plugin_manager import (
-#         ConsoleLogPluginManager,
-#     )
-#     from qlogicae_cor.v3.library.console_navigation_plugin_manager import (
-#         ConsoleNavigationPluginManager,
-#     )
-#     from qlogicae_cor.v3.library.file_log_plugin_manager import (
-#         FileLogPluginManager,
-#     )
-#     from qlogicae_cor.v3.library.filesystem_compression_plugin_manager import (
-#         FilesystemCompressionPluginManager,
-#     )
-#     from qlogicae_cor.v3.library.filesystem_metadata_plugin_manager import (
-#         FilesystemMetadataPluginManager,
-#     )
-#     from qlogicae_cor.v3.library.filesystem_plugin_manager import (
-#         FilesystemPluginManager,
-#     )
-#     from qlogicae_cor.v3.library.hardware_plugin_manager import HardwarePluginManager
-#     from qlogicae_cor.v3.library.json_io_plugin_manager import JsonIoPluginManager
-#     from qlogicae_cor.v3.library.macros_plugin_manager import MacrosPluginManager
-#     from qlogicae_cor.v3.library.persistent_cache_storage_plugin_manager import (
-#         PersistentCacheStoragePluginManager,
-#     )
-#     from qlogicae_cor.v3.library.placeholder_plugin_manager import (
-#         PlaceholderPluginManager,
-#     )
-#     from qlogicae_cor.v3.library.plugin_manager import PluginManager
-#     from qlogicae_cor.v3.library.script_process_plugin_manager import (
-#         ScriptProcessPluginManager,
-#     )
-#     from qlogicae_cor.v3.library.text_encoding_plugin_manager import (
-#         TextEncodingPluginManager,
-#     )
-#     from qlogicae_cor.v3.library.text_io_plugin_manager import TextIoPluginManager
-#     from qlogicae_cor.v3.library.time_zone_plugin_manager import TimeZonePluginManager
-#     from qlogicae_cor.v3.library.timestamp_plugin_manager import TimestampPluginManager
-    
-#     from qlogicae_cor.v3.library.workflow_plugin_manager import (
-#         WorkflowPluginManager,
-#     )
-
-#     PluginManager().read_singleton().run({
-#         "internal_objects": (
-#             HardwarePluginManager().read_singleton(),
-#             ConsoleNavigationPluginManager().read_singleton(),
-#             BuildPluginManager().read_singleton(),
-#             TimestampPluginManager().read_singleton(),
-#             TimeZonePluginManager().read_singleton(),
-#             PlaceholderPluginManager().read_singleton(),
-#             TextEncodingPluginManager().read_singleton(),
-#             ScriptProcessPluginManager().read_singleton(),
-#             MacrosPluginManager().read_singleton(),
-#             JsonIoPluginManager().read_singleton(),
-#             TextIoPluginManager().read_singleton(),
-#             FilesystemPluginManager().read_singleton(),
-#             FilesystemMetadataPluginManager().read_singleton(),
-#             FilesystemCompressionPluginManager().read_singleton(),
-#             PersistentCacheStoragePluginManager().read_singleton(),
-#             WorkflowPluginManager().read_singleton(),
-#             ConsoleLogPluginManager().read_singleton(),
-#             FileLogPluginManager().read_singleton(),
-#             CommandPluginManager().read_singleton(),
-#         ),
-#         "is_setup_enabled": True,
-#         "is_run_enabled": True,
-#         "is_shutdown_enabled": True,
-#     })
-
-    
-
-# if __name__ == "__main__":
-#     raise SystemExit(main())
-
-
-

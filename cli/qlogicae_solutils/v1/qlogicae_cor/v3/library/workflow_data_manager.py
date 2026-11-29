@@ -54,6 +54,13 @@ def _allocate():
                 })
             )
 
+        def read_selection(self):
+            return (
+                self.read_one_data(
+                    ("selection",),
+                )
+            )
+
         def read_property(self, data, property_name):
             if not isinstance(data, (dict)):
                 raise ValueError("")

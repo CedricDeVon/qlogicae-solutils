@@ -17,7 +17,8 @@ def _allocate():
     _data = (
         {
             "level": 1,
-            "qlogicae_cor_v3_build": {
+            "root_key_path": "qlogicae_cor_v3_build",
+            "data": {
                 "company_name": "qlogicae",
                 "project_name": "solutils",
                 "brand_base_name": "qlogicae-solutils",
@@ -31,13 +32,15 @@ def _allocate():
         },
         {
             "level": 1,
-            "qlogicae_cor_v3_text_encoding": {
+            "root_key_path": "qlogicae_cor_v3_text_encoding",
+            "data": {
                 "selected_encoding_type": "uft-8",
             },
         },
         {
             "level": 1,
-            "qlogicae_cor_v3_command": {
+            "root_key_path": "qlogicae_cor_v3_command",
+            "data": {
                 "is_parser_enabled": True,
                 "parser_options": {
                     "kwargs": {

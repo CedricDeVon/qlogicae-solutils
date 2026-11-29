@@ -230,7 +230,11 @@ def _allocate():
             plugin_items.sort(
                 key=(
                     lambda plugin_item: (
-                        ((plugin_item[1] or {}).get('layer', 0) or 0)
+                        (
+                            self.read_plugin_data_layer(
+                                plugin_item[1]
+                            )
+                        )
                     )
                 )
             )
@@ -257,19 +261,29 @@ def _allocate():
                             ""
                         ) or ""
                     )
+                    plugin_item_export_data_value = (
+                        plugin_item_export_data.get(
+                            "data",
+                            {}
+                        ) or {}
+                    )
+
+                    plugin_item_export_data_key_path_data = {
+                        plugin_item_export_data_key_path: (
+                            plugin_item_export_data_value
+                        )
+                    }
+
                     if plugin_item_export_data_key_path in merged_plugin_export_data:
                         merged_plugin_export_data = (
                             object_merge_manager.deep_merge(
                                 merged_plugin_export_data,
-                                plugin_item_export_data
+                                plugin_item_export_data_key_path_data
                             )
                         )
                     else:
                         merged_plugin_export_data[plugin_item_export_data_key_path] = (
-                            plugin_item_export_data.get(
-                                plugin_item_export_data_key_path,
-                                {}
-                            ) or {}
+                            plugin_item_export_data_key_path_data[plugin_item_export_data_key_path]
                         )
 
             if merged_plugin_export_data:
@@ -442,6 +456,53 @@ def _allocate():
                 result
             )
 
+        def read_plugin_data_layer(self, plugin_item):
+            if not isinstance(plugin_item, (dict)):
+                raise TypeError("")
+
+            return (
+                plugin_item.get(
+                    "layer",
+                    1
+                ) or 1
+            )
+
+        def setup_plugin_data_kwargs(self, kwargs):
+            if not isinstance(kwargs, (dict)):
+                raise TypeError("")
+
+            if "layer" not in kwargs:
+                kwargs["layer"] = 1
+
+            if "root_key_path" not in kwargs:
+                kwargs["root_key_path"] = ""
+
+            if "data" not in kwargs:
+                kwargs["data"] = {}
+
+            if "is_default_data_enabled" not in kwargs:
+                kwargs["is_default_data_enabled"] = True
+
+            if "default_data" not in kwargs:
+                if kwargs["is_default_data_enabled"]:
+                    kwargs["default_data"] = {
+                        "callbacks": {
+                            "on_pre_export": None,
+                            "on_post_export": None,
+                            "on_pre_setup": None,
+                            "on_post_setup": None,
+                            "on_pre_run": None,
+                            "on_post_run": None,
+                            "on_pre_shutdown": None,
+                            "on_post_shutdown": None,
+                        },
+                    }
+
+                else:
+                    kwargs["default_data"] = {}
+
+            return kwargs
+
         def setup_plugin_data(
             self,
             kwargs
@@ -449,51 +510,41 @@ def _allocate():
             if not isinstance(kwargs, (dict)):
                 raise TypeError("")
 
+            kwargs = (
+                self.setup_plugin_data_kwargs(
+                    kwargs
+                )
+            )
             layer = (
                 kwargs.get(
                     "layer",
-                    0
-                ) or 0
+                )
             )
             root_key_path = (
                 kwargs.get(
                     "root_key_path",
-                    ""
-                ) or ""
+                )
             )
             data = (
                 kwargs.get(
                     "data",
-                    {}
-                ) or {}
+                )
             )
             is_default_data_enabled = (
                 kwargs.get(
                     "is_default_data_enabled",
-                    True
                 )
             )
             default_data = (
-                {
-                    "callbacks": {
-                        "on_pre_export": None,
-                        "on_post_export": None,
-                        "on_pre_setup": None,
-                        "on_post_setup": None,
-                        "on_pre_run": None,
-                        "on_post_run": None,
-                        "on_pre_shutdown": None,
-                        "on_post_shutdown": None,
-                    }
-                }
-                if is_default_data_enabled
-                else {}
+                kwargs.get(
+                    "default_data",
+                )
             )
 
             result = {
                 "root_key_path": root_key_path,
                 "layer": layer,
-                root_key_path: {
+                "data": {
                     **default_data,
                     **data
                 },

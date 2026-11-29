@@ -77,7 +77,7 @@ def _allocate():
                 raise TypeError("")
 
             is_shutdown_enabled = (
-                kwargs.get("is_shutdown_enabled", False)
+                kwargs.get("is_shutdown_enabled", True)
             )
             if not isinstance(is_shutdown_enabled, (bool)):
                 raise TypeError("")
