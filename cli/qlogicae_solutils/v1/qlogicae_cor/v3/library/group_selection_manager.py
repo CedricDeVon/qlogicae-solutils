@@ -45,6 +45,7 @@ def _allocate():
 
             return tuple(resolved)
 
+
     _GroupSelectionManager = __GroupSelectionManager
     _allocate = lambda: None
 

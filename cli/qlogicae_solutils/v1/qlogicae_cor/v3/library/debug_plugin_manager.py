@@ -34,7 +34,7 @@ def _allocate():
                     _ExternalDependencyManager()
                         .read_singleton()
                         .import_module(                    
-                            path="qlogicae_cor.v3.library.dotenv_data_manager",
+                            path="qlogicae_cor.v3.library.debug_data_manager",
                             member="DebugDataManager",
                             is_member_callable=True,
                         )

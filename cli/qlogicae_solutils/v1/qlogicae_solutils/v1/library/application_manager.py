@@ -6,6 +6,10 @@ _ApplicationManager = None
 _ExternalDependencyManager = None
 
 _pathlib = None
+
+_DebugPluginManager = None
+_FileLogPluginManager = None
+
 _PluginManager = None
 _BuildPluginManager = None
 _CommandPluginManager = None
@@ -13,6 +17,8 @@ _HardwarePluginManager = None
 _WorkflowPluginManager = None
 _FilesystemPluginManager = None
 _TextEncodingPluginManager = None
+_TimeZonePluginManager = None
+_TimestampPluginManager = None
 _FilesystemMetadataPluginManager = None
 _FilesystemNavigationDataManager = None
 _FilesystemNavigationPluginManager = None
@@ -33,11 +39,15 @@ def _allocate():
     from qlogicae_cor.v3.library.abstract_manager import (
         AbstractManager
     )
+    from qlogicae_cor.v3.library.method_wrapper_manager import (
+        MethodWrapperManager
+    )
 
     class __ApplicationManager(AbstractManager()):
         def __init__(self):
             self.construct()
 
+        @MethodWrapperManager().standard_method_wrapper
         def construct(self):
             global _ExternalDependencyManager
 
@@ -48,7 +58,11 @@ def _allocate():
 
                 global _pathlib
                 global _PluginManager
+                global _TimeZonePluginManager
+                global _TimestampPluginManager
                 global _BuildPluginManager
+                global _DebugPluginManager
+                global _FileLogPluginManager
                 global _CommandPluginManager
                 global _HardwarePluginManager
                 global _WorkflowPluginManager
@@ -72,6 +86,20 @@ def _allocate():
                 _pathlib = (
                     _ExternalDependencyManager().read_singleton().import_module(
                         path="pathlib",
+                    )
+                )
+                _DebugPluginManager = (
+                    _ExternalDependencyManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.debug_plugin_manager",
+                        member="DebugPluginManager",
+                        is_member_callable=True,
+                    )
+                )
+                _FileLogPluginManager = (
+                    _ExternalDependencyManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.file_log_plugin_manager",
+                        member="FileLogPluginManager",
+                        is_member_callable=True,
                     )
                 )
                 _PluginManager = (
@@ -101,7 +129,21 @@ def _allocate():
                         member="TextEncodingPluginManager",
                         is_member_callable=True,
                     )
-                )                              
+                )             
+                _TimestampPluginManager = (
+                    _ExternalDependencyManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.timestamp_plugin_manager",
+                        member="TimestampPluginManager",
+                        is_member_callable=True,
+                    )
+                )             
+                _TimeZonePluginManager = (
+                    _ExternalDependencyManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.time_zone_plugin_manager",
+                        member="TimeZonePluginManager",
+                        is_member_callable=True,
+                    )
+                )                    
                 _FilesystemPluginManager = (
                     _ExternalDependencyManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.filesystem_plugin_manager",
@@ -198,6 +240,7 @@ def _allocate():
 
             return True
 
+        @MethodWrapperManager().standard_method_wrapper
         def run(self):
             plugin_manager = (
                 _PluginManager()
@@ -222,13 +265,17 @@ def _allocate():
                 ),
                 "internal_objects": (
                     _HardwarePluginManager().read_singleton(),
-                    _BuildPluginManager().read_singleton(),
+                    _BuildPluginManager().read_singleton(),                    
                     _TextEncodingPluginManager().read_singleton(),
+                    _TimeZonePluginManager().read_singleton(),
+                    _TimestampPluginManager().read_singleton(),
                     _FilesystemPluginManager().read_singleton(),
                     _FilesystemMetadataPluginManager().read_singleton(),
                     _FilesystemCompressionPluginManager().read_singleton(),
                     _FilesystemNavigationPluginManager().read_singleton(),
+                    _FileLogPluginManager().read_singleton(),
                     _WorkflowPluginManager().read_singleton(),
+                    _DebugPluginManager().read_singleton(),
                     _CommandPluginManager().read_singleton(),
 
                     _WorkflowCommandPluginManager().read_singleton(),

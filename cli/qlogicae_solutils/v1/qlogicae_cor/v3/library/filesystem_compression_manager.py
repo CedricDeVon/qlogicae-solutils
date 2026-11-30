@@ -186,7 +186,7 @@ def _allocate():
             normalized_type = compression_type.lower()
             compression_method = (
                 filesystem_compression_data_manager
-                    .read_zip_compression_type(
+                    .read_type(
                         normalized_type
                     )
             )

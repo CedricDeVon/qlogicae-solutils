@@ -65,7 +65,7 @@ def _allocate():
                 
             return True
 
-        def read_file(self, file_path):
+        def read_file(self, file_path, encoding=None):
             if not isinstance(file_path, (str, _pathlib().Path)):
                 raise TypeError("")
 
@@ -73,19 +73,28 @@ def _allocate():
 
             output_data = {}
 
+            text_encoding_manager = (
+                _TextEncodingDataManager()
+                    .read_singleton()
+            )
+
+            if not encoding:
+                encoding = (
+                    text_encoding_manager
+                        .read_selected_encoding_type()
+                )
+
             with path.open(
                 mode="r",
                 encoding=(
-                    _TextEncodingDataManager()
-                        .read_singleton()
-                        .read_selected_encoding_type()
+                    encoding
                 ),
             ) as file:
                 output_data = _json().load(file) or {}
 
             return output_data
 
-        def write_file(self, file_path, data):
+        def write_file(self, file_path, data, encoding=None):
             if not isinstance(file_path, (str, _pathlib().Path)):
                 raise TypeError("")
 
@@ -105,11 +114,16 @@ def _allocate():
                     .read_singleton()
             )
 
+            if not encoding:
+                encoding = (
+                    text_encoding_manager
+                        .read_selected_encoding_type()
+                )
+
             with path.open(
                 mode="w",
                 encoding=(
-                    text_encoding_manager
-                        .read_selected_encoding_type()
+                    encoding
                 ),
             ) as file:
                 _json().dump(

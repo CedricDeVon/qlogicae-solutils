@@ -58,11 +58,13 @@ def _allocate():
             return (
                 self.base_setup_plugin_data({ 
                     "data": {
-                        "default_remove_excluded_filesystem_paths": (
-                            _pathlib().Path(_os().path.abspath(_os().fspath(
-                                _pathlib().Path.cwd()
-                            ))),
-                        ),
+                        "options": {
+                            "default_remove_excluded_filesystem_paths": (
+                                _pathlib().Path(_os().path.abspath(_os().fspath(
+                                    _pathlib().Path.cwd()
+                                ))),
+                            ),
+                        }
                     }                  
                 })
             )
@@ -70,8 +72,11 @@ def _allocate():
         def read_default_remove_excluded_filesystem_paths(self):
             return (
                 self.read_one_data(
-                    ("default_remove_excluded_filesystem_paths",),
-                )
+                    ("options", "default_remove_excluded_filesystem_paths",),
+                ) or (
+                    _pathlib().Path(_os().path.abspath(_os().fspath(
+                        _pathlib().Path.cwd()
+                ))))
             )
 
 

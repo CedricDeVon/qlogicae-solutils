@@ -5,6 +5,9 @@ __all__ = (
 _DebugManager = None
 _ExternalDependencyManager = None
 
+_FileLogManager = None
+_DebugDataManager = None
+
 
 def _allocate():
     global _allocate
@@ -24,11 +27,78 @@ def _allocate():
             if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
 
+                global _FileLogManager
+                global _DebugDataManager
+
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
                 )
+                _FileLogManager = (
+                    _ExternalDependencyManager()
+                        .read_singleton()
+                        .import_module(                    
+                            path="qlogicae_cor.v3.library.file_log_manager",
+                            member="FileLogManager",
+                            is_member_callable=True,
+                        )
+                )
+                _DebugDataManager = (
+                    _ExternalDependencyManager()
+                        .read_singleton()
+                        .import_module(                    
+                            path="qlogicae_cor.v3.library.debug_data_manager",
+                            member="DebugDataManager",
+                            is_member_callable=True,
+                        )
+                )
 
             return True
+
+        def handle_checkpoint(self, kwargs):
+            if not isinstance(kwargs, (dict)):
+                raise TypeError("")
+
+            debug_data_manager = (
+                _DebugDataManager()
+                    .read_singleton()
+            )
+            if (
+                not debug_data_manager
+                    .read_is_enabled()
+            ):
+                return True
+
+            method_reference = (
+                kwargs.get(
+                    "method_reference",
+                    None,
+                ) or None
+            )
+            message = (
+                kwargs.get(
+                    "message",
+                    "",
+                ) or ""
+            )
+            log_level = (
+                kwargs.get(
+                    "log_level",
+                    "debug",
+                ) or "debug"
+            )
+
+            file_log_manager = (
+                _FileLogManager()
+                    .read_singleton()
+            )
+
+            result = True
+            result = file_log_manager.cache_log(
+                f"{method_reference} | {message}",
+                log_level,
+            )
+
+            return result
 
 
     _DebugManager = __DebugManager
@@ -43,3 +113,32 @@ def DebugManager():
 
 
 # DebugManager()
+
+
+
+# Requirements
+# - nanosecond start and end
+# - readable start and end
+# - nanosecond duration
+# - readable duration
+# - RSS peak during checkpoint
+# - RSS change during checkpoint
+
+# _TimestampManager = (
+#     _ExternalDependencyManager()
+#         .read_singleton()
+#         .import_module(                    
+#             path="qlogicae_cor.v3.library.timestamp_manager",
+#             member="TimestampManager",
+#             is_member_callable=True,
+#         )
+# )
+# _RuntimeMemoryManager = (
+#     _ExternalDependencyManager()
+#         .read_singleton()
+#         .import_module(                    
+#             path="qlogicae_cor.v3.library.runtime_memory_manager",
+#             member="RuntimeMemoryManager",
+#             is_member_callable=True,
+#         )
+# )

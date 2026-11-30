@@ -24,12 +24,12 @@ def _allocate():
 
         def construct(self):
             global _ExternalDependencyManager   
-            global _DebugCommandDataManager
 
             if not _ExternalDependencyManager:                
                 from qlogicae_cor.v3.library.external_dependency_manager import (
                     ExternalDependencyManager    
                 )
+                global _DebugCommandDataManager
 
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()

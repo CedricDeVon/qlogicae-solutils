@@ -15,6 +15,9 @@ def _allocate():
     from qlogicae_cor.v3.library.base_plugin_manager import (
         BasePluginManager
     )
+    from qlogicae_cor.v3.library.method_wrapper_manager import (
+        MethodWrapperManager
+    )
 
     class __AboutCommandPluginManager(BasePluginManager()):
         def __init__(self):
@@ -22,14 +25,15 @@ def _allocate():
 
             self.construct()        
 
+        @MethodWrapperManager().standard_method_wrapper
         def construct(self):
             global _ExternalDependencyManager   
-            global _AboutCommandDataManager
 
             if not _ExternalDependencyManager:                
                 from qlogicae_cor.v3.library.external_dependency_manager import (
                     ExternalDependencyManager    
                 )
+                global _AboutCommandDataManager
 
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()

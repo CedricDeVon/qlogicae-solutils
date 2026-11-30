@@ -149,11 +149,16 @@ def _allocate():
                 "is_overwrite_enabled",
                 False
             )
-            selected_encoding_type = (
-                _TextEncodingDataManager()
-                    .read_singleton()
-                    .read_selected_encoding_type()
-            )
+            selected_encoding_type = kwargs.get(
+                "selected_encoding_type",
+                "utf-8"
+            ) or "utf-8"
+            if not selected_encoding_type:
+                selected_encoding_type = (
+                    _TextEncodingDataManager()
+                        .read_singleton()
+                        .read_selected_encoding_type()
+                )
 
             if not target_filesystem_paths:
                 raise ValueError("")

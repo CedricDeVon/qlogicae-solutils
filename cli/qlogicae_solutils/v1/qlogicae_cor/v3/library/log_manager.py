@@ -95,66 +95,131 @@ def _allocate():
             return message
 
         def log_debug(self, message):
+            log_options_manager = (
+                _LogOptionsManager()
+                    .read_singleton()
+            )
+            console_log_manager = (
+                _ConsoleLogManager()
+                    .read_singleton()
+            )
+            file_log_manager = (
+                _FileLogManager()
+                    .read_singleton()
+            )
+
             return self.log(
                 message,
-                _LogOptionsManager().read_singleton().generate_modified_defaults(
-                    _ConsoleLogManager().read_singleton().options,
+                log_options_manager.generate_modified_defaults(
+                    console_log_manager.options,
                     log_level=_logging().DEBUG,
                 ),
-                _LogOptionsManager().read_singleton().generate_modified_defaults(
-                    _FileLogManager().read_singleton().options,
+                log_options_manager.generate_modified_defaults(
+                    file_log_manager.options,
                     log_level=_logging().DEBUG,
                 ),
             )
 
         def log_info(self, message):
+            log_options_manager = (
+                _LogOptionsManager()
+                    .read_singleton()
+            )
+            console_log_manager = (
+                _ConsoleLogManager()
+                    .read_singleton()
+            )
+            file_log_manager = (
+                _FileLogManager()
+                    .read_singleton()
+            )
+
             return self.log(
                 message,
-                _LogOptionsManager().read_singleton().generate_modified_defaults(
-                    _ConsoleLogManager().read_singleton().options,
+                log_options_manager.generate_modified_defaults(
+                    console_log_manager.options,
                     log_level=_logging().INFO,
                 ),
-                _LogOptionsManager().read_singleton().generate_modified_defaults(
-                    _FileLogManager().read_singleton().options,
+                log_options_manager.generate_modified_defaults(
+                    file_log_manager.options,
                     log_level=_logging().INFO,
                 ),
             )
 
         def log_warning(self, message):
+            log_options_manager = (
+                _LogOptionsManager()
+                    .read_singleton()
+            )
+            console_log_manager = (
+                _ConsoleLogManager()
+                    .read_singleton()
+            )
+            file_log_manager = (
+                _FileLogManager()
+                    .read_singleton()
+            )
+            
             return self.log(
                 message,
-                _LogOptionsManager().read_singleton().generate_modified_defaults(
-                    _ConsoleLogManager().read_singleton().options,
+                log_options_manager.generate_modified_defaults(
+                    console_log_manager.options,
                     log_level=_logging().WARNING,
                 ),
-                _LogOptionsManager().read_singleton().generate_modified_defaults(
-                    _FileLogManager().read_singleton().options,
+                log_options_manager.generate_modified_defaults(
+                    file_log_manager.options,
                     log_level=_logging().WARNING,
                 ),
             )
 
         def log_error(self, message):
+            log_options_manager = (
+                _LogOptionsManager()
+                    .read_singleton()
+            )
+            console_log_manager = (
+                _ConsoleLogManager()
+                    .read_singleton()
+            )
+            file_log_manager = (
+                _FileLogManager()
+                    .read_singleton()
+            )
+
             return self.log(
                 message,
-                _LogOptionsManager().read_singleton().generate_modified_defaults(
-                    _ConsoleLogManager().read_singleton().options,
+                log_options_manager.generate_modified_defaults(
+                    console_log_manager.options,
                     log_level=_logging().ERROR,
                 ),
-                _LogOptionsManager().read_singleton().generate_modified_defaults(
-                    _FileLogManager().read_singleton().options,
+                log_options_manager.generate_modified_defaults(
+                    file_log_manager.options,
                     log_level=_logging().ERROR,
                 ),
             )
 
         def log_critical(self, message):
+            log_options_manager = (
+                _LogOptionsManager()
+                    .read_singleton()
+            )
+            console_log_manager = (
+                _ConsoleLogManager()
+                    .read_singleton()
+            )
+            file_log_manager = (
+                _FileLogManager()
+                    .read_singleton()
+            )
+
             return self.log(
                 message,
-                _LogOptionsManager().read_singleton().generate_modified_defaults(
-                    _ConsoleLogManager().read_singleton().options,
+                log_options_manager.generate_modified_defaults(
+                    console_log_manager.options,
                     log_level=_logging().CRITICAL,
                 ),
-                _LogOptionsManager().read_singleton().generate_modified_defaults(
-                    _FileLogManager().read_singleton().options,
+                log_options_manager.generate_modified_defaults(
+                    file_log_manager.options,
                     log_level=_logging().CRITICAL,
                 ),
             )

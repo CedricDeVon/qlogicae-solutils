@@ -24,12 +24,14 @@ def _allocate():
             return (
                 self.base_setup_plugin_data({ 
                     "data": {
-                        "date_timestamp_format": (
-                            "%Y-%m-%dT%H:%M:%S"
-                        ),
-                        "filesystem_timestamp_format": (
-                            "%Y-%m-%dT%H-%M-%S"
-                        ),
+                        "options": {
+                            "date_timestamp_format": (
+                                "%Y-%m-%dT%H:%M:%S"
+                            ),
+                            "filesystem_timestamp_format": (
+                                "%Y-%m-%dT%H-%M-%S"
+                            ),
+                        }
                     }                  
                 })
             )
@@ -37,15 +39,31 @@ def _allocate():
         def read_date_timestamp_format(self):
             return (
                 self.read_one_data(
-                    ("date_timestamp_format",),
+                    ("options", "date_timestamp_format",),
                 ) or "%Y-%m-%dT%H:%M:%S"
             )
 
         def read_filesystem_timestamp_format(self):
             return (
                 self.read_one_data(
-                    ("filesystem_timestamp_format",),
+                    ("options", "filesystem_timestamp_format",),
                 ) or "%Y-%m-%dT%H-%M-%S"
+            )
+
+        def write_date_timestamp_format(self, value):
+            return (
+                self.write_one_data(
+                    ("options", "date_timestamp_format",),
+                    value,
+                )
+            )
+
+        def write_filesystem_timestamp_format(self, value):
+            return (
+                self.write_one_data(
+                    ("options", "filesystem_timestamp_format",),
+                    value,
+                )
             )
 
 

@@ -77,41 +77,49 @@ def _allocate():
             return (
                 self.read_one_data(
                     ("root",),
-                )
+                ) or {}
             )
 
         def read_root_database_path(self):
             return (
                 self.read_one_data(
                     ("root", "database_path",),
-                )
+                ) or "data.db"
             )
 
         def read_root_create_missing(self):
             return (
                 self.read_one_data(
                     ("root", "create_missing",),
-                )
+                ) or True
             )
 
         def read_root_lifespan_in_seconds(self):
             return (
                 self.read_one_data(
                     ("root", "lifespan_in_seconds",),
-                )
+                ) or 0.0
             )
 
         def read_root_file_mode(self):
             return (
                 self.read_one_data(
                     ("root", "file_mode",),
-                )
+                ) or 0o600
             )
 
         def read_root_key_encoding(self):
+            text_encoding_data_manager = (
+                _TextEncodingDataManager()
+                    .read_singleton()
+            )
+
             return (
                 self.read_one_data(
                     ("root", "key_encoding",),
+                ) or (
+                    text_encoding_data_manager
+                        .read_selected_encoding_type()
                 )
             )
 
@@ -119,21 +127,21 @@ def _allocate():
             return (
                 self.read_one_data(
                     ("root", "auto_remove_expired",),
-                )
+                ) or True
             )
 
         def read_root_auto_remove_invalid(self):
             return (
                 self.read_one_data(
                     ("root", "auto_remove_invalid",),
-                )
+                ) or True
             )
 
         def read_root_sync_on_write(self):
             return (
                 self.read_one_data(
                     ("root", "sync_on_write",),
-                )
+                ) or False
             )
 
         def write_root_properties(self, value):

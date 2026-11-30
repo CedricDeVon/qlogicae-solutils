@@ -19,22 +19,26 @@ def _allocate():
             "level": 1,
             "root_key_path": "qlogicae_cor_v3_build",
             "data": {
-                "company_name": "qlogicae",
-                "project_name": "solutils",
-                "brand_base_name": "qlogicae-solutils",
-                "brand_source_name": "qlogicae_solutils",
-                "project_description": (
-                    description
-                ),
-                "current_version_label": "v1.0.0a1",
-                "current_active_major_version_label": "v1",
+                "properties": {
+                    "company_name": "qlogicae",
+                    "project_name": "solutils",
+                    "brand_base_name": "qlogicae-solutils",
+                    "brand_source_name": "qlogicae_solutils",
+                    "project_description": (
+                        description
+                    ),
+                    "current_version_label": "v1.0.0a1",
+                    "current_active_major_version_label": "v1",
+                }
             },
         },
         {
             "level": 1,
             "root_key_path": "qlogicae_cor_v3_text_encoding",
             "data": {
-                "selected_encoding_type": "uft-8",
+                "options": {
+                    "selected_encoding_type": "utf-8",  
+                }
             },
         },
         {
@@ -54,7 +58,28 @@ def _allocate():
                     "commands": [],
                 },
             }
-        }
+        },
+        {
+            "level": 1,
+            "root_key_path": "qlogicae_cor_v3_debug",
+            "data": {
+                "options": {
+                    "is_enabled": True,
+                }
+            }
+        },
+        {
+            "level": 1,
+            "root_key_path": "qlogicae_cor_v3_file_log",
+            "data": {
+                "options": {
+                    "is_enabled": True,
+                    "target_filesystem_paths": [
+                        "qlogicae/solutils/v1/private/log/all.log"
+                    ]
+                }
+            }
+        },
     )
     
 

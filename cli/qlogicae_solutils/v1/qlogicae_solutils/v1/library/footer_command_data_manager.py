@@ -3,7 +3,6 @@ __all__ = (
 )
 
 _FooterCommandDataManager = None
-_ExternalDependencyManager = None
 
 
 def _allocate():

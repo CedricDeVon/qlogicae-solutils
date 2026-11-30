@@ -68,6 +68,46 @@ def _allocate():
                 ) or "CENSORED"
             )
 
+        def write_none(self, value):
+            return (
+                self.write_one_data(
+                    ("none",),
+                    value
+                )
+            )
+
+        def write_not_a_number(self, value):
+            return (
+                self.write_one_data(
+                    ("not_a_number",),
+                    value
+                )
+            )
+
+        def write_redacted(self, value):
+            return (
+                self.write_one_data(
+                    ("redacted",),
+                    value
+                )
+            )
+
+        def write_expunged(self, value):
+            return (
+                self.write_one_data(
+                    ("expunged",),
+                    value
+                )
+            )
+
+        def write_censored(self, value):
+            return (
+                self.write_one_data(
+                    ("censored",),
+                    value
+                )
+            )
+
 
     _PlaceholderDataManager = __PlaceholderDataManager
     _allocate = lambda: None

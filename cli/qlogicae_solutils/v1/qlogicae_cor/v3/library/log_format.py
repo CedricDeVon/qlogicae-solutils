@@ -16,30 +16,37 @@ def _allocate():
     global _TimestampManager
     global _ExternalDependencyManager
 
-    import logging
-
     from .external_dependency_manager import ExternalDependencyManager
 
-    _logging = logging
-    _ExternalDependencyManager = (
-        ExternalDependencyManager()
-    )
-    _TimestampManager = (
-        _ExternalDependencyManager().get_singleton().import_module(
-            path="qlogicae_cor.v3.library.timestamp_manager",
-            member="TimestampManager",
-            is_member_callable=True,
+    if not _ExternalDependencyManager:
+        _ExternalDependencyManager = (
+            ExternalDependencyManager()
         )
-    )
+        _logging = (
+            _ExternalDependencyManager()
+                .read_singleton()
+                .import_module(
+                    path="logging",
+                )
+        )
+        _TimestampManager = (
+            _ExternalDependencyManager()
+                .read_singleton()
+                .import_module(
+                    path="qlogicae_cor.v3.library.timestamp_manager",
+                    member="TimestampManager",
+                    is_member_callable=True,
+                )
+        )
 
-    class __LogFormat(_logging.Formatter):
+    class __LogFormat(_logging().Formatter):
         def __init__(self):
             super().__init__()
 
         def format(self, record):
             timestamp = (
                 _TimestampManager()
-                    .get_singleton()
+                    .read_singleton()
                     .generate_current_timestamp()
             )
 

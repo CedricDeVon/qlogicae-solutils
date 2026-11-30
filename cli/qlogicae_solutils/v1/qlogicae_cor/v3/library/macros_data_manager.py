@@ -47,12 +47,14 @@ def _allocate():
             return (
                 self.base_setup_plugin_data({ 
                     "data": {
-                        "selected_identifier_pattern": (
-                            _re().compile(r"^[A-Za-z0-9._-]+$")
-                        ),
-                        "selected_macros_pattern": (
-                            _re().compile(r"\$\{\{\s*([A-Za-z0-9._-]+)\s*\}\}")
-                        ),
+                        "options": {
+                            "selected_identifier_pattern": (
+                                _re().compile(r"^[A-Za-z0-9._-]+$")
+                            ),
+                            "selected_macros_pattern": (
+                                _re().compile(r"\$\{\{\s*([A-Za-z0-9._-]+)\s*\}\}")
+                            ),
+                        }
                     }                  
                 })
             )
@@ -60,14 +62,30 @@ def _allocate():
         def read_selected_identifier_pattern(self):
             return (
                 self.read_one_data(
-                    ("selected_identifier_pattern",)
-                )
+                    ("options", "selected_identifier_pattern",)
+                ) or _re().compile(r"")
             )
 
         def read_selected_macros_pattern(self):
             return (
                 self.read_one_data(
-                    ("selected_macros_pattern",)
+                    ("options", "selected_macros_pattern",)
+                ) or _re().compile(r"")
+            )
+
+        def write_selected_identifier_pattern(self, value):
+            return (
+                self.write_one_data(
+                    ("options", "selected_identifier_pattern",),
+                    value
+                )
+            )
+
+        def write_selected_macros_pattern(self, value):
+            return (
+                self.write_one_data(
+                    ("options", "selected_macros_pattern",),
+                    value
                 )
             )
 

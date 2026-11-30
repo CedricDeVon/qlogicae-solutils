@@ -8,6 +8,7 @@ _ExternalDependencyManager = None
 _shlex = None
 _subprocess = None
 _TextEncodingDataManager = None
+_ScriptProcessDataManager = None
 
 
 def _allocate():
@@ -31,6 +32,7 @@ def _allocate():
                 global _shlex
                 global _subprocess
                 global _TextEncodingDataManager
+                global _ScriptProcessDataManager
 
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
@@ -65,44 +67,52 @@ def _allocate():
         def execute_command(
             self,
             command,
+            process_type=None,
+            encoding=None,
         ):
             if not command:
                 raise ValueError("")
 
-            script_process_type = (
+            script_process_data_manager = (
                 _ScriptProcessDataManager()
                     .read_singleton()
-                    .read_script_process_type()
             )
+
+            if not process_type:
+                process_type = (
+                    script_process_data_manager
+                        .read_script_process_type()
+                )
+
             valid_script_process_types = (
-                _ScriptProcessDataManager()
-                    .read_singleton()
+                script_process_data_manager
                     .read_valid_script_process_types()
             )
 
-            if script_process_type not in valid_script_process_types:
-                return False
+            if process_type not in valid_script_process_types:
+                raise ValueError("")
 
-            encoding = (
-                _TextEncodingDataManager()
-                    .read_singleton()
-                    .read_selected_encoding_type()
-            )
+            if not encoding:
+                encoding = (
+                    _TextEncodingDataManager()
+                        .read_singleton()
+                        .read_selected_encoding_type()
+                )
 
-            match script_process_type.lower():
+            match process_type.lower():
+                case "subprocess":
+                    value = _subprocess().run(
+                        _shlex().split(command),
+                        encoding=encoding,
+                        text=True,
+                    )
+
                 case "shell":
                     value = _subprocess().run(  # nosec B604
                         command,
                         encoding=encoding,
                         text=True,
                         shell=True,
-                    )
-
-                case "subprocess":
-                    value = _subprocess().run(
-                        _shlex().split(command),
-                        encoding=encoding,
-                        text=True,
                     )
 
                 case _:

@@ -24,7 +24,9 @@ def _allocate():
             return (
                 self.base_setup_plugin_data({ 
                     "data": {
-                        "selected_time_zone_type": "utc",
+                        "options": {
+                            "selected_time_zone_type": "utc",
+                        },
                         "valid_time_zone_types": {
                             "utc",
                             "local",
@@ -36,8 +38,16 @@ def _allocate():
         def read_selected_time_zone_type(self):
             return (
                 self.read_one_data(
-                    ("selected_time_zone_type",),
+                    ("options", "selected_time_zone_type",),
                 ) or "utc"
+            )
+
+        def write_selected_time_zone_type(self, value):
+            return (
+                self.write_one_data(
+                    ("options", "selected_time_zone_type",),
+                    value
+                )
             )
 
         def read_valid_time_zone_types(self):

@@ -3,9 +3,10 @@ __all__ = (
     "ValueCacheStorageManager",
 )
 
-
 _ValueCacheStorageManager = None
 _ExternalDependencyManager = None
+
+_json = None
 
 
 def _allocate():
@@ -31,7 +32,15 @@ def _allocate():
             if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
 
+                global _json
+
                 _ExternalDependencyManager = ExternalDependencyManager()
+
+                _json = (
+                    _ExternalDependencyManager().read_singleton()
+                        .import_module(path="json")
+                )
+
 
             self._values = {}
             self._defaults = {}
@@ -377,11 +386,6 @@ def _allocate():
             if not found:
                 return False
 
-            _json = (
-                _ExternalDependencyManager().read_singleton()
-                .import_module(path="json")
-            )
-
             print(
                 _json().dumps(
                     item,
@@ -399,11 +403,6 @@ def _allocate():
                 raise TypeError("")
 
             cache = self.read_specified_cache(typename)
-
-            _json = (
-                _ExternalDependencyManager().read_singleton()
-                .import_module(path="json")
-            )
 
             print(
                 _json().dumps(

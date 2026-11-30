@@ -24,7 +24,7 @@ def _allocate():
             return (
                 self.base_setup_plugin_data({ 
                     "data": {
-                        "property_names": {
+                        "properties": {
                             "path",
                             "name",
                             "type",
@@ -45,11 +45,11 @@ def _allocate():
                 })
             )
 
-        def read_property_names(self):
+        def read_properties(self):
             return (
                 self.read_one_data(
-                    ("property_names",),
-                )
+                    ("properties",),
+                ) or {}
             )
 
 

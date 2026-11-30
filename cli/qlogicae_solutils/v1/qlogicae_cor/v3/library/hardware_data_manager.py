@@ -47,12 +47,14 @@ def _allocate():
             return (
                 self.base_setup_plugin_data({ 
                     "data": {
-                        "operating_system_type": (
-                            _platform().system()
-                        ),
-                        "instruction_architecture_type": (
-                            _platform().machine()
-                        ),
+                        "options": {
+                            "operating_system_type": (
+                                _platform().system()
+                            ),
+                            "instruction_architecture_type": (
+                                _platform().machine()
+                            ),
+                        }
                     }                  
                 })
             )
@@ -72,15 +74,31 @@ def _allocate():
         def read_operating_system_type(self):
             return (
                 self.read_one_data(
-                    ("operating_system_type",),
+                    ("options", "operating_system_type",),
                 ) or _platform().system()
             )
 
         def read_instruction_architecture_type(self):
             return (
                 self.read_one_data(
-                    ("instruction_architecture_type",),
+                    ("options", "instruction_architecture_type",),
                 ) or _platform().machine()
+            )
+
+        def write_operating_system_type(self, value):
+            return (
+                self.write_one_data(
+                    ("options", "operating_system_type",),
+                    value
+                )
+            )
+
+        def write_instruction_architecture_type(self, value):
+            return (
+                self.write_one_data(
+                    ("options", "instruction_architecture_type",),
+                    value
+                )
             )
 
 

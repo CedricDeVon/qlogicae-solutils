@@ -5,7 +5,7 @@ __all__ = (
 _DebugCommandDataManager = None
 _ExternalDependencyManager = None
 
-_ValueCacheStorageManager = None
+_DebugCommandManager = None
 
 
 def _allocate():
@@ -26,60 +26,35 @@ def _allocate():
 
         def construct(self):
             global _ExternalDependencyManager   
-            global _ValueCacheStorageManager
 
             if not _ExternalDependencyManager:                
                 from qlogicae_cor.v3.library.external_dependency_manager import (
                     ExternalDependencyManager    
                 )
 
+                global _DebugCommandManager
+
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
                 )
-                _ValueCacheStorageManager = (
+                _DebugCommandManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
                         .import_module(                    
-                            path="qlogicae_cor.v3.library.value_cache_storage_manager",
-                            member="ValueCacheStorageManager",
+                            path="qlogicae_solutils.v1.library.debug_command_manager",
+                            member="DebugCommandManager",
                             is_member_callable=True,
                         )
                 )
 
             return True
 
-        def run_debug_view_value_cache_command(self, arguments):
-            if not isinstance(arguments, object) or not arguments:
-                raise TypeError("")
-
-            result = True
-            key_path = (
-                (getattr(arguments, "key_path", tuple())
-                if not isinstance(arguments, tuple)
-                else arguments.get("key_path", tuple())) or tuple()
-            )
-            value_cache_storage_manager = (
-                _ValueCacheStorageManager()
+        def setup_plugin_data(self):
+            debug_command_manager = (
+                _DebugCommandManager()
                     .read_singleton()
             )
 
-            if key_path:
-                result = (
-                    value_cache_storage_manager
-                        .display_one_data(
-                            key_path=key_path
-                        )
-                )
-
-            else:
-                result = (
-                    value_cache_storage_manager
-                        .display_all_data()
-                )
-
-            return result
-
-        def setup_plugin_data(self):
             return (
                 self.base_setup_plugin_data({
                     "data": {
@@ -100,7 +75,8 @@ def _allocate():
                                                     "args": (),
                                                     "kwargs": { "help": "Display value cache database values.", },
                                                     "command_handler": (
-                                                        self.run_debug_view_value_cache_command
+                                                        debug_command_manager
+                                                            .run_debug_view_value_cache_command
                                                     ),
                                                     "arguments": [
                                                         {

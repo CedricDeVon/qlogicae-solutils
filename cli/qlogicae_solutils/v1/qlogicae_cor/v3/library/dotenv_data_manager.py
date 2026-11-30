@@ -24,18 +24,13 @@ def _allocate():
             return (
                 self.base_setup_plugin_data({
                     "data": {
-                        "target_filesystem_paths": [".env"],
-                        "is_override_enabled": True,
+                        "options": {
+                            "target_filesystem_paths": [".env"],                        
+                            "is_override_enabled": True,
+                        },
                         "environment_variables": {}                    
                     }
                 })
-            )
-
-        def read_target_filesystem_paths(self):
-            return (
-                self.read_one_data(
-                    ("target_filesystem_paths",),
-                ) or []
             )
 
         def read_environment_variables(self):
@@ -56,15 +51,16 @@ def _allocate():
             return (
                 self.write_one_data(
                     ("environment_variables",),
-                    value
+                    value,
                 )
             )
 
-        def read_is_override_enabled(self):
+        def write_environment_variable(self, key, value):
             return (
-                self.read_one_data(
-                    ("is_override_enabled",),
-                ) or True
+                self.write_one_data(
+                    ("environment_variables", key,),
+                    value,
+                )
             )
 
 

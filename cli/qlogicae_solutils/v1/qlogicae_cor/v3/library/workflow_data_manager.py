@@ -58,6 +58,14 @@ def _allocate():
             return (
                 self.read_one_data(
                     ("selection",),
+                ) or {}
+            )
+
+        def write_selection(self, value):
+            return (
+                self.write_one_data(
+                    ("selection",),
+                    value
                 )
             )
 

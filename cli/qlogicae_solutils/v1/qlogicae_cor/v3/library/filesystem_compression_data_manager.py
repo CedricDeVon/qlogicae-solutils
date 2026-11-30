@@ -47,7 +47,7 @@ def _allocate():
             return (
                 self.base_setup_plugin_data({ 
                     "data": {
-                        "zip_compression_types": {
+                        "types": {
                             "store": _zipfile().ZIP_STORED,
                             "stored": _zipfile().ZIP_STORED,
                             "none": _zipfile().ZIP_STORED,
@@ -62,10 +62,25 @@ def _allocate():
                 })
             )
 
-        def read_zip_compression_type(self, compression_format):
+        def read_types(self):
             return (
                 self.read_one_data(
-                    ("zip_compression_types", compression_format,),
+                    ("types",),
+                ) or {}
+            )
+
+        def read_type(self, key):
+            return (
+                self.read_one_data(
+                    ("types", key,),
+                ) or None
+            )
+
+        def write_type(self, key):
+            return (
+                self.write_one_data(
+                    ("types", key,),
+                    value
                 )
             )
 

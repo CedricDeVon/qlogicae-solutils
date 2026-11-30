@@ -5,6 +5,7 @@ __all__ = (
 _WorkflowManager = None
 _ExternalDependencyManager = None
 
+_KwargsManager = None
 _CommandDataManager = None
 _HardwareDataManager = None
 _WorkflowDataManager = None
@@ -30,6 +31,7 @@ def _allocate():
             if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
 
+                global _KwargsManager
                 global _CommandDataManager
                 global _HardwareDataManager
                 global _WorkflowDataManager
@@ -97,32 +99,37 @@ def _allocate():
 
             return True
 
-        def run_workflows(self, kwargs):
+        def run_workflow_selections(self, kwargs):
             if not isinstance(kwargs, (dict)):
                 raise TypeError("")
-
-            workflow_selection_targets = (
+            
+            workflow_selections = (
                 kwargs.get(
                     "targets",
                     ()
                 ) or ()
             )
 
-            if not workflow_selection_targets:
+            if not workflow_selections:
                 return True
 
             workflow_data_manager = (
                 _WorkflowDataManager()
                     .read_singleton()
             )
-            root_data = (
-                workflow_data_manager
-                    .read_all_data()
-            )
-            
-            if not root_data:
-                return True
 
+            root_data = (
+                kwargs.get(
+                    "raw_data",
+                    {}
+                ) or {}
+            )
+            if not root_data:
+                root_data = (
+                    workflow_data_manager
+                        .read_all_data()
+                )
+            
             root_data_workflow_selection = (
                 workflow_data_manager
                     .read_property(
@@ -148,7 +155,7 @@ def _allocate():
                     .read_functions()
             )
 
-            def run_workflow(workflow_selection_target):
+            def run_workflow_selection(workflow_selection_target):
                 if (
                     not isinstance(workflow_selection_target, (str))
                     or not workflow_selection_target
@@ -354,7 +361,7 @@ def _allocate():
 
                     if workflow_selection_job_run in root_data_workflow_selection:
                         workflow_result = (
-                            run_workflow(workflow_selection_job_run)
+                            run_workflow_selection(workflow_selection_job_run)
                         ) and workflow_result
                 
                     elif (
@@ -402,8 +409,7 @@ def _allocate():
 
                             workflow_result = (
                                 command(
-                                    *workflow_selection_job_run_arguments_args,
-                                    **workflow_selection_job_run_arguments_kwargs
+                                    workflow_selection_job_run_arguments_kwargs
                                 ) and workflow_result
                             )
 
@@ -437,8 +443,8 @@ def _allocate():
 
                         script_process_result = (
                             script_process_manager.execute_command(
-                                workflow_selection_job_run
-                                    .workflow_selection_job_process
+                                workflow_selection_job_run,
+                                workflow_selection_job_process,
                             )
                         )
 
@@ -467,14 +473,14 @@ def _allocate():
 
 
             result = True
-            for workflow_selection_target in workflow_selection_targets:
+            for workflow_selection_target in workflow_selections:
                 if (
                     not isinstance(workflow_selection_target, (str))
                     or not workflow_selection_target
                 ):
                     raise ValueError("")
 
-                result = run_workflow(
+                result = run_workflow_selection(
                     workflow_selection_target
                 ) and result                  
 

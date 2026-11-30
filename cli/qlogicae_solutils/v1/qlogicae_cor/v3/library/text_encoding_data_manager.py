@@ -24,7 +24,9 @@ def _allocate():
             return (
                 self.base_setup_plugin_data({ 
                     "data": {
-                        "selected_encoding_type": "utf-8",
+                        "options": {
+                            "selected_encoding_type": "utf-8",
+                        }                        
                     }                  
                 })
             )
@@ -32,8 +34,16 @@ def _allocate():
         def read_selected_encoding_type(self):
             return (
                 self.read_one_data(
-                    ("selected_encoding_type",)
+                    ("options", "selected_encoding_type",)
                 ) or "utf-8"
+            )
+
+        def write_selected_encoding_type(self, value):
+            return (
+                self.write_one_data(
+                    ("options", "selected_encoding_type",),
+                    value
+                )
             )
 
 

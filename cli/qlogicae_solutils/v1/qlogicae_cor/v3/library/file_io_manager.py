@@ -48,18 +48,23 @@ def _allocate():
 
             return True
 
-        def read_file(self, file_path):
+        def read_file(self, file_path, encoding=None):
             path = _pathlib().Path(file_path)
+
+            if not encoding:
+                encoding = (
+                    _TextEncodingDataManager()
+                        .read_singleton()
+                        .read_selected_encoding_type()
+                )
 
             with path.open(
                 mode="r",
-                encoding=_TextEncodingDataManager()
-                    .read_singleton()
-                    .read_selected_encoding_type(),
+                encoding=encoding,
             ) as file:
                 return file.read() or ""
 
-        def write_file(self, file_path, data):
+        def write_file(self, file_path, data, encoding=None):
             path = _pathlib().Path(file_path)
 
             path.parent.mkdir(
@@ -67,11 +72,16 @@ def _allocate():
                 exist_ok=True,
             )
 
+            if not encoding:
+                encoding = (
+                    _TextEncodingDataManager()
+                        .read_singleton()
+                        .read_selected_encoding_type()
+                )
+
             with path.open(
                 mode="w",
-                encoding=_TextEncodingDataManager()
-                    .read_singleton()
-                    .read_selected_encoding_type(),
+                encoding=encoding,
             ) as file:
                 file.write(str(data))
 

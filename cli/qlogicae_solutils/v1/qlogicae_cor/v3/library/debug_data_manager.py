@@ -22,7 +22,28 @@ def _allocate():
 
         def setup_plugin_data(self):
             return (
-                self.base_setup_plugin_data({})
+                self.base_setup_plugin_data({
+                    "data": {
+                        "options": {
+                            "is_enabled": True,
+                        }
+                    }
+                })
+            )
+
+        def read_is_enabled(self):
+            return (
+                self.read_one_data(
+                    ("options", "is_enabled",),
+                )
+            )
+
+        def write_is_enabled(self, value):
+            return (
+                self.write_one_data(
+                    ("options", "is_enabled",),
+                    value,
+                )
             )
 
 

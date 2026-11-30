@@ -37,6 +37,13 @@ def _allocate():
 
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
+                )                   
+                _argparse = (
+                    _ExternalDependencyManager()
+                        .read_singleton()
+                        .import_module(
+                            path="argparse",
+                        )
                 )
                 _CommandFunctionManager = (
                     _ExternalDependencyManager()
@@ -128,13 +135,7 @@ def _allocate():
         def setup_parser(self, kwargs):
             if not isinstance(kwargs, (dict)):
                 raise TypeError("")
-                
-            _argparse = (
-                _ExternalDependencyManager().read_singleton().import_module(
-                    path="argparse",
-                )
-            )
-
+             
             parser_args = kwargs.get("args") or ()
             parser_kwargs = kwargs.get("kwargs") or {}
 

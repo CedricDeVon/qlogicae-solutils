@@ -12,6 +12,8 @@ _LogFormat = None
 _LogOptions = None
 _logging_handlers = None
 _LogOptionsManager = None
+_EnumConversionValue = None
+_LogLevelEnumManager = None
 _TextEncodingDataManager = None
 
 
@@ -84,6 +86,8 @@ def _allocate():
                 global _LogOptions
                 global _logging_handlers
                 global _LogOptionsManager
+                global _EnumConversionValue
+                global _LogLevelEnumManager
                 global _TextEncodingDataManager
 
                 _ExternalDependencyManager = (
@@ -91,50 +95,64 @@ def _allocate():
                 )
 
                 _logging = (
-                    _ExternalDependencyManager().get_singleton().import_module(
+                    _ExternalDependencyManager().read_singleton().import_module(
                         path="logging",
                     )
                 )
                 _queue = (
-                    _ExternalDependencyManager().get_singleton().import_module(
+                    _ExternalDependencyManager().read_singleton().import_module(
                         path="queue",
                     )
                 )
                 _logging_handlers = (
-                    _ExternalDependencyManager().get_singleton().import_module(
+                    _ExternalDependencyManager().read_singleton().import_module(
                         path="logging.handlers",
                     )
                 )
                 _pathlib = (
-                    _ExternalDependencyManager().get_singleton().import_module(
+                    _ExternalDependencyManager().read_singleton().import_module(
                         path="pathlib",
                     )
                 )
                 _TextEncodingDataManager = (
-                    _ExternalDependencyManager().get_singleton().import_module(
+                    _ExternalDependencyManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.text_encoding_data_manager",
                         member="TextEncodingDataManager",
                         is_member_callable=True,
                     )
                 )
                 _LogFormat = (
-                    _ExternalDependencyManager().get_singleton().import_module(
+                    _ExternalDependencyManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.log_format",
                         member="LogFormat",
                         is_member_callable=True,
                     )
                 )
                 _LogOptions = (
-                    _ExternalDependencyManager().get_singleton().import_module(
+                    _ExternalDependencyManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.log_options",
                         member="LogOptions",
                         is_member_callable=True,
                     )
                 )
                 _LogOptionsManager = (
-                    _ExternalDependencyManager().get_singleton().import_module(
+                    _ExternalDependencyManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.log_options_manager",
                         member="LogOptionsManager",
+                        is_member_callable=True,
+                    )
+                )
+                _LogLevelEnumManager = (
+                    _ExternalDependencyManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.log_level_enum_manager",
+                        member="LogLevelEnumManager",
+                        is_member_callable=True,
+                    )
+                )
+                _EnumConversionValue = (
+                    _ExternalDependencyManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.enum_conversion_value",
+                        member="EnumConversionValue",
                         is_member_callable=True,
                     )
                 )
@@ -205,12 +223,26 @@ def _allocate():
             return True
 
         def cache_log(self, message, log_level):
+            log_level_enum_manager = (
+                _LogLevelEnumManager()
+                    .read_singleton()
+            )
+            EnumConversionValue = (
+                _EnumConversionValue()
+            )
+
             self._cache.append(
                 (
                     message,
-                    _LogOptionsManager().get_singleton().generate_modified_defaults(
+                    _LogOptionsManager().read_singleton().generate_modified_defaults(
                         self._options,
-                        log_level=log_level,
+                        log_level=(
+                            log_level_enum_manager
+                                .convert_value(
+                                    log_level,
+                                    EnumConversionValue.CUSTOM
+                                )
+                        ),
                     ),
                 )
             )
@@ -231,7 +263,7 @@ def _allocate():
         def log_debug(self, message):
             return self.log(
                 message,
-                _LogOptionsManager().get_singleton().generate_modified_defaults(
+                _LogOptionsManager().read_singleton().generate_modified_defaults(
                     self._options,
                     log_level=_logging().DEBUG,
                 ),
@@ -240,7 +272,7 @@ def _allocate():
         def log_info(self, message):
             return self.log(
                 message,
-                _LogOptionsManager().get_singleton().generate_modified_defaults(
+                _LogOptionsManager().read_singleton().generate_modified_defaults(
                     self._options,
                     log_level=_logging().INFO,
                 ),
@@ -249,7 +281,7 @@ def _allocate():
         def log_warning(self, message):
             return self.log(
                 message,
-                _LogOptionsManager().get_singleton().generate_modified_defaults(
+                _LogOptionsManager().read_singleton().generate_modified_defaults(
                     self._options,
                     log_level=_logging().WARNING,
                 ),
@@ -258,7 +290,7 @@ def _allocate():
         def log_error(self, message):
             return self.log(
                 message,
-                _LogOptionsManager().get_singleton().generate_modified_defaults(
+                _LogOptionsManager().read_singleton().generate_modified_defaults(
                     self._options,
                     log_level=_logging().ERROR,
                 ),
@@ -267,7 +299,7 @@ def _allocate():
         def log_critical(self, message):
             return self.log(
                 message,
-                _LogOptionsManager().get_singleton().generate_modified_defaults(
+                _LogOptionsManager().read_singleton().generate_modified_defaults(
                     self._options,
                     log_level=_logging().CRITICAL,
                 ),
@@ -300,7 +332,7 @@ def _allocate():
                 path,
                 encoding=(
                     _TextEncodingDataManager()
-                        .get_singleton()
+                        .read_singleton()
                         .read_selected_encoding_type()
                 ),
             )

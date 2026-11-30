@@ -24,7 +24,11 @@ def _allocate():
             return (
                 self.base_setup_plugin_data({ 
                     "data": {
-                        "selected_script_process_type": "subprocess",
+                        "options": {
+                            "selected_script_process_type": (
+                                "subprocess"
+                            ),
+                        },
                         "valid_script_process_types": {
                             "shell",
                             "subprocess",
@@ -36,7 +40,7 @@ def _allocate():
         def read_selected_script_process_type(self):
             return (
                 self.read_one_data(
-                    ("selected_script_process_type",),
+                    ("options", "selected_script_process_type",),
                 ) or "subprocess"
             )
 
@@ -48,6 +52,14 @@ def _allocate():
                     "shell",
                     "subprocess",
                 }
+            )
+
+        def write_selected_script_process_type(self, value):
+            return (
+                self.write_one_data(
+                    ("options", "selected_script_process_type",),
+                    value,
+                )
             )
 
 

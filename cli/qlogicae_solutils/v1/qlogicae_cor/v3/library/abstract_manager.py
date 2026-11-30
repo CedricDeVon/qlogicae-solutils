@@ -20,7 +20,7 @@ def _allocate():
         def __exit__(self, exc_type, exc_value, traceback):
             self.shutdown()
 
-        def construct(self):
+        def construct(self):            
             return True
 
         def setup(self, kwargs):
@@ -38,6 +38,43 @@ def _allocate():
                 cls._singleton = cls()
 
             return cls._singleton
+
+        @classmethod
+        def throw_if_undefined(
+            cls,
+            value,
+        ):
+            if not value:
+                raise ValueError(f"requires 'defined' value type")
+
+            return False
+
+        @classmethod
+        def throw_if_invalid_instance(
+            cls,
+            value,
+            types,
+        ):
+            if not isinstance(value, types):
+                raise TypeError(
+                    f"requires '{types}' value type"
+                )
+
+            return False
+
+        @classmethod
+        def throw_if_invalid_callable(
+            cls,
+            value,
+        ):
+            if not callable(value):
+                raise TypeError(
+                    f"requires 'function' value type"
+                )
+
+            return False
+
+        
 
 
     _AbstractManager = __AbstractManager

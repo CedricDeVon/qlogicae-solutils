@@ -62,7 +62,12 @@ def _allocate():
 
             return True
 
-        def write_file(self, file_path, data):
+        def write_file(
+            self,
+            file_path,
+            data,
+            encoding=None,
+        ):
             path = _pathlib().Path(file_path)
 
             path.parent.mkdir(
@@ -70,9 +75,16 @@ def _allocate():
                 exist_ok=True,
             )
 
+            if not encoding:
+                encoding = (
+                    _TextEncodingDataManager()
+                        .read_singleton()
+                        .read_selected_encoding_type()
+                )
+
             with path.open(
                 mode="w",
-                encoding=_TextEncodingDataManager().read_selected_encoding_type(),
+                encoding=encoding,
             ) as file:
                 file.write(str(data))
 

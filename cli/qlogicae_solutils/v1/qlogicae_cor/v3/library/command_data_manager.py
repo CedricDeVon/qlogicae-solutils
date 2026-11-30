@@ -54,13 +54,29 @@ def _allocate():
             return (
                 self.read_one_data(
                     ("functions",)
-                )
+                ) or {}
             )
 
         def read_parser_options(self):
             return (
                 self.read_one_data(
                     ("parser_options",)
+                ) or {}
+            )
+
+        def write_functions(self, value):
+            return (
+                self.write_one_data(
+                    ("functions",),
+                    value
+                )
+            )
+
+        def write_parser_options(self, value):
+            return (
+                self.write_one_data(
+                    ("parser_options",),
+                    value
                 )
             )
 

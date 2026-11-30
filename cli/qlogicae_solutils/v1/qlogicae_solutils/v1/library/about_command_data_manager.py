@@ -5,7 +5,7 @@ __all__ = (
 _AboutCommandDataManager = None
 _ExternalDependencyManager = None
 
-_BuildDataManager = None
+_AboutCommandManager = None
 
 
 def _allocate():
@@ -14,6 +14,9 @@ def _allocate():
 
     from qlogicae_cor.v3.library.base_data_manager import (
         BaseDataManager
+    )
+    from qlogicae_cor.v3.library.method_wrapper_manager import (
+        MethodWrapperManager
     )
 
     class __AboutCommandDataManager(BaseDataManager()):
@@ -24,58 +27,39 @@ def _allocate():
 
             self.construct()
 
+        @MethodWrapperManager().standard_method_wrapper
         def construct(self):
             global _ExternalDependencyManager   
-            global _BuildDataManager
 
             if not _ExternalDependencyManager:                
                 from qlogicae_cor.v3.library.external_dependency_manager import (
                     ExternalDependencyManager    
                 )
 
+                global _AboutCommandManager
+
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
                 )
-                _BuildDataManager = (
+                _AboutCommandManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
                         .import_module(                    
-                            path="qlogicae_cor.v3.library.build_data_manager",
-                            member="BuildDataManager",
+                            path="qlogicae_solutils.v1.library.about_command_manager",
+                            member="AboutCommandManager",
                             is_member_callable=True,
                         )
                 )
 
             return True
 
-        def run_about_show_property_command(self, arguments):
-            if not isinstance(arguments, object) or not arguments:
-                raise ValueError("'arguments' must be defined")
-
-            result = True
-            names = (
-                (getattr(arguments, "names", tuple())
-                if not isinstance(arguments, tuple)
-                else arguments.get("names", tuple())) or tuple()
-            )
-
-            build_data_manager = (
-                _BuildDataManager()
+        @MethodWrapperManager().standard_method_wrapper
+        def setup_plugin_data(self):
+            about_command_manager = (
+                _AboutCommandManager()
                     .read_singleton()
             )
-            for name in names:
-                if not name:
-                    continue
 
-                print(
-                    build_data_manager.read_one_data(
-                        (name,)
-                    )
-                )
-
-            return result
-
-        def setup_plugin_data(self):
             return (
                 self.base_setup_plugin_data({
                     "data": {
@@ -92,11 +76,12 @@ def _allocate():
                                             "kwargs": { "help": "Display operations.", },
                                             "subcommands": [
                                                 {
-                                                    "name": "property",
+                                                    "name": "properties",
                                                     "args": (),
-                                                    "kwargs": { "help": "Display application property value.", },
+                                                    "kwargs": { "help": "Display one or more application property values.", },
                                                     "command_handler": (
-                                                        self.run_about_show_property_command
+                                                        about_command_manager
+                                                            .run_about_show_properties_command
                                                     ),
                                                     "arguments": [
                                                         {

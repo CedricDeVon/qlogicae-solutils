@@ -5,11 +5,8 @@ __all__ = (
 _FilesystemCommandDataManager = None
 _ExternalDependencyManager = None
 
-_FilesystemManager = None
-_FilesystemDataManager = None
-_FilesystemMetadataManager = None
-_FilesystemNavigationManager = None
-_FilesystemCompressionManager = None
+_FilesystemCommandManager = None
+
 
 def _allocate():
     global _allocate
@@ -35,452 +32,29 @@ def _allocate():
                     ExternalDependencyManager    
                 )
 
-                global _FilesystemManager
-                global _FilesystemDataManager
-                global _FilesystemMetadataManager
-                global _FilesystemNavigationManager
-                global _FilesystemCompressionManager
+                global _FilesystemCommandManager
 
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
                 )
-                _FilesystemManager = (
+                _FilesystemCommandManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
                         .import_module(                    
-                            path="qlogicae_cor.v3.library.filesystem_manager",
-                            member="FilesystemManager",
-                            is_member_callable=True,
-                        )
-                )
-                _FilesystemDataManager = (
-                    _ExternalDependencyManager()
-                        .read_singleton()
-                        .import_module(                    
-                            path="qlogicae_cor.v3.library.filesystem_data_manager",
-                            member="FilesystemDataManager",
-                            is_member_callable=True,
-                        )
-                )
-                _FilesystemNavigationManager = (
-                    _ExternalDependencyManager()
-                        .read_singleton()
-                        .import_module(                    
-                            path="qlogicae_cor.v3.library.filesystem_navigation_manager",
-                            member="FilesystemNavigationManager",
-                            is_member_callable=True,
-                        )
-                )
-                _FilesystemCompressionManager = (
-                    _ExternalDependencyManager()
-                        .read_singleton()
-                        .import_module(                    
-                            path="qlogicae_cor.v3.library.filesystem_compression_manager",
-                            member="FilesystemCompressionManager",
-                            is_member_callable=True,
-                        )
-                )
-                _FilesystemMetadataManager = (
-                    _ExternalDependencyManager()
-                        .read_singleton()
-                        .import_module(                    
-                            path="qlogicae_cor.v3.library.filesystem_metadata_manager",
-                            member="FilesystemMetadataManager",
+                            path="qlogicae_solutils.v1.library.filesystem_command_manager",
+                            member="FilesystemCommandManager",
                             is_member_callable=True,
                         )
                 )
 
             return True
 
-        def setup_argument_callback(self, arguments):
-            if isinstance(arguments, dict):
-                argument = arguments.get
-            else:
-                argument = lambda name, default=None: getattr(
-                    arguments,
-                    name,
-                    default
-                )
-
-            return (
-                argument
-            )
-
-        def run_filesystem_create_folders_command(self, arguments):
-            if not isinstance(arguments, object) or not arguments:
-                raise TypeError("")
-
-            target_filesystem_paths = (
-                self.setup_argument_callback(arguments)(
-                    "target_filesystem_paths",
-                )
-            )
-            if not target_filesystem_paths:
-                return True
-
-            filesystem_manager = (
-                _FilesystemManager()
-                    .read_singleton()
-            )
-
-            result = True
-            result = (
-                filesystem_manager
-                    .create_folders({
-                        "target_filesystem_paths": (
-                            target_filesystem_paths
-                        ),
-                    })
-            )
-            return result
-
-        def run_filesystem_create_files_command(self, arguments):
-            if not isinstance(arguments, object) or not arguments:
-                raise TypeError("")
-
-            target_filesystem_paths = (
-                self.setup_argument_callback(arguments)(
-                    "target_filesystem_paths",
-                )
-            )
-            if not target_filesystem_paths:
-                return True
-
-            content = (
-                self.setup_argument_callback(arguments)(
-                    "content",
-                )
-            )
-            is_overwrite_enabled = (
-                self.setup_argument_callback(arguments)(
-                    "is_overwrite_enabled",
-                )
-            )
-
-            filesystem_manager = (
-                _FilesystemManager()
-                    .read_singleton()
-            )
-
-            result = True
-            result = (
-                filesystem_manager
-                    .create_files({
-                        "target_filesystem_paths": (
-                            target_filesystem_paths
-                        ),
-                        "content": (
-                            content
-                        ),
-                        "is_overwrite_enabled": (
-                            is_overwrite_enabled
-                        ),
-                    })
-            )
-            return result
-
-        def run_filesystem_remove_command(self, arguments):
-            if not isinstance(arguments, object) or not arguments:
-                raise TypeError("")
-
-            target_filesystem_paths = (
-                self.setup_argument_callback(arguments)(
-                    "target_filesystem_paths",
-                )
-            )
-            if not target_filesystem_paths:
-                return True
-
-            target_regex_patterns = (
-                self.setup_argument_callback(arguments)(
-                    "target_regex_patterns",
-                )
-            )
-            excluded_filesystem_paths = (
-                self.setup_argument_callback(arguments)(
-                    "excluded_filesystem_paths",
-                )
-            )
-            excluded_regex_patterns = (
-                self.setup_argument_callback(arguments)(
-                    "excluded_regex_patterns",
-                )
-            )
-
-            filesystem_manager = (
-                _FilesystemManager()
-                    .read_singleton()
-            )
-
-            result = True
-            result = (
-                filesystem_manager
-                    .remove_paths({
-                        "target_filesystem_paths": (
-                            target_filesystem_paths
-                        ),
-                        "target_regex_patterns": (
-                            target_regex_patterns
-                        ),
-                        "excluded_filesystem_paths": (
-                            excluded_filesystem_paths
-                        ),
-                        "excluded_regex_patterns": (
-                            excluded_regex_patterns
-                        ),
-                    })
-            )
-            return result
-
-        def run_filesystem_move_command(self, arguments):
-            if not isinstance(arguments, object) or not arguments:
-                raise TypeError("")
-
-            input_filesystem_path = (
-                self.setup_argument_callback(arguments)(
-                    "input_filesystem_path",
-                )
-            )
-            if not input_filesystem_path:
-                return True
-
-            output_filesystem_path = (
-                self.setup_argument_callback(arguments)(
-                    "output_filesystem_path",
-                )
-            )
-            if not output_filesystem_path:
-                return True
-
-            input_regex_patterns = (
-                self.setup_argument_callback(arguments)(
-                    "input_regex_patterns",
-                )
-            )
-
-            filesystem_manager = (
-                _FilesystemManager()
-                    .read_singleton()
-            )
-
-            result = True
-            result = (
-                filesystem_manager
-                    .move_path({
-                        "input_filesystem_path": (
-                            input_filesystem_path
-                        ),
-                        "output_filesystem_path": (
-                            output_filesystem_path
-                        ),
-                        "input_regex_patterns": (
-                            input_regex_patterns
-                        ),
-                    })
-            )
-            return result
-
-        def run_filesystem_copy_command(self, arguments):
-            if not isinstance(arguments, object) or not arguments:
-                raise TypeError("")
-
-            input_filesystem_paths = (
-                self.setup_argument_callback(arguments)(
-                    "input_filesystem_paths",
-                )
-            )
-            if not input_filesystem_paths:
-                return True
-
-            output_filesystem_paths = (
-                self.setup_argument_callback(arguments)(
-                    "output_filesystem_paths",
-                )
-            )
-            if not output_filesystem_paths:
-                return True
-
-            input_regex_patterns = (
-                self.setup_argument_callback(arguments)(
-                    "input_regex_patterns",
-                )
-            )
-
-            filesystem_manager = (
-                _FilesystemManager()
-                    .read_singleton()
-            )
-
-            result = True
-            result = (
-                filesystem_manager
-                    .copy_paths({
-                        "input_filesystem_paths": (
-                            input_filesystem_paths
-                        ),
-                        "output_filesystem_paths": (
-                            output_filesystem_paths
-                        ),
-                        "input_regex_patterns": (
-                            input_regex_patterns
-                        ),
-                    })
-            )
-            return result
-
-        def run_filesystem_compress_command(self, arguments):
-            if not isinstance(arguments, object) or not arguments:
-                raise TypeError("")
-
-            input_filesystem_paths = (
-                self.setup_argument_callback(arguments)(
-                    "input_filesystem_paths",
-                )
-            )
-            if not input_filesystem_paths:
-                return True
-
-            output_filesystem_paths = (
-                self.setup_argument_callback(arguments)(
-                    "output_filesystem_paths",
-                )
-            )
-            if not output_filesystem_paths:
-                return True
-
-            excluded_filesystem_paths = (
-                self.setup_argument_callback(arguments)(
-                    "excluded_filesystem_paths",
-                )
-            )
-            input_regex_patterns = (
-                self.setup_argument_callback(arguments)(
-                    "input_regex_patterns",
-                )
-            )
-            excluded_regex_patterns = (
-                self.setup_argument_callback(arguments)(
-                    "excluded_regex_patterns",
-                )
-            )
-            file_type = (
-                self.setup_argument_callback(arguments)(
-                    "file_type",
-                )
-            )
-            compression_type = (
-                self.setup_argument_callback(arguments)(
-                    "compression_type",
-                )
-            )
-            compression_level = (
-                self.setup_argument_callback(arguments)(
-                    "compression_level",
-                )
-            )
-            is_zip_64_allowed = (
-                self.setup_argument_callback(arguments)(
-                    "is_zip_64_allowed",
-                )
-            )
-            is_timestamp_strict = (
-                self.setup_argument_callback(arguments)(
-                    "is_timestamp_strict",
-                )
-            )
-
-            filesystem_compression_manager = (
-                _FilesystemCompressionManager()
-                    .read_singleton()
-            )
-
-            result = True
-            result = (
-                filesystem_compression_manager
-                    .compress_paths({
-                        "input_filesystem_paths": (
-                            input_filesystem_paths
-                        ),
-                        "output_filesystem_paths": (
-                            output_filesystem_paths
-                        ),
-                        "excluded_filesystem_paths": (
-                            excluded_filesystem_paths
-                        ),
-                        "input_regex_patterns": (
-                            input_regex_patterns
-                        ),
-                        "excluded_regex_patterns": (
-                            excluded_regex_patterns
-                        ),
-                        "file_type": (
-                            file_type
-                        ),
-                        "compression_type": (
-                            compression_type
-                        ),
-                        "compression_level": (
-                            compression_level
-                        ),
-                        "is_zip_64_allowed": (
-                            is_zip_64_allowed
-                        ),
-                        "is_timestamp_strict": (
-                            is_timestamp_strict
-                        ),
-                    })
-            )
-            return result
-
-        def run_filesystem_extract_command(self, arguments):
-            if not isinstance(arguments, object) or not arguments:
-                raise TypeError("")
-
-            input_filesystem_path = (
-                self.setup_argument_callback(arguments)(
-                    "input_filesystem_path"
-                )
-            )
-            if not input_filesystem_path:
-                return True
-
-            output_filesystem_path = (
-                self.setup_argument_callback(arguments)(
-                    "output_filesystem_path"
-                )
-            )
-            if not output_filesystem_path:
-                return True
-
-            is_overwrite_enabled = (
-                self.setup_argument_callback(arguments)(
-                    "is_overwrite_enabled"
-                )
-            )
-
-            filesystem_compression_manager = (
-                _FilesystemCompressionManager()
-                    .read_singleton()
-            )
-
-            result = True
-            result = (
-                filesystem_compression_manager
-                    .extract_path({
-                        "input_filesystem_path": (
-                            input_filesystem_path
-                        ),
-                        "output_filesystem_path": (
-                            output_filesystem_path
-                        ),
-                        "is_overwrite_enabled": (
-                            is_overwrite_enabled
-                        ),
-                    })
-            )
-            return result
-
         def setup_plugin_data(self):
+            filesystem_command_manager = (
+                _FilesystemCommandManager()
+                    .read_singleton()
+            )
+
             return (
                 self.base_setup_plugin_data({
                     "data": {
@@ -500,7 +74,8 @@ def _allocate():
                                                     "args": (),
                                                     "kwargs": { "help": "Create folders.", },
                                                     "command_handler": (
-                                                        self.run_filesystem_create_folders_command
+                                                        filesystem_command_manager
+                                                            .run_filesystem_create_folders_command
                                                     ),
                                                     "arguments": [
                                                         {
@@ -524,7 +99,8 @@ def _allocate():
                                                     "args": (),
                                                     "kwargs": { "help": "Create files.", },
                                                     "command_handler": (
-                                                        self.run_filesystem_create_files_command
+                                                        filesystem_command_manager
+                                                            .run_filesystem_create_files_command
                                                     ),
                                                     "arguments": [
                                                         {
@@ -575,7 +151,8 @@ def _allocate():
                                             "name": "remove",
                                             "kwargs": { "help": "Remove filesystem paths.", },
                                             "command_handler": (
-                                                self.run_filesystem_remove_command
+                                                filesystem_command_manager
+                                                    .run_filesystem_remove_command
                                             ),
                                             "arguments": [
                                                 {
@@ -640,7 +217,8 @@ def _allocate():
                                             "name": "move",
                                             "kwargs": { "help": "Move filesystem paths.", },
                                             "command_handler": (
-                                                self.run_filesystem_move_command
+                                                filesystem_command_manager
+                                                    .run_filesystem_move_command
                                             ),
                                             "arguments": [
                                                 {
@@ -687,7 +265,8 @@ def _allocate():
                                             "name": "copy",
                                             "kwargs": { "help": "Copy filesystem paths.", },
                                             "command_handler": (
-                                                self.run_filesystem_copy_command
+                                                filesystem_command_manager
+                                                    .run_filesystem_copy_command
                                             ),
                                             "arguments": [
                                                 {
@@ -738,7 +317,8 @@ def _allocate():
                                             "name": "compress",
                                             "kwargs": { "help": "Compress filesystem paths.", },
                                             "command_handler": (
-                                                self.run_filesystem_compress_command
+                                                filesystem_command_manager
+                                                    .run_filesystem_compress_command
                                             ),
                                             "arguments": [
                                                 {
@@ -882,7 +462,8 @@ def _allocate():
                                             "name": "extract",
                                             "kwargs": { "help": "Extract compressed files.", },
                                             "command_handler": (
-                                                self.run_filesystem_extract_command
+                                                filesystem_command_manager
+                                                    .run_filesystem_extract_command
                                             ),
                                             "arguments": [
                                                 {

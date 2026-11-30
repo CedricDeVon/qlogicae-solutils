@@ -24,7 +24,6 @@ def _allocate():
         def construct(self):
             global _ExternalDependencyManager
 
-
             if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
 

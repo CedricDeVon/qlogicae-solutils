@@ -75,15 +75,15 @@ def _allocate():
                     .read_singleton()
             )
             
-            plugin_data = (
+            options = (
                 file_log_data_manager
-                    .read_all_data()
+                    .read_options()
             )
-            if not plugin_data:
+            if not options:
                 return True
 
             is_file_logging_enabled_data = (
-                plugin_data.get(
+                options.get(
                     "is_enabled",
                     False
                 )
@@ -100,7 +100,7 @@ def _allocate():
                     file_log_manager
                         .setup({
                             "options": _LogOptions()(
-                                **plugin_data
+                                **options
                             )
                         }) and result
                 )
@@ -113,15 +113,15 @@ def _allocate():
                     .read_singleton()
             )
             
-            plugin_data = (
+            options = (
                 file_log_data_manager
-                    .read_all_data()
+                    .read_options()
             )
-            if not plugin_data:
+            if not options:
                 return True
 
             is_file_logging_enabled_data = (
-                plugin_data.get(
+                options.get(
                     "is_enabled",
                     False
                 )

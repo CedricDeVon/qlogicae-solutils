@@ -9,6 +9,8 @@ _time = None
 _datetime = None
 _TimeUnit = None
 _Timestamp = None
+_TimeZoneEnumManager = None
+_EnumConversionValue = None
 _TimeZoneDataManager = None
 _TimestampDataManager = None
 
@@ -34,6 +36,8 @@ def _allocate():
                 global _datetime
                 global _TimeUnit
                 global _Timestamp
+                global _TimeZoneEnumManager
+                global _EnumConversionValue
                 global _TimeZoneDataManager
                 global _TimestampDataManager
 
@@ -55,6 +59,20 @@ def _allocate():
                     _ExternalDependencyManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.time_unit",
                         member="TimeUnit",
+                        is_member_callable=True,
+                    )
+                )
+                _TimeZoneEnumManager = (
+                    _ExternalDependencyManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.time_zone_enum_manager",
+                        member="TimeZoneEnumManager",
+                        is_member_callable=True,
+                    )
+                )
+                _EnumConversionValue = (
+                    _ExternalDependencyManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.enum_conversion_value",
+                        member="EnumConversionValue",
                         is_member_callable=True,
                     )
                 )
@@ -102,11 +120,23 @@ def _allocate():
 
             timestamp_nanoseconds = _time().time_ns()
 
-            current = _datetime().datetime.fromtimestamp(
-                timestamp_nanoseconds / 1_000_000_000,
+            time_zone_type_string = (
                 _TimeZoneDataManager()
                     .read_singleton()
-                    .read_selected_time_zone_type(),
+                    .read_selected_time_zone_type()
+            )            
+            time_zone_type = (
+                _TimeZoneEnumManager()
+                    .read_singleton()
+                    .convert_value(
+                        time_zone_type_string,
+                        _EnumConversionValue().CUSTOM
+                    )
+            )
+
+            current = _datetime().datetime.fromtimestamp(
+                timestamp_nanoseconds / 1_000_000_000,
+                time_zone_type,
             )
 
             timestamp_data_manager = (
