@@ -463,8 +463,8 @@ def _allocate():
             return (
                 plugin_item.get(
                     "layer",
-                    1
-                ) or 1
+                    0
+                ) or 0
             )
 
         def setup_plugin_data_kwargs(self, kwargs):
@@ -472,7 +472,7 @@ def _allocate():
                 raise TypeError("")
 
             if "layer" not in kwargs:
-                kwargs["layer"] = 1
+                kwargs["layer"] = 0
 
             if "root_key_path" not in kwargs:
                 kwargs["root_key_path"] = ""

@@ -39,15 +39,11 @@ def _allocate():
     from qlogicae_cor.v3.library.abstract_manager import (
         AbstractManager
     )
-    from qlogicae_cor.v3.library.method_wrapper_manager import (
-        MethodWrapperManager
-    )
 
     class __ApplicationManager(AbstractManager()):
         def __init__(self):
             self.construct()
 
-        @MethodWrapperManager().standard_method_wrapper
         def construct(self):
             global _ExternalDependencyManager
 
@@ -240,7 +236,6 @@ def _allocate():
 
             return True
 
-        @MethodWrapperManager().standard_method_wrapper
         def run(self):
             plugin_manager = (
                 _PluginManager()
@@ -264,6 +259,7 @@ def _allocate():
                     "qlogicae/solutils/v1/public/plugin",
                 ),
                 "internal_objects": (
+                    _DebugPluginManager().read_singleton(),
                     _HardwarePluginManager().read_singleton(),
                     _BuildPluginManager().read_singleton(),                    
                     _TextEncodingPluginManager().read_singleton(),
@@ -275,7 +271,6 @@ def _allocate():
                     _FilesystemNavigationPluginManager().read_singleton(),
                     _FileLogPluginManager().read_singleton(),
                     _WorkflowPluginManager().read_singleton(),
-                    _DebugPluginManager().read_singleton(),
                     _CommandPluginManager().read_singleton(),
 
                     _WorkflowCommandPluginManager().read_singleton(),

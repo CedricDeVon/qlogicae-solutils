@@ -25,7 +25,7 @@ def _allocate():
                 self.base_setup_plugin_data({
                     "data": {
                         "options": {
-                            "is_enabled": True,
+                            "is_enabled": False
                         }
                     }
                 })

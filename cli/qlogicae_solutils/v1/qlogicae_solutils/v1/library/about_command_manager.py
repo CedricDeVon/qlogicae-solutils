@@ -16,8 +16,8 @@ def _allocate():
     from qlogicae_cor.v3.library.abstract_manager import (
         AbstractManager
     )
-    from qlogicae_cor.v3.library.method_wrapper_manager import (
-        MethodWrapperManager
+    from qlogicae_cor.v3.library.decorator_manager import (
+        DecoratorManager
     )
 
     class __AboutCommandManager(AbstractManager()):
@@ -26,7 +26,9 @@ def _allocate():
 
             self.construct()
 
-        @MethodWrapperManager().standard_method_wrapper
+        @DecoratorManager().read_singleton().standard_method_wrapper({
+            "file_reference": __file__
+        })
         def construct(self):
             global _ExternalDependencyManager   
 
@@ -62,7 +64,9 @@ def _allocate():
 
             return True
 
-        @MethodWrapperManager().standard_method_wrapper
+        @DecoratorManager().read_singleton().standard_method_wrapper({
+            "file_reference": __file__
+        })
         def run_about_show_properties_command(self, arguments):
             if not isinstance(arguments, (dict, object)) or not arguments:
                 raise TypeError("")

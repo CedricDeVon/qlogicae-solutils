@@ -17,9 +17,6 @@ def _allocate():
     from qlogicae_cor.v3.library.abstract_manager import (
         AbstractManager
     )
-    from qlogicae_cor.v3.library.method_wrapper_manager import (
-        MethodWrapperManager
-    )
 
     class __WorkflowCommandManager(AbstractManager()):
         def __init__(self):
@@ -27,7 +24,6 @@ def _allocate():
 
             self.construct()
 
-        @MethodWrapperManager().standard_method_wrapper
         def construct(self):
             global _ExternalDependencyManager   
 
@@ -73,7 +69,6 @@ def _allocate():
 
             return True
 
-        @MethodWrapperManager().standard_method_wrapper
         def run_workflow_show_selections_command(self, arguments):
             if not isinstance(arguments, (dict, object)) or not arguments:
                 raise TypeError("")
@@ -98,7 +93,6 @@ def _allocate():
 
             return True
 
-        @MethodWrapperManager().standard_method_wrapper
         def run_workflow_run_selections_command(self, arguments):
             if not isinstance(arguments, (dict, object)) or not arguments:
                 raise TypeError("")

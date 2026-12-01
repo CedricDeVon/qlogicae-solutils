@@ -54,7 +54,7 @@ def _allocate():
 
             return True
 
-        def handle_checkpoint(self, kwargs):
+        def run_checkpoint(self, kwargs):
             if not isinstance(kwargs, (dict)):
                 raise TypeError("")
 
@@ -68,18 +68,11 @@ def _allocate():
             ):
                 return True
 
-            method_reference = (
-                kwargs.get(
-                    "method_reference",
-                    None,
-                ) or None
+            file_log_manager = (
+                _FileLogManager()
+                    .read_singleton()
             )
-            message = (
-                kwargs.get(
-                    "message",
-                    "",
-                ) or ""
-            )
+
             log_level = (
                 kwargs.get(
                     "log_level",
@@ -87,18 +80,57 @@ def _allocate():
                 ) or "debug"
             )
 
-            file_log_manager = (
-                _FileLogManager()
-                    .read_singleton()
-            )
-
             result = True
             result = file_log_manager.cache_log(
-                f"{method_reference} | {message}",
+                self.write_file_log_message(kwargs),
                 log_level,
             )
 
             return result
+
+        def write_file_log_message(self, kwargs):
+            if not isinstance(kwargs, (dict)):
+                raise TypeError("")
+
+            message = (
+                kwargs.get(
+                    "message",
+                    "",
+                ) or ""
+            )
+            method_reference = (
+                kwargs.get(
+                    "method_reference",
+                    None,
+                ) or None
+            )
+            decorator_reference = (
+                kwargs.get(
+                    "decorator_reference",
+                    None,
+                ) or None
+            )
+            class_reference = (
+                kwargs.get(
+                    "class_reference",
+                    None,
+                ) or None
+            )
+            file_reference = (
+                kwargs.get(
+                    "file_reference",
+                    None,
+                ) or None
+            )
+
+            return (
+                f"{f"{message} | " if message else ""}"
+                f"{f"{method_reference} | " if method_reference else ""}"
+                f"{f"{decorator_reference} | " if decorator_reference else ""}"
+                f"{f"{class_reference} | " if class_reference else ""}"
+                f"{f"{file_reference}" if file_reference else ""}"
+            )
+
 
 
     _DebugManager = __DebugManager
@@ -113,8 +145,6 @@ def DebugManager():
 
 
 # DebugManager()
-
-
 
 # Requirements
 # - nanosecond start and end

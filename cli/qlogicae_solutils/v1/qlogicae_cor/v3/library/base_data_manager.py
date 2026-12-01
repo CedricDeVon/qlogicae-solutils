@@ -111,8 +111,8 @@ def _allocate():
         def read_callback(self, callback_name):
             data = (
                 self.read_one_data(
-                        (callback_name,)
-                    )
+                    (callback_name,)
+                )
             )
 
             return (
