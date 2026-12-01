@@ -28,9 +28,9 @@ def run_script(
         raise TypeError("")
 
     if not _sys:
+        import pathlib
         import subprocess  # nosec B404
         import sys  # nosec B404
-        import pathlib
 
         _sys = (
             sys
@@ -64,7 +64,7 @@ def run_script(
 
     except (OSError, ValueError, RuntimeError) as error:
         print(f"{error}", file=sys.stderr)
-        
+
         return 1
-    
+
 

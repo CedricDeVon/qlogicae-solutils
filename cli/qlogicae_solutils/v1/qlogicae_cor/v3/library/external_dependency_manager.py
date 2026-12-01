@@ -6,8 +6,8 @@ _ImportTarget = None
 _ExternalDependencyManager = None
 
 def _allocate():
-    global _allocate    
-    global _ExternalDependencyManager        
+    global _allocate
+    global _ExternalDependencyManager
 
     from .abstract_manager import AbstractManager
 
@@ -58,9 +58,7 @@ def _allocate():
             global _ImportTarget
 
             if not _ImportTarget:
-                from qlogicae_cor.v3.library.import_target import (
-                    ImportTarget
-                )
+                from qlogicae_cor.v3.library.import_target import ImportTarget
 
                 _ImportTarget = (
                     ImportTarget()

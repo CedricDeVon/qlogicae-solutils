@@ -27,14 +27,14 @@ def _allocate():
                 from .external_dependency_manager import ExternalDependencyManager
 
                 global _TextIoDataManager
-                
+
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
                 )
                 _TextIoDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.text_io_data_manager",
                             member="TextIoDataManager",
                             is_member_callable=True,
@@ -43,7 +43,7 @@ def _allocate():
 
             self.base_construct({
                 "data_manager": _TextIoDataManager
-            })        
+            })
 
             return True
 

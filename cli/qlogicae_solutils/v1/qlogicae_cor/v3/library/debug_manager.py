@@ -15,7 +15,7 @@ def _allocate():
 
     from .abstract_manager import AbstractManager
 
-    class __DebugManager(AbstractManager()):        
+    class __DebugManager(AbstractManager()):
         def __init__(self):
             super().__init__()
 
@@ -36,7 +36,7 @@ def _allocate():
                 _FileLogManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.file_log_manager",
                             member="FileLogManager",
                             is_member_callable=True,
@@ -45,7 +45,7 @@ def _allocate():
                 _DebugDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.debug_data_manager",
                             member="DebugDataManager",
                             is_member_callable=True,
@@ -157,7 +157,7 @@ def DebugManager():
 # _TimestampManager = (
 #     _ExternalDependencyManager()
 #         .read_singleton()
-#         .import_module(                    
+#         .import_module(
 #             path="qlogicae_cor.v3.library.timestamp_manager",
 #             member="TimestampManager",
 #             is_member_callable=True,
@@ -166,7 +166,7 @@ def DebugManager():
 # _RuntimeMemoryManager = (
 #     _ExternalDependencyManager()
 #         .read_singleton()
-#         .import_module(                    
+#         .import_module(
 #             path="qlogicae_cor.v3.library.runtime_memory_manager",
 #             member="RuntimeMemoryManager",
 #             is_member_callable=True,

@@ -13,12 +13,8 @@ def _allocate():
     global _allocate
     global _AboutCommandManager
 
-    from qlogicae_cor.v3.library.abstract_manager import (
-        AbstractManager
-    )
-    from qlogicae_cor.v3.library.decorator_manager import (
-        DecoratorManager
-    )
+    from qlogicae_cor.v3.library.abstract_manager import AbstractManager
+    from qlogicae_cor.v3.library.decorator_manager import DecoratorManager
 
     class __AboutCommandManager(AbstractManager()):
         def __init__(self):
@@ -26,15 +22,12 @@ def _allocate():
 
             self.construct()
 
-        @DecoratorManager().read_singleton().standard_method_wrapper({
-            "file_reference": __file__
-        })
         def construct(self):
-            global _ExternalDependencyManager   
+            global _ExternalDependencyManager
 
-            if not _ExternalDependencyManager:                
+            if not _ExternalDependencyManager:
                 from qlogicae_cor.v3.library.external_dependency_manager import (
-                    ExternalDependencyManager    
+                    ExternalDependencyManager,
                 )
 
                 global _KwargsManager
@@ -46,7 +39,7 @@ def _allocate():
                 _BuildDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.build_data_manager",
                             member="BuildDataManager",
                             is_member_callable=True,
@@ -55,7 +48,7 @@ def _allocate():
                 _KwargsManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.kwargs_manager",
                             member="KwargsManager",
                             is_member_callable=True,
@@ -64,7 +57,7 @@ def _allocate():
 
             return True
 
-        @DecoratorManager().read_singleton().standard_method_wrapper({
+        @DecoratorManager().read_singleton().application_method_wrapper({
             "file_reference": __file__
         })
         def run_about_show_properties_command(self, arguments):

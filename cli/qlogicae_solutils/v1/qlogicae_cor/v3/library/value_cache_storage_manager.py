@@ -117,7 +117,7 @@ def _allocate():
         def read_specified_cache(self, typename="values"):
             if not isinstance(typename, (str)) or not typename:
                 raise TypeError("")
-                
+
             typename = self._normalize_typename(typename)
 
             if typename == "values":
@@ -374,7 +374,7 @@ def _allocate():
         def display_one_data(self, key_path, typename="values"):
             if not isinstance(key_path, (tuple, list)):
                 raise TypeError("")
-                
+
             if not isinstance(typename, (str)) or not typename:
                 raise TypeError("")
 

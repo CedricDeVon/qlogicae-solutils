@@ -10,9 +10,7 @@ def _allocate():
     global _allocate
     global _PlaceholderDataManager
 
-    from .base_data_manager import (
-        BaseDataManager
-    )
+    from .base_data_manager import BaseDataManager
 
     class __PlaceholderDataManager(BaseDataManager()):
         def __init__(self):
@@ -22,14 +20,14 @@ def _allocate():
 
         def setup_plugin_data(self):
             return (
-                self.base_setup_plugin_data({ 
+                self.base_setup_plugin_data({
                     "data": {
                         "none": "None",
                         "not_a_number": "NaN",
                         "redacted": "REDACTED",
                         "expunged": "EXPUNGED",
                         "censored": "CENSORED",
-                    }                  
+                    }
                 })
             )
 

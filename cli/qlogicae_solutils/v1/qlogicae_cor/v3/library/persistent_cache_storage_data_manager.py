@@ -12,9 +12,7 @@ def _allocate():
     global _allocate
     global _PersistentCacheStorageDataManager
 
-    from .base_data_manager import (
-        BaseDataManager
-    )
+    from .base_data_manager import BaseDataManager
 
     class __PersistentCacheStorageDataManager(BaseDataManager()):
         def __init__(self):
@@ -38,7 +36,7 @@ def _allocate():
                 _TextEncodingDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.text_encoding_data_manager",
                             member="TextEncodingDataManager",
                             is_member_callable=True,
@@ -54,7 +52,7 @@ def _allocate():
             )
 
             return (
-                self.base_setup_plugin_data({ 
+                self.base_setup_plugin_data({
                     "data": {
                         "root": {
                             "database_path": "data.db",
@@ -69,7 +67,7 @@ def _allocate():
                             "auto_remove_invalid": True,
                             "sync_on_write": False,
                         },
-                    }                  
+                    }
                 })
             )
 

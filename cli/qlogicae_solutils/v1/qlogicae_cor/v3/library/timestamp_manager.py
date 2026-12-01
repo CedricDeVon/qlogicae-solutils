@@ -124,7 +124,7 @@ def _allocate():
                 _TimeZoneDataManager()
                     .read_singleton()
                     .read_selected_time_zone_type()
-            )            
+            )
             time_zone_type = (
                 _TimeZoneEnumManager()
                     .read_singleton()

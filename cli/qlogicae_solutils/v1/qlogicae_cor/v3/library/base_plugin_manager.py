@@ -8,7 +8,7 @@ def _allocate():
     global _allocate
     global _BasePluginManager
 
-    from .abstract_manager import AbstractManager        
+    from .abstract_manager import AbstractManager
 
     class __BasePluginManager(AbstractManager()):
         __slots__ = (
@@ -44,7 +44,7 @@ def _allocate():
             data_manager = (
                 self._data_manager()
                     .read_singleton()
-            )            
+            )
 
             on_pre_export = (
                 data_manager.read_callback(
@@ -102,13 +102,13 @@ def _allocate():
 
             return result
 
-        def run_plugin(self):       
+        def run_plugin(self):
             data_manager = (
                 self._data_manager()
                     .read_singleton()
             )
 
-            result = True            
+            result = True
             on_pre_run = (
                 data_manager.read_callback(
                     "on_pre_run"
@@ -131,13 +131,13 @@ def _allocate():
 
             return result
 
-        def shutdown_plugin(self):     
+        def shutdown_plugin(self):
             data_manager = (
                 self._data_manager()
                     .read_singleton()
             )
 
-            result = True            
+            result = True
             on_pre_shutdown = (
                 data_manager.read_callback(
                     "on_pre_shutdown"
@@ -168,11 +168,11 @@ def _allocate():
             result = True
             return result
 
-        def on_run_plugin(self):            
+        def on_run_plugin(self):
             result = True
             return result
 
-        def on_shutdown_plugin(self):            
+        def on_shutdown_plugin(self):
             result = True
             return result
 

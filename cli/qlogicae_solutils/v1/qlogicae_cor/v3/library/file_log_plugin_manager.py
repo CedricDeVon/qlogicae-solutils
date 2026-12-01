@@ -20,11 +20,11 @@ def _allocate():
         def __init__(self):
             super().__init__()
 
-            self.construct()        
+            self.construct()
 
         def construct(self):
             global _ExternalDependencyManager
-                    
+
             if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
 
@@ -38,7 +38,7 @@ def _allocate():
                 _LogOptions = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.log_options",
                             member="LogOptions",
                             is_member_callable=True,
@@ -47,7 +47,7 @@ def _allocate():
                 _FileLogManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.file_log_manager",
                             member="FileLogManager",
                             is_member_callable=True,
@@ -56,7 +56,7 @@ def _allocate():
                 _FileLogDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.file_log_data_manager",
                             member="FileLogDataManager",
                             is_member_callable=True,
@@ -65,16 +65,16 @@ def _allocate():
 
             self.base_construct({
                 "data_manager": _FileLogDataManager
-            })        
+            })
 
             return True
 
-        def on_setup_plugin(self):            
+        def on_setup_plugin(self):
             file_log_data_manager = (
                 _FileLogDataManager()
                     .read_singleton()
             )
-            
+
             options = (
                 file_log_data_manager
                     .read_options()
@@ -107,12 +107,12 @@ def _allocate():
 
             return result
 
-        def on_shutdown_plugin(self):                        
+        def on_shutdown_plugin(self):
             file_log_data_manager = (
                 _FileLogDataManager()
                     .read_singleton()
             )
-            
+
             options = (
                 file_log_data_manager
                     .read_options()

@@ -4,8 +4,9 @@ __all__ = (
 
 _re = None
 _pathlib = None
-_collections_abc = None
 _MacrosManager = None
+_collections_abc = None
+_MacrosDataManager = None
 _TextEncodingDataManager = None
 _ExternalDependencyManager = None
 
@@ -31,8 +32,9 @@ def _allocate():
                 global _re
                 global _pathlib
                 global _collections_abc
+                global _MacrosDataManager
                 global _TextEncodingDataManager
-                
+
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
                 )
@@ -141,10 +143,16 @@ def _allocate():
                             continue
 
                         if dependency not in values:
-                            raise ValueError(f"'{key}' references unknown macro "f"'{dependency}'")
+                            raise ValueError(
+                                f"'{key}' references unknown "
+                                f"macro "f"'{dependency}'"
+                            )
 
                         if dependency in visiting:
-                            raise ValueError(f""f"'{key}' is a circular macro reference to '{dependency}'")
+                            raise ValueError(
+                                f"'{key}' is a circular macro "
+                                f"reference to '{dependency}'"
+                            )
 
                         if dependency not in dependencies:
                             dependencies.append(dependency)
@@ -237,10 +245,16 @@ def _allocate():
                         dependency = match.group(1)
 
                         if dependency not in values:
-                            raise KeyError(f"'{current_key}' references unknown '{dependency}' macros")
+                            raise KeyError(
+                                f"'{current_key}' references unknown "
+                                f"'{dependency}' macros"
+                            )
 
                         if dependency in stack:
-                            raise ValueError(f"'{current_key}' is a circular macro reference to '{dependency}'")
+                            raise ValueError(
+                                f"'{current_key}' is a circular macro "
+                                f"reference to '{dependency}'"
+                            )
 
                         if dependency not in cache:
                             if dependency not in dependencies:
@@ -284,7 +298,7 @@ def _allocate():
                     macros_data_manager
                         .read_selected_macros_pattern()
                 )
-                
+
                 def replace(match):
                     key = match.group(1)
 

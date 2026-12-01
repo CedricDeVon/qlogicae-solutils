@@ -46,7 +46,7 @@ def _allocate():
 
             if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
-                
+
                 global _ObjectMergeManager
                 global _PythonModuleManager
                 global _ValueCacheStorageManager
@@ -90,7 +90,7 @@ def _allocate():
         def setup(
             self,
             kwargs,
-        ):  
+        ):
             if not isinstance(kwargs, (dict)):
                 raise TypeError("")
 
@@ -173,7 +173,7 @@ def _allocate():
                     .read_singleton()
             )
 
-            external_modules = tuple()        
+            external_modules = tuple()
             if target_filesystem_paths:
                 external_modules = tuple(
                     _PythonModuleManager()
@@ -183,7 +183,7 @@ def _allocate():
                             is_recursive
                         )
                 )
-                
+
 
             plugin_items = (
                 internal_objects +
@@ -191,7 +191,7 @@ def _allocate():
                 external_objects +
                 external_modules
             )
-            if is_export_call_enabled:                
+            if is_export_call_enabled:
                 temporary_plugin_items = []
                 for plugin_item in plugin_items:
                     if not isinstance(plugin_item, (object)):
@@ -220,7 +220,7 @@ def _allocate():
                 plugin_items = (
                     temporary_plugin_items
                 )
-                
+
             else:
                 plugin_items = [
                     (plugin_item, {},)
@@ -230,11 +230,11 @@ def _allocate():
             plugin_items.sort(
                 key=(
                     lambda plugin_item: (
-                        (
+
                             self.read_plugin_data_layer(
                                 plugin_item[1]
                             )
-                        )
+
                     )
                 )
             )
@@ -331,7 +331,7 @@ def _allocate():
 
             if not isinstance(key_path, (tuple, list)):
                 raise TypeError("")
-            
+
             value_cache_storage_manager = (
                 _ValueCacheStorageManager()
                     .read_singleton()
@@ -385,7 +385,7 @@ def _allocate():
 
             if not isinstance(key_path, (tuple, list)):
                 raise TypeError("")
-            
+
             value_cache_storage_manager = (
                 _ValueCacheStorageManager()
                     .read_singleton()
@@ -414,7 +414,7 @@ def _allocate():
 
             if not isinstance(key_path, (tuple, list)):
                 raise TypeError("")
-            
+
             value_cache_storage_manager = (
                 _ValueCacheStorageManager()
                     .read_singleton()
@@ -530,11 +530,6 @@ def _allocate():
                     "data",
                 )
             )
-            is_default_data_enabled = (
-                kwargs.get(
-                    "is_default_data_enabled",
-                )
-            )
             default_data = (
                 kwargs.get(
                     "default_data",
@@ -561,18 +556,15 @@ def _allocate():
 
             result = True
             plugin_method = (
-                getattr(
-                    plugin_item,
-                    "export_plugin"
-                ) or None
+                plugin_item.export_plugin or None
             )
             if plugin_method:
                 if not callable(plugin_method):
                     raise TypeError("")
-                
+
                 result = (
                     plugin_method()
-                )                
+                )
 
             return (
                 result

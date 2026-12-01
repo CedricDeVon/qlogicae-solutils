@@ -13,9 +13,7 @@ def _allocate():
     global _allocate
     global _FilesystemNavigationDataManager
 
-    from .base_data_manager import (
-        BaseDataManager
-    )
+    from .base_data_manager import BaseDataManager
 
     class __FilesystemNavigationDataManager(BaseDataManager()):
         def __init__(self):
@@ -30,7 +28,7 @@ def _allocate():
 
             if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
-                
+
                 global _os
                 global _pathlib
 
@@ -52,7 +50,7 @@ def _allocate():
 
         def setup_plugin_data(self):
             return (
-                self.base_setup_plugin_data({           
+                self.base_setup_plugin_data({
                     "data": {
                         "original_executing_filesystem_path": (
                             _pathlib().Path.cwd().resolve()

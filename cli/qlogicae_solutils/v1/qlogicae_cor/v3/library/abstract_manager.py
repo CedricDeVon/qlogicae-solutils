@@ -20,13 +20,13 @@ def _allocate():
         def __exit__(self, exc_type, exc_value, traceback):
             self.shutdown()
 
-        def construct(self):            
+        def construct(self):
             return True
 
         def setup(self, kwargs):
             if not isinstance(kwargs, (dict)):
                 return True
-                
+
             return True
 
         def shutdown(self):
@@ -45,7 +45,7 @@ def _allocate():
             value,
         ):
             if not value:
-                raise ValueError(f"requires 'defined' value type")
+                raise ValueError("requires 'defined' value type")
 
             return False
 
@@ -69,12 +69,12 @@ def _allocate():
         ):
             if not callable(value):
                 raise TypeError(
-                    f"requires 'function' value type"
+                    "requires 'function' value type"
                 )
 
             return False
 
-        
+
 
 
     _AbstractManager = __AbstractManager

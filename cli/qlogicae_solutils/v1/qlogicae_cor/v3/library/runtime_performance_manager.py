@@ -14,7 +14,7 @@ def _allocate():
         def __init__(self):
             super().__init__()
 
-        
+
 
 
     _RuntimePerformanceManager = __RuntimePerformanceManager

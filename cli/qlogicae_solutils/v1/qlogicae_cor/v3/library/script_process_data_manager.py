@@ -10,9 +10,7 @@ def _allocate():
     global _allocate
     global _ScriptProcessDataManager
 
-    from .base_data_manager import (
-        BaseDataManager
-    )
+    from .base_data_manager import BaseDataManager
 
     class __ScriptProcessDataManager(BaseDataManager()):
         def __init__(self):
@@ -22,7 +20,7 @@ def _allocate():
 
         def setup_plugin_data(self):
             return (
-                self.base_setup_plugin_data({ 
+                self.base_setup_plugin_data({
                     "data": {
                         "options": {
                             "selected_script_process_type": (
@@ -33,10 +31,10 @@ def _allocate():
                             "shell",
                             "subprocess",
                         },
-                    }                  
+                    }
                 })
             )
-        
+
         def read_selected_script_process_type(self):
             return (
                 self.read_one_data(

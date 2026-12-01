@@ -50,7 +50,7 @@ def _allocate():
         def options(self, value):
             self._options = value
 
-        def log(self, message, options):
+        def log_with_options(self, message, options):
             if not options.is_enabled:
                 return message
 
@@ -78,7 +78,7 @@ def _allocate():
 
             if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
-                
+
                 global _queue
                 global _logging
                 global _pathlib
@@ -195,7 +195,7 @@ def _allocate():
                     _LogOptions()()
                 ) or _LogOptions()()
             )
-            
+
 
             target_filesystem_paths = (
                 self._options.target_filesystem_paths or tuple()
@@ -251,7 +251,7 @@ def _allocate():
 
         def log_cached(self):
             for message, options in self._cache:
-                self.log(
+                self.log_with_options(
                     message,
                     options,
                 )
@@ -260,8 +260,31 @@ def _allocate():
 
             return True
 
+        def log(self, message, log_level):
+            log_level_enum_manager = (
+                _LogLevelEnumManager()
+                    .read_singleton()
+            )
+            EnumConversionValue = (
+                _EnumConversionValue()
+            )
+
+            return self.log_with_options(
+                message,
+                _LogOptionsManager().read_singleton().generate_modified_defaults(
+                    self._options,
+                    log_level=(
+                        log_level_enum_manager
+                            .convert_value(
+                                log_level,
+                                EnumConversionValue.CUSTOM
+                            )
+                    ),
+                ),
+            )
+
         def log_debug(self, message):
-            return self.log(
+            return self.log_with_options(
                 message,
                 _LogOptionsManager().read_singleton().generate_modified_defaults(
                     self._options,
@@ -270,7 +293,7 @@ def _allocate():
             )
 
         def log_info(self, message):
-            return self.log(
+            return self.log_with_options(
                 message,
                 _LogOptionsManager().read_singleton().generate_modified_defaults(
                     self._options,
@@ -279,7 +302,7 @@ def _allocate():
             )
 
         def log_warning(self, message):
-            return self.log(
+            return self.log_with_options(
                 message,
                 _LogOptionsManager().read_singleton().generate_modified_defaults(
                     self._options,
@@ -288,7 +311,7 @@ def _allocate():
             )
 
         def log_error(self, message):
-            return self.log(
+            return self.log_with_options(
                 message,
                 _LogOptionsManager().read_singleton().generate_modified_defaults(
                     self._options,
@@ -297,7 +320,7 @@ def _allocate():
             )
 
         def log_critical(self, message):
-            return self.log(
+            return self.log_with_options(
                 message,
                 _LogOptionsManager().read_singleton().generate_modified_defaults(
                     self._options,

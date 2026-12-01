@@ -10,9 +10,7 @@ def _allocate():
     global _allocate
     global _FileLogDataManager
 
-    from .base_data_manager import (
-        BaseDataManager
-    )
+    from .base_data_manager import BaseDataManager
 
     class __FileLogDataManager(BaseDataManager()):
         def __init__(self):
@@ -22,7 +20,7 @@ def _allocate():
 
         def setup_plugin_data(self):
             return (
-                self.base_setup_plugin_data({ 
+                self.base_setup_plugin_data({
                     "data": {
                         "options": {
                             "log_level": 10,
@@ -31,7 +29,7 @@ def _allocate():
                             "is_verbose_enabled": True,
                             "target_filesystem_paths": [],
                         }
-                    }                  
+                    }
                 })
             )
 
@@ -58,28 +56,28 @@ def _allocate():
             )
 
         def read_is_verbose_enabled(self):
-            return (            
+            return (
                 self.read_one_data(
                     ("options", "is_verbose_enabled",),
                 )
             )
 
         def read_log_level(self):
-            return (            
+            return (
                 self.read_one_data(
                     ("options", "log_level",),
                 ) or 10
             )
 
         def read_stack_level(self):
-            return (            
+            return (
                 self.read_one_data(
                     ("options", "stack_level",),
                 ) or 3
             )
 
         def read_target_filesystem_paths(self):
-            return (            
+            return (
                 self.read_one_data(
                     ("options", "target_filesystem_paths",),
                 ) or []
@@ -94,7 +92,7 @@ def _allocate():
             )
 
         def write_is_verbose_enabled(self, value):
-            return (            
+            return (
                 self.write_one_data(
                     ("options", "is_verbose_enabled",),
                     value,
@@ -102,7 +100,7 @@ def _allocate():
             )
 
         def write_log_level(self, value):
-            return (            
+            return (
                 self.write_one_data(
                     ("options", "log_level",),
                     value,
@@ -110,7 +108,7 @@ def _allocate():
             )
 
         def write_stack_level(self, value):
-            return (            
+            return (
                 self.write_one_data(
                     ("options", "stack_level",),
                     value,

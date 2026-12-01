@@ -46,7 +46,7 @@ def _allocate():
 
             command_data_manager = (
                 _CommandDataManager()
-                    .read_singleton()                    
+                    .read_singleton()
             )
 
             collection = (
@@ -63,7 +63,7 @@ def _allocate():
         def read_all_functions(self):
             command_data_manager = (
                 _CommandDataManager()
-                    .read_singleton()                    
+                    .read_singleton()
             )
 
             return (
@@ -79,7 +79,7 @@ def _allocate():
 
             command_data_manager = (
                 _CommandDataManager()
-                    .read_singleton()                    
+                    .read_singleton()
             )
 
             command = (
@@ -102,7 +102,7 @@ def _allocate():
 
             command_data_manager = (
                 _CommandDataManager()
-                    .read_singleton()                    
+                    .read_singleton()
             )
 
             command_data_manager.write_one_data(
@@ -118,7 +118,7 @@ def _allocate():
 
             command_data_manager = (
                 _CommandDataManager()
-                    .read_singleton()                    
+                    .read_singleton()
             )
 
             command_data_manager.remove_one_data(
@@ -139,7 +139,7 @@ def _allocate():
 
             command_data_manager = (
                 _CommandDataManager()
-                    .read_singleton()                    
+                    .read_singleton()
             )
 
             command = (
@@ -159,12 +159,12 @@ def _allocate():
                 ) and result
             )
 
-            return result        
+            return result
 
         def setup_functions(self):
             command_data_manager = (
                 _CommandDataManager()
-                    .read_singleton()                    
+                    .read_singleton()
             )
             commands = (
                 command_data_manager.read_one_data(
@@ -200,10 +200,6 @@ def _allocate():
                 subcommands = command.get("subcommands") or ()
 
                 if subcommands:
-                    subparser_configuration = (
-                        command.get("subparsers") or {}
-                    )
-
                     stack.extend(
                         (subcommand, combination)
                         for subcommand in reversed(subcommands)

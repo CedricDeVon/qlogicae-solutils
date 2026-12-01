@@ -22,7 +22,7 @@ def _allocate():
 
         def construct(self):
             global _ExternalDependencyManager
-            
+
             if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
 
@@ -39,7 +39,7 @@ def _allocate():
                             member="PluginDataManager",
                             is_member_callable=True,
                         )
-                )        
+                )
 
             return True
 
@@ -100,7 +100,7 @@ def _allocate():
                 )
 
             return result
-    
+
         def setup_plugins(self):
             return (
                 self.run_method_plugins(
@@ -108,7 +108,7 @@ def _allocate():
                 )
             )
 
-        def run_plugins(self):            
+        def run_plugins(self):
             return (
                 self.run_method_plugins(
                     self.run_plugin
@@ -133,7 +133,7 @@ def _allocate():
 
             if not isinstance(is_reversed, (bool)):
                 raise TypeError("")
-            
+
 
             plugin_data_manager = (
                 _PluginDataManager().read_singleton()
@@ -162,7 +162,7 @@ def _allocate():
                     )
                 )
 
- 
+
             return result
 
         def setup_plugin(
@@ -171,7 +171,7 @@ def _allocate():
         ):
             if not plugin_item:
                 raise TypeError("")
-                
+
             return (
                 self.run_optional_plugin_method(
                     plugin_item,
@@ -208,7 +208,7 @@ def _allocate():
             )
 
         def run_optional_plugin_method(
-            self,            
+            self,
             plugin_item,
             method_name,
         ):
@@ -231,7 +231,7 @@ def _allocate():
             if plugin_method:
                 if not callable(plugin_method):
                     raise TypeError("")
-                
+
                 result = (
                     plugin_method() and result
                 )

@@ -22,7 +22,7 @@ def _allocate():
             "_logger",
             "_options",
         )
-        
+
         def __init__(self):
             super().__init__()
 
@@ -102,7 +102,7 @@ def _allocate():
                     _LogOptions()()
                 ) or _LogOptions()()
             )
-            
+
             return True
 
         def log(self, message, options):

@@ -10,9 +10,7 @@ def _allocate():
     global _allocate
     global _DebugDataManager
 
-    from .base_data_manager import (
-        BaseDataManager
-    )
+    from .base_data_manager import BaseDataManager
 
     class __DebugDataManager(BaseDataManager()):
         def __init__(self):

@@ -6,6 +6,7 @@ _DebugCommandManager = None
 _ExternalDependencyManager = None
 
 _KwargsManager = None
+_ConsoleDisplayManager = None
 _ValueCacheStorageManager = None
 
 
@@ -13,9 +14,8 @@ def _allocate():
     global _allocate
     global _DebugCommandManager
 
-    from qlogicae_cor.v3.library.abstract_manager import (
-        AbstractManager
-    )
+    from qlogicae_cor.v3.library.abstract_manager import AbstractManager
+    from qlogicae_cor.v3.library.decorator_manager import DecoratorManager
 
     class __DebugCommandManager(AbstractManager()):
         def __init__(self):
@@ -24,14 +24,15 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager   
+            global _ExternalDependencyManager
 
-            if not _ExternalDependencyManager:                
+            if not _ExternalDependencyManager:
                 from qlogicae_cor.v3.library.external_dependency_manager import (
-                    ExternalDependencyManager    
+                    ExternalDependencyManager,
                 )
 
                 global _KwargsManager
+                global _ConsoleDisplayManager
                 global _ValueCacheStorageManager
 
                 _ExternalDependencyManager = (
@@ -40,7 +41,7 @@ def _allocate():
                 _ValueCacheStorageManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.value_cache_storage_manager",
                             member="ValueCacheStorageManager",
                             is_member_callable=True,
@@ -49,20 +50,31 @@ def _allocate():
                 _KwargsManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.kwargs_manager",
                             member="KwargsManager",
+                            is_member_callable=True,
+                        )
+                )
+                _ConsoleDisplayManager = (
+                    _ExternalDependencyManager()
+                        .read_singleton()
+                        .import_module(
+                            path="qlogicae_cor.v3.library.console_display_manager",
+                            member="ConsoleDisplayManager",
                             is_member_callable=True,
                         )
                 )
 
             return True
 
+        @DecoratorManager().read_singleton().application_method_wrapper({
+            "file_reference": __file__
+        })
         def run_debug_view_value_cache_command(self, arguments):
             if not isinstance(arguments, (dict, object)) or not arguments:
                 raise TypeError("")
 
-            result = True
             kwargs_manager = (
                 _KwargsManager()
                     .read_singleton()
@@ -84,22 +96,31 @@ def _allocate():
                 _ValueCacheStorageManager()
                     .read_singleton()
             )
+            console_display_manager = (
+                _ConsoleDisplayManager()
+                    .read_singleton()
+            )
 
+            data = {}
             if key_path:
-                result = (
+                data = (
                     value_cache_storage_manager
-                        .display_one_data(
+                        .read_one_data(
                             key_path=key_path
                         )
                 )
 
             else:
-                result = (
+                data = (
                     value_cache_storage_manager
-                        .display_all_data()
+                        .read_all_data()
                 )
 
-            return result
+            console_display_manager.display_object_tree({
+                "data": data
+            })
+
+            return True
 
 
     _DebugCommandManager = __DebugCommandManager

@@ -79,7 +79,7 @@ def _allocate():
                 _FilesystemMetadataDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.filesystem_metadata_data_manager",
                             member="FilesystemMetadataDataManager",
                             is_member_callable=True,
@@ -116,9 +116,6 @@ def _allocate():
             target_regex_patterns,
             properties,
         ):
-            if not isinstance(kwargs, dict) or not kwargs:
-                raise ValueError("")
-        
             if not target_filesystem_path:
                 raise ValueError("")
 
@@ -126,7 +123,7 @@ def _allocate():
                 target_regex_patterns = (target_regex_patterns,)
 
             if isinstance(properties, str):
-                properties = (properties,)            
+                properties = (properties,)
 
             if properties:
                 filesystem_metadata_data_manager = (
@@ -317,9 +314,6 @@ def _allocate():
             target_filesystem_paths,
             target_regex_patterns,
         ):
-            if not isinstance(kwargs, object) or not kwargs:
-                raise ValueError("")
-
             if not target_filesystem_paths:
                 raise ValueError("")
 

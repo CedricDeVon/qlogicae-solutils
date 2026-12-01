@@ -15,7 +15,6 @@ def _allocate():
     global _allocate
     global _LogManager
 
-    from .abstract_manager import AbstractManager
 
     class __LogManager:
         def __init__(self):
@@ -31,7 +30,7 @@ def _allocate():
 
             if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
-                
+
                 global _logging
                 global _FileLogManager
                 global _ConsoleLogManager
@@ -159,7 +158,7 @@ def _allocate():
                 _FileLogManager()
                     .read_singleton()
             )
-            
+
             return self.log(
                 message,
                 log_options_manager.generate_modified_defaults(

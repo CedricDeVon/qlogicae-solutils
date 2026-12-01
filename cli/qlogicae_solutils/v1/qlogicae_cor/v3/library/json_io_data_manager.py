@@ -10,9 +10,7 @@ def _allocate():
     global _allocate
     global _JsonIoDataManager
 
-    from .base_data_manager import (
-        BaseDataManager
-    )
+    from .base_data_manager import BaseDataManager
 
     class __JsonIoDataManager(BaseDataManager()):
         def __init__(self):
@@ -22,7 +20,7 @@ def _allocate():
 
         def setup_plugin_data(self):
             return (
-                self.base_setup_plugin_data({ 
+                self.base_setup_plugin_data({
                     "data": {
                         "valid_file_extensions": {".json",},
                         "options": {
@@ -30,7 +28,7 @@ def _allocate():
                             "indent_count": 4,
                             "is_key_sortable": False,
                         },
-                    }                  
+                    }
                 })
             )
 

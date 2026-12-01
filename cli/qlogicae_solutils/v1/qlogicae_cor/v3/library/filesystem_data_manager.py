@@ -13,9 +13,7 @@ def _allocate():
     global _allocate
     global _FilesystemDataManager
 
-    from .base_data_manager import (
-        BaseDataManager
-    )
+    from .base_data_manager import BaseDataManager
 
     class __FilesystemDataManager(BaseDataManager()):
         def __init__(self):
@@ -56,7 +54,7 @@ def _allocate():
 
         def setup_plugin_data(self):
             return (
-                self.base_setup_plugin_data({ 
+                self.base_setup_plugin_data({
                     "data": {
                         "options": {
                             "default_remove_excluded_filesystem_paths": (
@@ -65,7 +63,7 @@ def _allocate():
                                 ))),
                             ),
                         }
-                    }                  
+                    }
                 })
             )
 

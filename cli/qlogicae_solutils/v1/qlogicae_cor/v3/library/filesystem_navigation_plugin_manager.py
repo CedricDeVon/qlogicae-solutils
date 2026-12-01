@@ -18,7 +18,7 @@ def _allocate():
         def __init__(self):
             super().__init__()
 
-            self.construct()        
+            self.construct()
 
         def construct(self):
             global _ExternalDependencyManager
@@ -26,14 +26,14 @@ def _allocate():
 
             if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
-                
+
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
                 )
                 _FilesystemNavigationDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.filesystem_navigation_data_manager",
                             member="FilesystemNavigationDataManager",
                             is_member_callable=True,
@@ -42,7 +42,7 @@ def _allocate():
 
             self.base_construct({
                 "data_manager": _FilesystemNavigationDataManager
-            })        
+            })
 
             return True
 

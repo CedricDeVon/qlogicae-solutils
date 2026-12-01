@@ -12,9 +12,7 @@ def _allocate():
     global _allocate
     global _HardwareDataManager
 
-    from .base_data_manager import (
-        BaseDataManager
-    )
+    from .base_data_manager import BaseDataManager
 
     class __HardwareDataManager(BaseDataManager()):
         def __init__(self):
@@ -29,7 +27,7 @@ def _allocate():
 
             if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
-    
+
                 global _platform
 
                 _ExternalDependencyManager = (
@@ -45,7 +43,7 @@ def _allocate():
 
         def setup_plugin_data(self):
             return (
-                self.base_setup_plugin_data({ 
+                self.base_setup_plugin_data({
                     "data": {
                         "options": {
                             "operating_system_type": (
@@ -55,7 +53,7 @@ def _allocate():
                                 _platform().machine()
                             ),
                         }
-                    }                  
+                    }
                 })
             )
 

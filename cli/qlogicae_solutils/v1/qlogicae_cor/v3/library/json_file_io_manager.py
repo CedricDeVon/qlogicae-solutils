@@ -62,7 +62,7 @@ def _allocate():
                         is_member_callable=True,
                     )
                 )
-                
+
             return True
 
         def read_file(self, file_path, encoding=None):

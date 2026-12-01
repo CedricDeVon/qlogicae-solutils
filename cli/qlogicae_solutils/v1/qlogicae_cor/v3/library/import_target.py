@@ -9,13 +9,13 @@ def _allocate():
     global _allocate
     global _importlib
     global _ImportTarget
-    
+
     import importlib
 
     _importlib = (
         importlib
     )
-        
+
     class __ImportTarget:
         __slots__ = (
             "_name",
@@ -29,7 +29,7 @@ def _allocate():
             "_is_member_callable",
         )
 
-        def __init__(self, kwargs):            
+        def __init__(self, kwargs):
             self.construct(kwargs)
 
         def __enter__(self):
@@ -200,7 +200,7 @@ def _allocate():
         def setup(self, kwargs):
             if not kwargs:
                 return True
-                
+
             return True
 
         def shutdown(self):
@@ -211,7 +211,7 @@ def _allocate():
             if self._allocated_module is not None:
                 return self._allocated_module
 
-            try:            
+            try:
                 if self._package:
                     allocated_module = _importlib.import_module(
                         self._path,
@@ -240,8 +240,8 @@ def _allocate():
                    self._allocated_module = {}
 
                 else:
-                    raise Exception("")
-                    
+                    raise ImportError("") from error
+
             return self._allocated_module
 
 

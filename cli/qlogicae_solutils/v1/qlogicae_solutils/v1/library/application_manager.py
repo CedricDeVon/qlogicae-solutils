@@ -15,10 +15,11 @@ _BuildPluginManager = None
 _CommandPluginManager = None
 _HardwarePluginManager = None
 _WorkflowPluginManager = None
-_FilesystemPluginManager = None
-_TextEncodingPluginManager = None
 _TimeZonePluginManager = None
 _TimestampPluginManager = None
+_FilesystemPluginManager = None
+_TextEncodingPluginManager = None
+_ConsoleDisplayPluginManager = None
 _FilesystemMetadataPluginManager = None
 _FilesystemNavigationDataManager = None
 _FilesystemNavigationPluginManager = None
@@ -36,9 +37,7 @@ def _allocate():
     global _allocate
     global _ApplicationManager
 
-    from qlogicae_cor.v3.library.abstract_manager import (
-        AbstractManager
-    )
+    from qlogicae_cor.v3.library.abstract_manager import AbstractManager
 
     class __ApplicationManager(AbstractManager()):
         def __init__(self):
@@ -49,21 +48,22 @@ def _allocate():
 
             if not _ExternalDependencyManager:
                 from qlogicae_cor.v3.library.external_dependency_manager import (
-                    ExternalDependencyManager
+                    ExternalDependencyManager,
                 )
 
                 global _pathlib
                 global _PluginManager
-                global _TimeZonePluginManager
-                global _TimestampPluginManager
                 global _BuildPluginManager
                 global _DebugPluginManager
                 global _FileLogPluginManager
                 global _CommandPluginManager
                 global _HardwarePluginManager
                 global _WorkflowPluginManager
+                global _TimeZonePluginManager
+                global _TimestampPluginManager
                 global _FilesystemPluginManager
                 global _TextEncodingPluginManager
+                global _ConsoleDisplayPluginManager
                 global _FilesystemNavigationDataManager
                 global _FilesystemMetadataPluginManager
                 global _FilesystemNavigationPluginManager
@@ -88,6 +88,13 @@ def _allocate():
                     _ExternalDependencyManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.debug_plugin_manager",
                         member="DebugPluginManager",
+                        is_member_callable=True,
+                    )
+                )
+                _ConsoleDisplayPluginManager = (
+                    _ExternalDependencyManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.console_display_plugin_manager",
+                        member="ConsoleDisplayPluginManager",
                         is_member_callable=True,
                     )
                 )
@@ -125,21 +132,21 @@ def _allocate():
                         member="TextEncodingPluginManager",
                         is_member_callable=True,
                     )
-                )             
+                )
                 _TimestampPluginManager = (
                     _ExternalDependencyManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.timestamp_plugin_manager",
                         member="TimestampPluginManager",
                         is_member_callable=True,
                     )
-                )             
+                )
                 _TimeZonePluginManager = (
                     _ExternalDependencyManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.time_zone_plugin_manager",
                         member="TimeZonePluginManager",
                         is_member_callable=True,
                     )
-                )                    
+                )
                 _FilesystemPluginManager = (
                     _ExternalDependencyManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.filesystem_plugin_manager",
@@ -254,14 +261,15 @@ def _allocate():
 
             result = plugin_manager.run({
                 "target_filesystem_paths": (
-                    entry_executing_script_filesystem_path / "qlogicae_solutils/v1/plugin",
+                    entry_executing_script_filesystem_path /
+                        "qlogicae_solutils/v1/plugin",
                     "qlogicae/solutils/v1/private/plugin",
                     "qlogicae/solutils/v1/public/plugin",
                 ),
                 "internal_objects": (
                     _DebugPluginManager().read_singleton(),
                     _HardwarePluginManager().read_singleton(),
-                    _BuildPluginManager().read_singleton(),                    
+                    _BuildPluginManager().read_singleton(),
                     _TextEncodingPluginManager().read_singleton(),
                     _TimeZonePluginManager().read_singleton(),
                     _TimestampPluginManager().read_singleton(),
@@ -271,6 +279,7 @@ def _allocate():
                     _FilesystemNavigationPluginManager().read_singleton(),
                     _FileLogPluginManager().read_singleton(),
                     _WorkflowPluginManager().read_singleton(),
+                    _ConsoleDisplayPluginManager().read_singleton(),
                     _CommandPluginManager().read_singleton(),
 
                     _WorkflowCommandPluginManager().read_singleton(),

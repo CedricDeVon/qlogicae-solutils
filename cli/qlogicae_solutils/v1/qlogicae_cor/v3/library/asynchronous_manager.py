@@ -12,7 +12,7 @@ _concurrent_futures = None
 
 
 def _allocate():
-    global _allocate    
+    global _allocate
     global _AsynchronousManager
 
     from .abstract_manager import AbstractManager
@@ -47,8 +47,8 @@ def _allocate():
 
         def construct(self):
             global _ExternalDependencyManager
-            
-            if not _ExternalDependencyManager:        
+
+            if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
 
                 global _asyncio

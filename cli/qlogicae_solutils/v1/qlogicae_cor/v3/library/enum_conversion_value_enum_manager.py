@@ -13,7 +13,7 @@ def _allocate():
 
     from .abstract_manager import AbstractManager
 
-    class __EnumConversionValueEnumManager(AbstractManager()):        
+    class __EnumConversionValueEnumManager(AbstractManager()):
         def __init__(self):
             super().__init__()
 
@@ -24,7 +24,7 @@ def _allocate():
 
             if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
-                
+
                 global _EnumConversionValue
 
                 _ExternalDependencyManager = (
@@ -40,7 +40,7 @@ def _allocate():
                 )
 
             return True
-            
+
         def convert_value(
             self,
             input_type,

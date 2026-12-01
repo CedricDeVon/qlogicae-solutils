@@ -12,9 +12,7 @@ def _allocate():
     global _allocate
     global _AboutCommandDataManager
 
-    from qlogicae_cor.v3.library.base_data_manager import (
-        BaseDataManager
-    )
+    from qlogicae_cor.v3.library.base_data_manager import BaseDataManager
 
     class __AboutCommandDataManager(BaseDataManager()):
         def __init__(self):
@@ -25,11 +23,11 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager   
+            global _ExternalDependencyManager
 
-            if not _ExternalDependencyManager:                
+            if not _ExternalDependencyManager:
                 from qlogicae_cor.v3.library.external_dependency_manager import (
-                    ExternalDependencyManager    
+                    ExternalDependencyManager,
                 )
 
                 global _AboutCommandManager
@@ -40,7 +38,7 @@ def _allocate():
                 _AboutCommandManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_solutils.v1.library.about_command_manager",
                             member="AboutCommandManager",
                             is_member_callable=True,
@@ -58,49 +56,51 @@ def _allocate():
             return (
                 self.base_setup_plugin_data({
                     "data": {
-                        "parser_options": {
-                            "commands": [
+"parser_options": {
+    "commands": [
+        {
+            "name": "about",
+            "args": (),
+            "kwargs": { "help": "Manage application operations.", },
+            "subcommands": [
+                {
+                    "name": "show",
+                    "args": (),
+                    "kwargs": { "help": "Display operations.", },
+                    "subcommands": [
+                        {
+                            "name": "properties",
+                            "args": (),
+                            "kwargs": {
+"help": "Display one or more application property values.",
+                            },
+                            "command_handler": (
+                                about_command_manager
+                                    .run_about_show_properties_command
+                            ),
+                            "arguments": [
                                 {
-                                    "name": "about",
-                                    "args": (),
-                                    "kwargs": { "help": "Manage application operations.", },
-                                    "subcommands": [
-                                        {
-                                            "name": "show",
-                                            "args": (),
-                                            "kwargs": { "help": "Display operations.", },
-                                            "subcommands": [
-                                                {
-                                                    "name": "properties",
-                                                    "args": (),
-                                                    "kwargs": { "help": "Display one or more application property values.", },
-                                                    "command_handler": (
-                                                        about_command_manager
-                                                            .run_about_show_properties_command
-                                                    ),
-                                                    "arguments": [
-                                                        {
-                                                            "args": (
-                                                                "--names",
-                                                                "-n"
-                                                            ),
-                                                            "kwargs": {
-                                                                "dest": "names",
-                                                                "help": "Property names.",
-                                                                "required": False,
-                                                                "default": (),
-                                                                "type": str,
-                                                                "nargs": "+",
-                                                            }
-                                                        },
-                                                    ]
-                                                },
-                                            ],
-                                        },
-                                    ],
+                                    "args": (
+                                        "--names",
+                                        "-n"
+                                    ),
+                                    "kwargs": {
+                                        "dest": "names",
+                                        "help": "Property names.",
+                                        "required": False,
+                                        "default": (),
+                                        "type": str,
+                                        "nargs": "+",
+                                    }
                                 },
-                            ],
-                        }
+                            ]
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+}
                     }
                 })
             )

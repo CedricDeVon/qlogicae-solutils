@@ -12,9 +12,7 @@ def _allocate():
     global _allocate
     global _DebugCommandDataManager
 
-    from qlogicae_cor.v3.library.base_data_manager import (
-        BaseDataManager
-    )
+    from qlogicae_cor.v3.library.base_data_manager import BaseDataManager
 
     class __DebugCommandDataManager(BaseDataManager()):
         def __init__(self):
@@ -25,11 +23,11 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager   
+            global _ExternalDependencyManager
 
-            if not _ExternalDependencyManager:                
+            if not _ExternalDependencyManager:
                 from qlogicae_cor.v3.library.external_dependency_manager import (
-                    ExternalDependencyManager    
+                    ExternalDependencyManager,
                 )
 
                 global _DebugCommandManager
@@ -40,7 +38,7 @@ def _allocate():
                 _DebugCommandManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_solutils.v1.library.debug_command_manager",
                             member="DebugCommandManager",
                             is_member_callable=True,
@@ -58,48 +56,50 @@ def _allocate():
             return (
                 self.base_setup_plugin_data({
                     "data": {
-                        "parser_options": {
-                            "commands": [
+"parser_options": {
+    "commands": [
+        {
+            "name": "debug",
+            "args": (),
+            "kwargs": { "help": "Manage debug operations.", },
+            "subcommands": [
+                {
+                    "name": "view",
+                    "args": (),
+                    "kwargs": { "help": "Display operations.", },
+                    "subcommands": [
+                        {
+                            "name": "value-cache",
+                            "args": (),
+                            "kwargs": {
+                                "help": "Display value cache database values.",
+                            },
+                            "command_handler": (
+                                debug_command_manager
+                                    .run_debug_view_value_cache_command
+                            ),
+                            "arguments": [
                                 {
-                                    "name": "debug",
-                                    "args": (),
-                                    "kwargs": { "help": "Manage debug operations.", },
-                                    "subcommands": [
-                                        {
-                                            "name": "view",
-                                            "args": (),
-                                            "kwargs": { "help": "Display operations.", },
-                                            "subcommands": [
-                                                {
-                                                    "name": "value-cache",
-                                                    "args": (),
-                                                    "kwargs": { "help": "Display value cache database values.", },
-                                                    "command_handler": (
-                                                        debug_command_manager
-                                                            .run_debug_view_value_cache_command
-                                                    ),
-                                                    "arguments": [
-                                                        {
-                                                            "args": (
-                                                                "--key-path",
-                                                                "-kp"
-                                                            ),
-                                                            "kwargs": {
-                                                                "dest": "key_path",
-                                                                "help": "Value cache database key path.",
-                                                                "default": (),
-                                                                "type": str,
-                                                                "nargs": "+",
-                                                            }
-                                                        }
-                                                    ],
-                                                },
-                                            ],
-                                        },
-                                    ],
-                                },
+                                    "args": (
+                                        "--key-path",
+                                        "-kp"
+                                    ),
+                                    "kwargs": {
+                                        "dest": "key_path",
+                                        "help": "Value cache database key path.",
+                                        "default": (),
+                                        "type": str,
+                                        "nargs": "+",
+                                    }
+                                }
                             ],
-                        }
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+}
                     }
                 })
             )

@@ -10,7 +10,7 @@ _PluginDataManager = None
 
 def _allocate():
     global _allocate
-    global _BaseDataManager    
+    global _BaseDataManager
 
     from .abstract_manager import AbstractManager
 
@@ -54,22 +54,22 @@ def _allocate():
 
         def base_construct(self, kwargs):
             if not isinstance(kwargs, (dict)):
-                raise TypeError("")         
-                
-            global _ExternalDependencyManager   
+                raise TypeError("")
 
-            if not _ExternalDependencyManager:            
+            global _ExternalDependencyManager
+
+            if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
 
                 global _PluginDataManager
-                
+
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
                 )
                 _PluginDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.plugin_data_manager",
                             member="PluginDataManager",
                             is_member_callable=True,
@@ -140,7 +140,7 @@ def _allocate():
         ):
             if not isinstance(key_path, (tuple, list)):
                 raise TypeError("")
-            
+
             data = (
                 _PluginDataManager()
                     .read_singleton()
@@ -179,7 +179,7 @@ def _allocate():
         ):
             if not isinstance(key_path, (tuple, list)):
                 raise TypeError("")
-            
+
             result = True
             result = (
                 _PluginDataManager()
@@ -201,7 +201,7 @@ def _allocate():
         ):
             if not isinstance(key_path, (tuple, list)):
                 raise TypeError("")
-            
+
             result = True
             result = (
                 _PluginDataManager()

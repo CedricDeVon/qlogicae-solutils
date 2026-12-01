@@ -12,22 +12,20 @@ def _allocate():
     global _allocate
     global _AboutCommandPluginManager
 
-    from qlogicae_cor.v3.library.base_plugin_manager import (
-        BasePluginManager
-    )
+    from qlogicae_cor.v3.library.base_plugin_manager import BasePluginManager
 
     class __AboutCommandPluginManager(BasePluginManager()):
         def __init__(self):
             super().__init__()
 
-            self.construct()        
+            self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager   
+            global _ExternalDependencyManager
 
-            if not _ExternalDependencyManager:                
+            if not _ExternalDependencyManager:
                 from qlogicae_cor.v3.library.external_dependency_manager import (
-                    ExternalDependencyManager    
+                    ExternalDependencyManager,
                 )
                 global _AboutCommandDataManager
 
@@ -37,7 +35,7 @@ def _allocate():
                 _AboutCommandDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_solutils.v1.library.about_command_data_manager",
                             member="AboutCommandDataManager",
                             is_member_callable=True,
@@ -46,7 +44,7 @@ def _allocate():
 
             self.base_construct({
                 "data_manager": _AboutCommandDataManager
-            })        
+            })
 
             return True
 

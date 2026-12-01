@@ -18,7 +18,7 @@ def _allocate():
         def __init__(self):
             super().__init__()
 
-            self.construct()        
+            self.construct()
 
         def construct(self):
             global _ExternalDependencyManager
@@ -27,14 +27,14 @@ def _allocate():
                 from .external_dependency_manager import ExternalDependencyManager
 
                 global _FilesystemMetadataDataManager
-                
+
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
                 )
                 _FilesystemMetadataDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.filesystem_metadata_data_manager",
                             member="FilesystemMetadataDataManager",
                             is_member_callable=True,
@@ -43,7 +43,7 @@ def _allocate():
 
             self.base_construct({
                 "data_manager": _FilesystemMetadataDataManager
-            })        
+            })
 
             return True
 

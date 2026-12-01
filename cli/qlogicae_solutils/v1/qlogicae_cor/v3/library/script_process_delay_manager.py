@@ -27,7 +27,7 @@ def _allocate():
                 from .external_dependency_manager import ExternalDependencyManager
 
                 global _time
-                
+
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
                 )
@@ -46,11 +46,11 @@ def _allocate():
             if not isinstance(value, (int, float)) or value < 0:
                 raise ValueError("")
 
-            _time = (
+            time = (
                 _time()
             )
 
-            _time.sleep(value)
+            time.sleep(value)
 
             return True
 

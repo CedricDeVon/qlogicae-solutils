@@ -9,9 +9,7 @@ def _allocate():
     global _allocate
     global _FooterCommandDataManager
 
-    from qlogicae_cor.v3.library.base_data_manager import (
-        BaseDataManager
-    )
+    from qlogicae_cor.v3.library.base_data_manager import BaseDataManager
 
     class __FooterCommandDataManager(BaseDataManager()):
         def __init__(self):

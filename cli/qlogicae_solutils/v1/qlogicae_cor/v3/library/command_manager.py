@@ -31,13 +31,13 @@ def _allocate():
 
             if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
-                
+
                 global _argparse
                 global _CommandFunctionManager
 
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
-                )                   
+                )
                 _argparse = (
                     _ExternalDependencyManager()
                         .read_singleton()
@@ -135,7 +135,7 @@ def _allocate():
         def setup_parser(self, kwargs):
             if not isinstance(kwargs, (dict)):
                 raise TypeError("")
-             
+
             parser_args = kwargs.get("args") or ()
             parser_kwargs = kwargs.get("kwargs") or {}
 
@@ -213,7 +213,7 @@ def _allocate():
                         (nested_subparsers, subcommand, combination)
                         for subcommand in reversed(subcommands)
                     )
-                    
+
             return True
 
         def setup_parsed_arguments(self):

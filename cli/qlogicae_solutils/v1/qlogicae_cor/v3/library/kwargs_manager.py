@@ -26,7 +26,7 @@ def _allocate():
             for key, value in property_items.items():
                 if not key:
                     continue
-                                
+
                 data[key] = (
                     getattr(
                         kwargs,

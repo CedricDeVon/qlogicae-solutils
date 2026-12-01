@@ -18,7 +18,7 @@ def _allocate():
         def __init__(self):
             super().__init__()
 
-            self.construct()        
+            self.construct()
 
         def construct(self):
             global _ExternalDependencyManager
@@ -35,7 +35,7 @@ def _allocate():
                 _PersistentCacheStorageManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.persistent_cache_storage_manager",
                             member="PersistentCacheStorageManager",
                             is_member_callable=True,
@@ -44,7 +44,7 @@ def _allocate():
                 _PersistentCacheStorageDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.persistent_cache_storage_data_manager",
                             member="PersistentCacheStorageDataManager",
                             is_member_callable=True,
@@ -53,7 +53,7 @@ def _allocate():
 
             self.base_construct({
                 "data_manager": _PersistentCacheStorageDataManager
-            })        
+            })
 
             return True
 

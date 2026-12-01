@@ -15,7 +15,7 @@ def _allocate():
 
     from .abstract_manager import AbstractManager
 
-    class __FileIoManager(AbstractManager()):        
+    class __FileIoManager(AbstractManager()):
         def __init__(self):
             super().__init__()
 
@@ -26,7 +26,7 @@ def _allocate():
 
             if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
-                
+
                 global _pathlib
                 global _TextEncodingDataManager
 

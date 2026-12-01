@@ -16,7 +16,7 @@ def _allocate():
 
     from .abstract_manager import AbstractManager
 
-    class __FilesystemNavigationManager(AbstractManager()):        
+    class __FilesystemNavigationManager(AbstractManager()):
         def __init__(self):
             super().__init__()
 
@@ -27,7 +27,7 @@ def _allocate():
 
             if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
-                
+
                 global _os
                 global _pathlib
                 global _FilesystemNavigationDataManager

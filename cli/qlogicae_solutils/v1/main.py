@@ -6,7 +6,7 @@ def main():
     global _ExternalDependencyManager
 
     from qlogicae_cor.v3.library.external_dependency_manager import (
-        ExternalDependencyManager
+        ExternalDependencyManager,
     )
 
     _ExternalDependencyManager = (

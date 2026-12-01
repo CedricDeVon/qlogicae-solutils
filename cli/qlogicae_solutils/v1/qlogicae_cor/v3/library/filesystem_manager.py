@@ -64,7 +64,7 @@ def _allocate():
                 _FilesystemDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.filesystem_data_manager",
                             member="FilesystemDataManager",
                             is_member_callable=True,
@@ -73,7 +73,7 @@ def _allocate():
                 _TextEncodingDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.text_encoding_data_manager",
                             member="TextEncodingDataManager",
                             is_member_callable=True,
@@ -189,7 +189,7 @@ def _allocate():
                         selected_encoding_type
                     )
                 )
-            
+
             return True
 
         def create_folders(self, kwargs):
@@ -207,22 +207,30 @@ def _allocate():
             for target_filesystem_path in target_filesystem_paths:
                 if not target_filesystem_path:
                     continue
-                    
+
                 _pathlib().Path(target_filesystem_path).mkdir(
                     parents=True,
                     exist_ok=True
                 )
-            
+
             return True
 
         def remove_paths(self, kwargs):
             if not isinstance(kwargs, dict) or not kwargs:
                 raise ValueError("")
 
-            target_filesystem_paths = kwargs.get("target_filesystem_paths", ()) or ()
-            excluded_filesystem_paths = kwargs.get("excluded_filesystem_paths", ()) or ()
-            target_regex_patterns = kwargs.get("target_regex_patterns", ()) or ()
-            excluded_regex_patterns = kwargs.get("excluded_regex_patterns", ()) or ()
+            target_filesystem_paths = (
+                kwargs.get("target_filesystem_paths", ()) or ()
+            )
+            excluded_filesystem_paths = (
+                kwargs.get("excluded_filesystem_paths", ()) or ()
+            )
+            target_regex_patterns = (
+                kwargs.get("target_regex_patterns", ()) or ()
+            )
+            excluded_regex_patterns = (
+                kwargs.get("excluded_regex_patterns", ()) or ()
+            )
 
             filesystem_data_manager = (
                 _FilesystemDataManager()
@@ -250,17 +258,31 @@ def _allocate():
             excluded_filesystem_paths = normalize(excluded_filesystem_paths)
             excluded_regex_patterns = normalize(excluded_regex_patterns)
 
-            target_patterns = tuple(_re().compile(pattern) for pattern in target_regex_patterns)
-            excluded_patterns = tuple(_re().compile(pattern) for pattern in excluded_regex_patterns)
+            target_patterns = (
+                tuple(_re().compile(pattern) for pattern in target_regex_patterns)
+            )
+            excluded_patterns = (
+                tuple(_re().compile(pattern) for pattern in excluded_regex_patterns)
+            )
 
             def is_within(path, parent):
                 return path == parent or path.is_relative_to(parent)
 
             def is_excluded(path, root):
-                if any(is_within(path, excluded) for excluded in excluded_paths):
+                if (
+                    any(
+                        is_within(path, excluded)
+                        for excluded in excluded_filesystem_paths
+                    )
+                ):
                     return True
 
-                if any(is_within(excluded, path) for excluded in excluded_paths):
+                if (
+                    any(
+                        is_within(excluded, path)
+                        for excluded in excluded_filesystem_paths
+                    )
+                ):
                     return True
 
                 relative_path = path.relative_to(root).as_posix()
@@ -279,7 +301,8 @@ def _allocate():
                 is_selected = (
                     inherited_selection
                     or not target_patterns
-                    or any(pattern.search(relative_path) for pattern in target_patterns)
+                    or any(pattern.search(relative_path)
+                    for pattern in target_patterns)
                 )
 
                 if path.is_symlink() or not path.is_dir():
@@ -304,15 +327,25 @@ def _allocate():
                 return is_modified
 
             for target in target_filesystem_paths:
-                root = absolute_path(target)
+                root = _pathlib().Path(target)
 
                 if not root.exists() and not root.is_symlink():
                     continue
 
-                if any(is_within(root, excluded) for excluded in excluded_paths):
+                if (
+                    any(
+                        is_within(root, excluded)
+                        for excluded in excluded_filesystem_paths
+                    )
+                ):
                     continue
 
-                if any(is_within(excluded, root) for excluded in excluded_paths):
+                if (
+                    any(
+                        is_within(excluded, root)
+                        for excluded in excluded_filesystem_paths
+                    )
+                ):
                     if root.is_dir() and not root.is_symlink():
                         for child in root.iterdir():
                             remove_path(child, root, False)
@@ -340,8 +373,16 @@ def _allocate():
             if isinstance(input_regex_patterns, str):
                 input_regex_patterns = (input_regex_patterns,)
 
-            source = _pathlib().Path(_os().path.abspath(_os().fspath(input_filesystem_path)))
-            destination = _pathlib().Path(_os().path.abspath(_os().fspath(output_filesystem_path)))
+            source = (
+                _pathlib().Path(
+                    _os().path.abspath(_os().fspath(input_filesystem_path))
+                )
+            )
+            destination = (
+                _pathlib().Path(
+                    _os().path.abspath(_os().fspath(output_filesystem_path))
+                )
+            )
 
             if not source.exists() and not source.is_symlink():
                 return False
@@ -448,7 +489,9 @@ def _allocate():
             if len(input_filesystem_paths) != len(output_filesystem_paths):
                 raise ValueError("")
 
-            patterns = tuple(_re().compile(pattern) for pattern in input_regex_patterns)
+            patterns = tuple(
+                _re().compile(pattern) for pattern in input_regex_patterns
+            )
 
             def copy_item(source, destination):
                 if destination.exists() or destination.is_symlink():
@@ -468,9 +511,18 @@ def _allocate():
             for input_path, output_path in zip(
                 input_filesystem_paths,
                 output_filesystem_paths,
+                strict=True,
             ):
-                source = _pathlib().Path(_os().path.abspath(_os().fspath(input_path)))
-                destination = _pathlib().Path(_os().path.abspath(_os().fspath(output_path)))
+                source = (
+                    _pathlib().Path(
+                        _os().path.abspath(_os().fspath(input_path))
+                    )
+                )
+                destination = (
+                    _pathlib().Path(
+                        _os().path.abspath(_os().fspath(output_path))
+                    )
+                )
 
                 if not source.exists() and not source.is_symlink():
                     return False
@@ -504,13 +556,18 @@ def _allocate():
                     filtered_paths = []
 
                     for path in selected_paths:
-                        if any(path.is_relative_to(parent) for parent in filtered_paths):
+                        if any(
+                            path.is_relative_to(parent)
+                            for parent in filtered_paths
+                        ):
                             continue
                         filtered_paths.append(path)
 
                     for path in filtered_paths:
                         target = destination / path.relative_to(source)
-                        operations.append((path, target, path.is_dir() and not path.is_symlink()))
+                        operations.append(
+                            (path, target, path.is_dir() and not path.is_symlink())
+                        )
 
                 else:
                     if patterns:
@@ -584,8 +641,8 @@ def _allocate():
                     results.push(root)
 
             return results
-            
-        
+
+
 
 
     _FilesystemManager = __FilesystemManager

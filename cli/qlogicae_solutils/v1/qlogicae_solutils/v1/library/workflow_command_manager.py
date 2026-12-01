@@ -14,9 +14,8 @@ def _allocate():
     global _allocate
     global _WorkflowCommandManager
 
-    from qlogicae_cor.v3.library.abstract_manager import (
-        AbstractManager
-    )
+    from qlogicae_cor.v3.library.abstract_manager import AbstractManager
+    from qlogicae_cor.v3.library.decorator_manager import DecoratorManager
 
     class __WorkflowCommandManager(AbstractManager()):
         def __init__(self):
@@ -25,11 +24,11 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager   
+            global _ExternalDependencyManager
 
-            if not _ExternalDependencyManager:                
+            if not _ExternalDependencyManager:
                 from qlogicae_cor.v3.library.external_dependency_manager import (
-                    ExternalDependencyManager    
+                    ExternalDependencyManager,
                 )
 
                 global _KwargsManager
@@ -42,7 +41,7 @@ def _allocate():
                 _WorkflowManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.workflow_manager",
                             member="WorkflowManager",
                             is_member_callable=True,
@@ -51,7 +50,7 @@ def _allocate():
                 _WorkflowDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.workflow_data_manager",
                             member="WorkflowDataManager",
                             is_member_callable=True,
@@ -60,7 +59,7 @@ def _allocate():
                 _KwargsManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.kwargs_manager",
                             member="KwargsManager",
                             is_member_callable=True,
@@ -69,6 +68,9 @@ def _allocate():
 
             return True
 
+        @DecoratorManager().read_singleton().application_method_wrapper({
+            "file_reference": __file__
+        })
         def run_workflow_show_selections_command(self, arguments):
             if not isinstance(arguments, (dict, object)) or not arguments:
                 raise TypeError("")
@@ -84,7 +86,7 @@ def _allocate():
             )
             if not selections:
                 return True
-                
+
             for selection in selections:
                 if not selection:
                     continue
@@ -93,6 +95,9 @@ def _allocate():
 
             return True
 
+        @DecoratorManager().read_singleton().application_method_wrapper({
+            "file_reference": __file__
+        })
         def run_workflow_run_selections_command(self, arguments):
             if not isinstance(arguments, (dict, object)) or not arguments:
                 raise TypeError("")

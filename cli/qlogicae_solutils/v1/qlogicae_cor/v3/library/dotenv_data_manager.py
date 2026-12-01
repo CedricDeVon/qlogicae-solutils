@@ -10,9 +10,7 @@ def _allocate():
     global _allocate
     global _DotenvDataManager
 
-    from .base_data_manager import (
-        BaseDataManager
-    )
+    from .base_data_manager import BaseDataManager
 
     class __DotenvDataManager(BaseDataManager()):
         def __init__(self):
@@ -25,10 +23,10 @@ def _allocate():
                 self.base_setup_plugin_data({
                     "data": {
                         "options": {
-                            "target_filesystem_paths": [".env"],                        
+                            "target_filesystem_paths": [".env"],
                             "is_override_enabled": True,
                         },
-                        "environment_variables": {}                    
+                        "environment_variables": {}
                     }
                 })
             )
@@ -38,7 +36,7 @@ def _allocate():
                 self.read_one_data(
                     ("environment_variables",),
                 ) or {}
-            )            
+            )
 
         def read_environment_variable(self, variable_name):
             return (

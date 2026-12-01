@@ -29,7 +29,7 @@ def _allocate():
 
                 global _json
                 global _JsonIoDataManager
-                    
+
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
                 )

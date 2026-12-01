@@ -10,9 +10,7 @@ def _allocate():
     global _allocate
     global _WorkflowDataManager
 
-    from .base_data_manager import (
-        BaseDataManager
-    )
+    from .base_data_manager import BaseDataManager
 
     class __WorkflowDataManager(BaseDataManager()):
         def __init__(self):
@@ -29,14 +27,14 @@ def _allocate():
                 from .external_dependency_manager import ExternalDependencyManager
 
                 global _FilesystemNavigationDataManager
-                
+
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
                 )
                 _FilesystemNavigationDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.filesystem_navigation_data_manager",
                             member="FilesystemNavigationDataManager",
                             is_member_callable=True,
@@ -47,10 +45,10 @@ def _allocate():
 
         def setup_plugin_data(self):
             return (
-                self.base_setup_plugin_data({ 
+                self.base_setup_plugin_data({
                     "data": {
                         "selection": {},
-                    }                  
+                    }
                 })
             )
 
@@ -131,7 +129,7 @@ def _allocate():
                 case "filesystem_path":
                     data = (
                         data.get(
-                            "filesystem_path",                            
+                            "filesystem_path",
                         )
                     )
                     if not data:

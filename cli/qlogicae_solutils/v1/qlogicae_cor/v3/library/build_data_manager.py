@@ -8,9 +8,7 @@ def _allocate():
     global _allocate
     global _BuildDataManager
 
-    from .base_data_manager import (
-        BaseDataManager
-    )
+    from .base_data_manager import BaseDataManager
 
     class __BuildDataManager(BaseDataManager()):
         def __init__(self):
@@ -73,42 +71,42 @@ def _allocate():
             )
 
         def read_project_name(self):
-            return (            
+            return (
                 self.read_one_data(
                     ("properties", "project_name",),
                 ) or "QLogicae Project"
             )
 
         def read_project_description(self):
-            return (            
+            return (
                 self.read_one_data(
                     ("properties", "project_description",),
                 ) or "A QLogicae Project"
             )
 
         def read_brand_base_name(self):
-            return (            
+            return (
                 self.read_one_data(
                     ("properties", "brand_base_name",),
                 ) or "qlogicae-project"
             )
 
         def read_brand_source_name(self):
-            return (            
+            return (
                 self.read_one_data(
                     ("properties", "brand_source_name",),
                 ) or "qlogicae_project"
             )
 
         def read_current_version_label(self):
-            return (            
+            return (
                 self.read_one_data(
                     ("properties", "current_version_label",),
                 ) or "v1.0.0"
             )
 
         def read_current_active_major_version_label(self):
-            return (            
+            return (
                 self.read_one_data(
                     ("properties", "current_active_major_version_label",),
                 ) or "v1"
@@ -123,7 +121,7 @@ def _allocate():
             )
 
         def write_project_name(self, value):
-            return (            
+            return (
                 self.write_one_data(
                     ("properties", "project_name",),
                     value,
@@ -131,7 +129,7 @@ def _allocate():
             )
 
         def write_project_description(self, value):
-            return (            
+            return (
                 self.write_one_data(
                     ("properties", "project_description",),
                     value,
@@ -139,7 +137,7 @@ def _allocate():
             )
 
         def write_brand_base_name(self, value):
-            return (            
+            return (
                 self.write_one_data(
                     ("properties", "brand_base_name",),
                     value,
@@ -147,7 +145,7 @@ def _allocate():
             )
 
         def write_brand_source_name(self, value):
-            return (            
+            return (
                 self.write_one_data(
                     ("properties", "brand_source_name",),
                     value,
@@ -155,7 +153,7 @@ def _allocate():
             )
 
         def write_current_version_label(self, value):
-            return (            
+            return (
                 self.write_one_data(
                     ("properties", "current_version_label",),
                     value,
@@ -163,7 +161,7 @@ def _allocate():
             )
 
         def write_current_active_major_version_label(self, value):
-            return (            
+            return (
                 self.write_one_data(
                     ("properties", "current_active_major_version_label",),
                     value,

@@ -10,9 +10,7 @@ def _allocate():
     global _allocate
     global _ConsoleLogDataManager
 
-    from .base_data_manager import (
-        BaseDataManager
-    )
+    from .base_data_manager import BaseDataManager
 
     class __ConsoleLogDataManager(BaseDataManager()):
         def __init__(self):
@@ -22,7 +20,7 @@ def _allocate():
 
         def setup_plugin_data(self):
             return (
-                self.base_setup_plugin_data({           
+                self.base_setup_plugin_data({
                     "data": {
                         "options": {
                             "is_enabled": False,
@@ -42,21 +40,21 @@ def _allocate():
             )
 
         def read_is_verbose_enabled(self):
-            return (            
+            return (
                 self.read_one_data(
                     ("options", "is_verbose_enabled",),
                 )
             )
 
         def read_log_level(self):
-            return (            
+            return (
                 self.read_one_data(
                     ("options", "log_level",),
                 ) or 10
             )
 
         def read_stack_level(self):
-            return (            
+            return (
                 self.read_one_data(
                     ("options", "stack_level",),
                 ) or 3
@@ -71,7 +69,7 @@ def _allocate():
             )
 
         def write_is_verbose_enabled(self, value):
-            return (            
+            return (
                 self.write_one_data(
                     ("options", "is_verbose_enabled",),
                     value,
@@ -79,7 +77,7 @@ def _allocate():
             )
 
         def write_log_level(self, value):
-            return (            
+            return (
                 self.write_one_data(
                     ("options", "log_level",),
                     value,
@@ -87,7 +85,7 @@ def _allocate():
             )
 
         def write_stack_level(self, value):
-            return (            
+            return (
                 self.write_one_data(
                     ("options", "stack_level",),
                     value,

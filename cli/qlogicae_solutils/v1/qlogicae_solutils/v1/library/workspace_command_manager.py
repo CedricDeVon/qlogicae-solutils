@@ -18,9 +18,8 @@ def _allocate():
     global _allocate
     global _WorkspaceCommandManager
 
-    from qlogicae_cor.v3.library.abstract_manager import (
-        AbstractManager
-    )
+    from qlogicae_cor.v3.library.abstract_manager import AbstractManager
+    from qlogicae_cor.v3.library.decorator_manager import DecoratorManager
 
     class __WorkspaceCommandManager(AbstractManager()):
         __slots__ = (
@@ -33,11 +32,11 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager   
+            global _ExternalDependencyManager
 
-            if not _ExternalDependencyManager:                
+            if not _ExternalDependencyManager:
                 from qlogicae_cor.v3.library.external_dependency_manager import (
-                    ExternalDependencyManager    
+                    ExternalDependencyManager,
                 )
 
                 global _KwargsManager
@@ -53,7 +52,7 @@ def _allocate():
                 _WorkflowManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.workflow_manager",
                             member="WorkflowManager",
                             is_member_callable=True,
@@ -62,7 +61,7 @@ def _allocate():
                 _WorkflowDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.workflow_data_manager",
                             member="WorkflowDataManager",
                             is_member_callable=True,
@@ -107,7 +106,7 @@ def _allocate():
                 _KwargsManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.kwargs_manager",
                             member="KwargsManager",
                             is_member_callable=True,
@@ -115,12 +114,19 @@ def _allocate():
                 )
 
             self._template_targets = {
-                "qlogicae-solutils-v1-init": self.run_template_target_qlogicae_solutils_v1_init,
-                "qlogicae-solutils-v1-init-debug": self.run_template_target_qlogicae_solutils_v1_init_debug,
+                "qlogicae-solutils-v1-init": (
+                    self.run_template_target_qlogicae_solutils_v1_init
+                ),
+                "qlogicae-solutils-v1-init-debug": (
+                    self.run_template_target_qlogicae_solutils_v1_init_debug
+                ),
             }
 
             return True
 
+        @DecoratorManager().read_singleton().application_method_wrapper({
+            "file_reference": __file__
+        })
         def run_workspace_show_templates_command(self, arguments):
             if not isinstance(arguments, (dict, object)) or not arguments:
                 raise TypeError("")
@@ -133,6 +139,9 @@ def _allocate():
 
             return True
 
+        @DecoratorManager().read_singleton().application_method_wrapper({
+            "file_reference": __file__
+        })
         def run_workspace_setup_template_command(self, arguments):
             if not isinstance(arguments, (dict, object)) or not arguments:
                 raise TypeError("")
@@ -164,6 +173,9 @@ def _allocate():
 
             return result
 
+        @DecoratorManager().read_singleton().application_method_wrapper({
+            "file_reference": __file__
+        })
         def run_template_target_qlogicae_solutils_v1_init_debug(self):
             filesystem_navigation_data_manager = (
                 _FilesystemNavigationDataManager()
@@ -193,14 +205,14 @@ def local_method(*args, **kwargs):
 
     return True
 
-def export_plugin():    
+def export_plugin():
     data = {
         "layer": 2,
         "root_key_path": "qlogicae_cor_v3_workflow",
         "data": {
             "selection": {
                 "main-workflow": {
-                    "jobs": [                        
+                    "jobs": [
                         {
                             "run": "sub-workflow",
                         },
@@ -253,7 +265,7 @@ def export_plugin():
     }
 
     return data
-"""         
+"""
             )
 
             gitignore_filesystem = (
@@ -343,13 +355,13 @@ __all__ = (
 )
 
 
-def export_plugin():    
+def export_plugin():
     data = {
         "root_key_path": "qlogicae_cor_v3_workflow",
         "data": {
             "selection": {
                 "main-workflow": {
-                    "jobs": [                        
+                    "jobs": [
                         {
                             "run": "about-show-properties",
                             "arguments": {
@@ -359,13 +371,13 @@ def export_plugin():
                             },
                         },
                     ],
-                },                
+                },
             }
         }
     }
 
     return data
-"""         
+"""
             )
 
             gitignore_filesystem = (

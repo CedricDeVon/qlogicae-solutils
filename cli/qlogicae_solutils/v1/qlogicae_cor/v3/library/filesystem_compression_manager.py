@@ -60,7 +60,7 @@ def _allocate():
                     _ExternalDependencyManager().read_singleton().import_module(
                         path="zipfile",
                     )
-                )            
+                )
                 _pathlib = (
                     _ExternalDependencyManager().read_singleton().import_module(
                         path="pathlib",
@@ -69,7 +69,7 @@ def _allocate():
                 _FilesystemCompressionDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.filesystem_compression_data_manager",
                             member="FilesystemCompressionDataManager",
                             is_member_callable=True,
@@ -80,7 +80,7 @@ def _allocate():
 
         def extract_path(
             self,
-            kwargs,            
+            kwargs,
         ):
             if not isinstance(kwargs, (dict)) or not kwargs:
                 raise TypeError("")
@@ -230,6 +230,7 @@ def _allocate():
             for input_path, output_path in zip(
                 input_filesystem_paths,
                 output_filesystem_paths,
+                strict=True,
             ):
                 source = absolute_path(input_path)
                 destination = absolute_path(output_path)
@@ -346,7 +347,7 @@ def _allocate():
                             pass
 
             return True
-            
+
 
     _FilesystemCompressionManager = __FilesystemCompressionManager
     _allocate = lambda: None

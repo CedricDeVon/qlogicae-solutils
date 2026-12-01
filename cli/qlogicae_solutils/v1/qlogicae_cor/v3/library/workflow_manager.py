@@ -45,7 +45,7 @@ def _allocate():
                 _HardwareDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.hardware_data_manager",
                             member="HardwareDataManager",
                             is_member_callable=True,
@@ -54,7 +54,7 @@ def _allocate():
                 _ScriptProcessManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.script_process_manager",
                             member="ScriptProcessManager",
                             is_member_callable=True,
@@ -63,16 +63,16 @@ def _allocate():
                 _ScriptProcessDelayManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.script_process_delay_manager",
                             member="ScriptProcessDelayManager",
                             is_member_callable=True,
                         )
-                )            
+                )
                 _WorkflowDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.workflow_data_manager",
                             member="WorkflowDataManager",
                             is_member_callable=True,
@@ -81,7 +81,7 @@ def _allocate():
                 _CommandDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.command_data_manager",
                             member="CommandDataManager",
                             is_member_callable=True,
@@ -90,7 +90,7 @@ def _allocate():
                 _FilesystemNavigationManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.filesystem_navigation_manager",
                             member="FilesystemNavigationManager",
                             is_member_callable=True,
@@ -102,7 +102,7 @@ def _allocate():
         def run_workflow_selections(self, kwargs):
             if not isinstance(kwargs, (dict)):
                 raise TypeError("")
-            
+
             workflow_selections = (
                 kwargs.get(
                     "targets",
@@ -129,7 +129,7 @@ def _allocate():
                     workflow_data_manager
                         .read_all_data()
                 )
-            
+
             root_data_workflow_selection = (
                 workflow_data_manager
                     .read_property(
@@ -213,13 +213,13 @@ def _allocate():
                     if (
                         workflow_selection_platforms_excluded and
                         current_platform in workflow_selection_platforms_excluded
-                    ): 
+                    ):
                         return True
 
                     if (
                         workflow_selection_platforms_included and
                         current_platform not in workflow_selection_platforms_included
-                    ): 
+                    ):
                         return True
 
                 workflow_selection_jobs = (
@@ -311,14 +311,18 @@ def _allocate():
 
                         if (
                             workflow_selection_job_platforms_excluded and
-                            current_platform in workflow_selection_job_platforms_excluded
-                        ): 
+                            current_platform in (
+                                workflow_selection_job_platforms_excluded
+                            )
+                        ):
                             continue
 
                         if (
                             workflow_selection_job_platforms_included and
-                            current_platform not in workflow_selection_job_platforms_included
-                        ): 
+                            current_platform not in (
+                                workflow_selection_job_platforms_included
+                            )
+                        ):
                             continue
 
                     workflow_selection_job_run = (
@@ -330,7 +334,7 @@ def _allocate():
                     )
                     if not workflow_selection_job_run:
                         continue
-                                    
+
                     filesystem_navigation_manager.navigate(
                         workflow_selection_filesystem_path
                     )
@@ -363,7 +367,7 @@ def _allocate():
                         workflow_result = (
                             run_workflow_selection(workflow_selection_job_run)
                         ) and workflow_result
-                
+
                     elif (
                         workflow_selection_job_run in functions or
                         callable(workflow_selection_job_run)
@@ -413,7 +417,7 @@ def _allocate():
                                 ) and workflow_result
                             )
 
-                    else:                        
+                    else:
                         script_process_manager = (
                             _ScriptProcessManager()
                                 .read_singleton()
@@ -482,7 +486,7 @@ def _allocate():
 
                 result = run_workflow_selection(
                     workflow_selection_target
-                ) and result                  
+                ) and result
 
             return result
 

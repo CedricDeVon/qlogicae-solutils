@@ -20,25 +20,25 @@ def _allocate():
         def __init__(self):
             super().__init__()
 
-            self.construct()        
+            self.construct()
 
         def construct(self):
             global _ExternalDependencyManager
             global _ConsoleLogDataManager
-            
+
             if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
 
                 global _LogOptions
                 global _ConsoleLogManager
-            
+
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
                 )
                 _LogOptions = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.log_options",
                             member="LogOptions",
                             is_member_callable=True,
@@ -47,7 +47,7 @@ def _allocate():
                 _ConsoleLogManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.console_log_manager",
                             member="ConsoleLogManager",
                             is_member_callable=True,
@@ -56,7 +56,7 @@ def _allocate():
                 _ConsoleLogDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.console_log_data_manager",
                             member="ConsoleLogDataManager",
                             is_member_callable=True,
@@ -65,16 +65,16 @@ def _allocate():
 
             self.base_construct({
                 "data_manager": _ConsoleLogDataManager
-            })        
+            })
 
             return True
 
-        def on_setup_plugin(self):            
+        def on_setup_plugin(self):
             console_log_data_manager = (
                 _ConsoleLogDataManager()
                     .read_singleton()
             )
-            
+
             plugin_data = (
                 console_log_data_manager
                     .read_all_data()
@@ -107,17 +107,17 @@ def _allocate():
 
             return result
 
-        def on_run_plugin(self):            
+        def on_run_plugin(self):
             result = True
             return result
 
 
-        def on_shutdown_plugin(self):                        
+        def on_shutdown_plugin(self):
             console_log_data_manager = (
                 _ConsoleLogDataManager()
                     .read_singleton()
             )
-            
+
             plugin_data = (
                 console_log_data_manager
                     .read_all_data()

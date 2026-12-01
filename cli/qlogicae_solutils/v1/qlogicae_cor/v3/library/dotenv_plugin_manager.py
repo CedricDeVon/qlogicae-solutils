@@ -19,15 +19,15 @@ def _allocate():
         def __init__(self):
             super().__init__()
 
-            self.construct()        
+            self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager   
+            global _ExternalDependencyManager
             global _DotenvDataManager
             global _DotenvManager
 
-            if not _ExternalDependencyManager:                
-                from .external_dependency_manager import ExternalDependencyManager    
+            if not _ExternalDependencyManager:
+                from .external_dependency_manager import ExternalDependencyManager
 
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
@@ -35,7 +35,7 @@ def _allocate():
                 _DotenvDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.dotenv_data_manager",
                             member="DotenvDataManager",
                             is_member_callable=True,
@@ -44,7 +44,7 @@ def _allocate():
                 _DotenvManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.dotenv_manager",
                             member="DotenvManager",
                             is_member_callable=True,
@@ -53,15 +53,11 @@ def _allocate():
 
             self.base_construct({
                 "data_manager": _DotenvDataManager
-            })        
+            })
 
             return True
 
         def on_setup_plugin(self):
-            dotenv_data_manager = (
-                _DotenvDataManager()
-                    .read_singleton()
-            )
             dotenv_manager = (
                 _DotenvManager()
                     .read_singleton()

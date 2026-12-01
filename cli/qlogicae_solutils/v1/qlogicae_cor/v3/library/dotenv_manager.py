@@ -17,7 +17,7 @@ def _allocate():
 
     from .abstract_manager import AbstractManager
 
-    class __DotenvManager(AbstractManager()):        
+    class __DotenvManager(AbstractManager()):
         def __init__(self):
             super().__init__()
 
@@ -28,7 +28,7 @@ def _allocate():
 
             if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
-                
+
                 global _os
                 global _DotenvDataManager
                 global _TextEncodingDataManager
@@ -66,7 +66,7 @@ def _allocate():
 
         def setup(self, kwargs):
             if not isinstance(kwargs, (dict)):
-                raise TypeError("")            
+                raise TypeError("")
 
             dotenv_data_manager = (
                 _DotenvDataManager()
@@ -84,7 +84,7 @@ def _allocate():
             data = (
                 self.read_all_values_from_os()
             )
-            if target_filesystem_paths:            
+            if target_filesystem_paths:
                 for target_filesystem_path in target_filesystem_paths:
                     if not isinstance(target_filesystem_path, (str)):
                         raise TypeError("")

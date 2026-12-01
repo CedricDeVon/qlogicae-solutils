@@ -12,10 +12,8 @@ def _allocate():
     global _allocate
     global _WorkflowCommandDataManager
 
-    from qlogicae_cor.v3.library.base_data_manager import (
-        BaseDataManager
-    )
-    
+    from qlogicae_cor.v3.library.base_data_manager import BaseDataManager
+
     class __WorkflowCommandDataManager(BaseDataManager()):
         def __init__(self):
             super().__init__({
@@ -25,11 +23,11 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager   
+            global _ExternalDependencyManager
 
-            if not _ExternalDependencyManager:                
+            if not _ExternalDependencyManager:
                 from qlogicae_cor.v3.library.external_dependency_manager import (
-                    ExternalDependencyManager    
+                    ExternalDependencyManager,
                 )
 
                 global _WorkflowCommandManager
@@ -40,7 +38,7 @@ def _allocate():
                 _WorkflowCommandManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_solutils.v1.library.workflow_command_manager",
                             member="WorkflowCommandManager",
                             is_member_callable=True,
@@ -58,63 +56,63 @@ def _allocate():
             return (
                 self.base_setup_plugin_data({
                     "data": {
-                        "parser_options": {
-                            "commands": [
+"parser_options": {
+    "commands": [
+        {
+            "name": "workflow",
+            "kwargs": { "help": "Manage workflow operations.", },
+            "subcommands": [
+                {
+                    "name": "run",
+                    "kwargs": { "help": "Run operations.", },
+                    "subcommands": [
+                        {
+                            "name": "selections",
+                            "kwargs": { "help": "Show workflow selections.", },
+                            "command_handler": (
+                                workflow_command_manager
+                                    .run_workflow_run_selections_command
+                            ),
+                            "arguments": [
                                 {
-                                    "name": "workflow",
-                                    "kwargs": { "help": "Manage workflow operations.", },
-                                    "subcommands": [
-                                        {
-                                            "name": "run",
-                                            "kwargs": { "help": "Run operations.", },
-                                            "subcommands": [
-                                                {
-                                                    "name": "selections",
-                                                    "kwargs": { "help": "Show workflow selections.", },
-                                                    "command_handler": (
-                                                        workflow_command_manager
-                                                            .run_workflow_run_selections_command
-                                                    ),
-                                                    "arguments": [
-                                                        {
-                                                            "args": (
-                                                                "--targets",
-                                                                "-t"
-                                                            ),
-                                                            "kwargs": {
-                                                                "dest": "targets",
-                                                                "help": "Workflow selections.",
-                                                                "required": True,
-                                                                "default": (),
-                                                                "type": str,
-                                                                "nargs": "+",
-                                                            }
-                                                        }
-                                                    ],
-                                                },
-                                            ],                                            
-                                        },
-                                        {
-                                            "name": "show",
-                                            "kwargs": { "help": "Display operations.", },
-                                            "subcommands": [
-                                                {
-                                                    "name": "selections",
-                                                    "kwargs": { "help": "Show workflow selections.", },
-                                                    "command_handler": (
-                                                        workflow_command_manager
-                                                            .run_workflow_show_selections_command
-                                                    ),
-                                                },
-                                            ],
-                                        },
-                                    ],
-                                },
+                                    "args": (
+                                        "--targets",
+                                        "-t"
+                                    ),
+                                    "kwargs": {
+                                        "dest": "targets",
+                                        "help": "Workflow selections.",
+                                        "required": True,
+                                        "default": (),
+                                        "type": str,
+                                        "nargs": "+",
+                                    }
+                                }
                             ],
-                        }
+                        },
+                    ],
+                },
+                {
+                    "name": "show",
+                    "kwargs": { "help": "Display operations.", },
+                    "subcommands": [
+                        {
+                            "name": "selections",
+                            "kwargs": { "help": "Show workflow selections.", },
+                            "command_handler": (
+                                workflow_command_manager
+                                    .run_workflow_show_selections_command
+                            ),
+                        },
+                    ],
+                },
+            ],
+        },
+    ],
+}
                     }
                 })
-            )        
+            )
 
 
     _WorkflowCommandDataManager = __WorkflowCommandDataManager

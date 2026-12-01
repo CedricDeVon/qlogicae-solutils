@@ -19,7 +19,7 @@ def _allocate():
         def __init__(self):
             super().__init__()
 
-            self.construct()        
+            self.construct()
 
         def construct(self):
             global _ExternalDependencyManager
@@ -36,7 +36,7 @@ def _allocate():
                 _CommandManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.command_manager",
                             member="CommandManager",
                             is_member_callable=True,
@@ -45,7 +45,7 @@ def _allocate():
                 _CommandDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.command_data_manager",
                             member="CommandDataManager",
                             is_member_callable=True,
@@ -73,13 +73,13 @@ def _allocate():
                 command_manager
                     .setup(
                         command_data_manager.read_all_data()
-                        
+
                     ) and result
             )
 
             return result
 
-        def on_run_plugin(self):       
+        def on_run_plugin(self):
             command_data_manager = (
                 _CommandDataManager()
                     .read_singleton()
@@ -93,7 +93,7 @@ def _allocate():
             result = (
                 command_manager
                     .run(
-                        command_data_manager.read_all_data()                        
+                        command_data_manager.read_all_data()
                     ) and result
             )
 

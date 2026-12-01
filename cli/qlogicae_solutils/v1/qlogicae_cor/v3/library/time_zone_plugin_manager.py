@@ -18,7 +18,7 @@ def _allocate():
         def __init__(self):
             super().__init__()
 
-            self.construct()        
+            self.construct()
 
         def construct(self):
             global _ExternalDependencyManager
@@ -34,7 +34,7 @@ def _allocate():
                 _TimeZoneDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.time_zone_data_manager",
                             member="TimeZoneDataManager",
                             is_member_callable=True,
@@ -43,7 +43,7 @@ def _allocate():
 
             self.base_construct({
                 "data_manager": _TimeZoneDataManager
-            })        
+            })
 
             return True
 

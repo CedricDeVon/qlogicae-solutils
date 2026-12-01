@@ -12,9 +12,7 @@ def _allocate():
     global _allocate
     global _FilesystemCompressionDataManager
 
-    from .base_data_manager import (
-        BaseDataManager
-    )
+    from .base_data_manager import BaseDataManager
 
     class __FilesystemCompressionDataManager(BaseDataManager()):
         def __init__(self):
@@ -31,7 +29,7 @@ def _allocate():
                 from .external_dependency_manager import ExternalDependencyManager
 
                 global _zipfile
-    
+
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
                 )
@@ -39,13 +37,13 @@ def _allocate():
                     _ExternalDependencyManager().read_singleton().import_module(
                         path="zipfile",
                     )
-                )        
+                )
 
             return True
 
         def setup_plugin_data(self):
             return (
-                self.base_setup_plugin_data({ 
+                self.base_setup_plugin_data({
                     "data": {
                         "types": {
                             "store": _zipfile().ZIP_STORED,
@@ -58,7 +56,7 @@ def _allocate():
                             "lzma": _zipfile().ZIP_LZMA,
                             "xz": _zipfile().ZIP_LZMA,
                         }
-                    }                  
+                    }
                 })
             )
 
@@ -76,7 +74,7 @@ def _allocate():
                 ) or None
             )
 
-        def write_type(self, key):
+        def write_type(self, key, value):
             return (
                 self.write_one_data(
                     ("types", key,),

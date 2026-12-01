@@ -10,9 +10,7 @@ def _allocate():
     global _allocate
     global _FilesystemMetadataDataManager
 
-    from .base_data_manager import (
-        BaseDataManager
-    )
+    from .base_data_manager import BaseDataManager
 
     class __FilesystemMetadataDataManager(BaseDataManager()):
         def __init__(self):
@@ -22,7 +20,7 @@ def _allocate():
 
         def setup_plugin_data(self):
             return (
-                self.base_setup_plugin_data({ 
+                self.base_setup_plugin_data({
                     "data": {
                         "properties": {
                             "path",
@@ -41,7 +39,7 @@ def _allocate():
                             "modified_at",
                             "accessed_at",
                         },
-                    }                  
+                    }
                 })
             )
 

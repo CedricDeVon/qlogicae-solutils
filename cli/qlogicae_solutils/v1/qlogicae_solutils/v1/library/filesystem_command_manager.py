@@ -14,9 +14,8 @@ def _allocate():
     global _allocate
     global _FilesystemCommandManager
 
-    from qlogicae_cor.v3.library.abstract_manager import (
-        AbstractManager
-    )
+    from qlogicae_cor.v3.library.abstract_manager import AbstractManager
+    from qlogicae_cor.v3.library.decorator_manager import DecoratorManager
 
     class __FilesystemCommandManager(AbstractManager()):
         def __init__(self):
@@ -25,11 +24,11 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager   
+            global _ExternalDependencyManager
 
-            if not _ExternalDependencyManager:                
+            if not _ExternalDependencyManager:
                 from qlogicae_cor.v3.library.external_dependency_manager import (
-                    ExternalDependencyManager    
+                    ExternalDependencyManager,
                 )
 
                 global _KwargsManager
@@ -43,7 +42,7 @@ def _allocate():
                 _FilesystemManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.filesystem_manager",
                             member="FilesystemManager",
                             is_member_callable=True,
@@ -52,7 +51,7 @@ def _allocate():
                 _FilesystemCompressionManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.filesystem_compression_manager",
                             member="FilesystemCompressionManager",
                             is_member_callable=True,
@@ -61,7 +60,7 @@ def _allocate():
                 _FilesystemMetadataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.filesystem_metadata_manager",
                             member="FilesystemMetadataManager",
                             is_member_callable=True,
@@ -70,7 +69,7 @@ def _allocate():
                 _KwargsManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.kwargs_manager",
                             member="KwargsManager",
                             is_member_callable=True,
@@ -79,6 +78,9 @@ def _allocate():
 
             return True
 
+        @DecoratorManager().read_singleton().application_method_wrapper({
+            "file_reference": __file__
+        })
         def setup_argument_callback(self, arguments):
             if isinstance(arguments, dict):
                 argument = arguments.get
@@ -93,6 +95,9 @@ def _allocate():
                 argument
             )
 
+        @DecoratorManager().read_singleton().application_method_wrapper({
+            "file_reference": __file__
+        })
         def run_filesystem_create_folders_command(self, arguments):
             if not isinstance(arguments, (dict, object)) or not arguments:
                 raise TypeError("")
@@ -122,6 +127,9 @@ def _allocate():
             )
             return result
 
+        @DecoratorManager().read_singleton().application_method_wrapper({
+            "file_reference": __file__
+        })
         def run_filesystem_create_files_command(self, arguments):
             if not isinstance(arguments, (dict, object)) or not arguments:
                 raise TypeError("")
@@ -155,6 +163,9 @@ def _allocate():
             )
             return result
 
+        @DecoratorManager().read_singleton().application_method_wrapper({
+            "file_reference": __file__
+        })
         def run_filesystem_remove_command(self, arguments):
             if not isinstance(arguments, (dict, object)) or not arguments:
                 raise TypeError("")
@@ -189,6 +200,9 @@ def _allocate():
             )
             return result
 
+        @DecoratorManager().read_singleton().application_method_wrapper({
+            "file_reference": __file__
+        })
         def run_filesystem_move_command(self, arguments):
             if not isinstance(arguments, (dict, object)) or not arguments:
                 raise TypeError("")
@@ -222,6 +236,9 @@ def _allocate():
             )
             return result
 
+        @DecoratorManager().read_singleton().application_method_wrapper({
+            "file_reference": __file__
+        })
         def run_filesystem_copy_command(self, arguments):
             if not isinstance(arguments, (dict, object)) or not arguments:
                 raise TypeError("")
@@ -255,6 +272,9 @@ def _allocate():
             )
             return result
 
+        @DecoratorManager().read_singleton().application_method_wrapper({
+            "file_reference": __file__
+        })
         def run_filesystem_compress_command(self, arguments):
             if not isinstance(arguments, (dict, object)) or not arguments:
                 raise TypeError("")
@@ -295,6 +315,9 @@ def _allocate():
             )
             return result
 
+        @DecoratorManager().read_singleton().application_method_wrapper({
+            "file_reference": __file__
+        })
         def run_filesystem_extract_command(self, arguments):
             if not isinstance(arguments, (dict, object)) or not arguments:
                 raise TypeError("")

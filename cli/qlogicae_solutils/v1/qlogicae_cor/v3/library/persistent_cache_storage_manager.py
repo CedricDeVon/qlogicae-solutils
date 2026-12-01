@@ -71,7 +71,7 @@ def _allocate():
                 _PersistentCacheStorageDataManager = (
                     _ExternalDependencyManager()
                         .read_singleton()
-                        .import_module(                    
+                        .import_module(
                             path="qlogicae_cor.v3.library.persistent_cache_storage_data_manager",
                             member="PersistentCacheStorageDataManager",
                             is_member_callable=True,
@@ -79,7 +79,7 @@ def _allocate():
                 )
 
             self._database = None
-            
+
             return True
 
         def setup_properties(self, kwargs):
@@ -474,7 +474,7 @@ def _allocate():
                     del database[encoded_key]
                 return None
             return item
-        
+
         def is_keys_found(self, key_paths):
             database = self._require_database()
             current_time = _time().time()
@@ -492,12 +492,12 @@ def _allocate():
                     is not None
                 )
             return result
-        
+
         def is_key_found(self, key_path):
             return self.is_keys_found(
                 (key_path,),
             )[key_path]
-        
+
         def is_key_expired(self, key_paths):
             database = self._require_database()
             current_time = _time().time()
@@ -546,12 +546,12 @@ def _allocate():
                     current_time,
                 )
             return result
-        
+
         def is_item_expired(self, key_path):
             return self.is_key_expired(
                 (key_path,),
             )[key_path]
-        
+
         def get_many_values(self, key_paths):
             database = self._require_database()
             current_time = _time().time()
@@ -570,12 +570,12 @@ def _allocate():
                 else:
                     result[key_path] = item["value"]
             return result
-        
+
         def get_one_value(self, key_path):
             return self.get_many_values(
                 (key_path,),
             )[key_path]
-        
+
         def set_many_values(self, values):
             database = self._require_database()
             created_at = _time().time()
@@ -591,14 +591,14 @@ def _allocate():
                 )
             self._sync_database(database)
             return True
-        
+
         def set_one_value(self, key_path, value):
             return self.set_many_values(
                 {
                     key_path: value,
                 },
             )
-        
+
         def remove_many_values(self, key_paths):
             database = self._require_database()
             result = {}
@@ -613,19 +613,19 @@ def _allocate():
                 result[key_path] = True
             self._sync_database(database)
             return result
-        
+
         def remove_one_value(self, key_path):
             return self.remove_many_values(
                 (key_path,),
             )[key_path]
-        
+
         def clear_all_values(self):
             database = self._require_database()
             for key in tuple(database.keys()):
                 del database[key]
             self._sync_database(database)
             return True
-        
+
         def remove_expired_values(self):
             database = self._require_database()
             current_time = _time().time()
@@ -671,22 +671,22 @@ def _allocate():
                     removed += 1
             self._sync_database(database)
             return removed
-        
+
         def reorganize(self):
             database = self._require_database()
             database.reorganize()
             return True
-        
+
         def sync(self):
             database = self._require_database()
             database.sync()
             return True
-        
+
         def display_many_items(self, key_paths):
             values = self.get_many_values(
                 key_paths,
             )
-            
+
             for key_path, value in values.items():
                 print(
                     {
@@ -694,11 +694,11 @@ def _allocate():
                         "value": value,
                     },
                 )
-            
+
             return True
 
         def display_one_item(self, key_path):
-            
+
             return self.display_many_items(
                 (key_path,),
             )
@@ -706,21 +706,21 @@ def _allocate():
         def display_all_items(self):
             database = self._require_database()
             current_time = _time().time()
-            
+
             for encoded_key in tuple(database.keys()):
                 key_path = self._decode_key(
                     encoded_key,
                 )
-            
+
                 item = self._read_item(
                     database,
                     encoded_key,
                     current_time,
                 )
-            
+
                 if item is None:
                     continue
-            
+
                 print(
                     {
                         "key": key_path,
@@ -735,5 +735,5 @@ def _allocate():
 def PersistentCacheStorageManager():
     if _PersistentCacheStorageManager is None:
         _allocate()
-    
+
     return _PersistentCacheStorageManager
