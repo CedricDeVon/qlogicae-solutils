@@ -422,12 +422,32 @@ def _allocate():
                             _ScriptProcessManager()
                                 .read_singleton()
                         )
-
-                        workflow_selection_job_process = (
+                        workflow_selection_job_process_type = (
                             workflow_data_manager
                                 .read_property(
                                     workflow_selection_job,
                                     "process_type"
+                                )
+                        )
+                        workflow_selection_job_encoding_type = (
+                            workflow_data_manager
+                                .read_property(
+                                    workflow_selection_job,
+                                    "encoding_type"
+                                )
+                        )
+                        workflow_selection_job_is_output_visible = (
+                            workflow_data_manager
+                                .read_property(
+                                    workflow_selection_job,
+                                    "is_output_visible"
+                                )
+                        )
+                        workflow_selection_job_is_output_capturable = (
+                            workflow_data_manager
+                                .read_property(
+                                    workflow_selection_job,
+                                    "is_output_capturable"
                                 )
                         )
                         workflow_selection_job_successful_return_codes = (
@@ -446,22 +466,31 @@ def _allocate():
                         )
 
                         script_process_result = (
-                            script_process_manager.execute_command(
-                                workflow_selection_job_run,
-                                workflow_selection_job_process,
+                            script_process_manager.run_subprocess({
+                                "command": workflow_selection_job_run,
+                                "process_type": workflow_selection_job_process_type,
+                                "encoding_type": workflow_selection_job_encoding_type,
+                                "is_output_visible": workflow_selection_job_is_output_visible,
+                                "is_output_capturable": workflow_selection_job_is_output_capturable,
+                            })
+                        )
+
+                        script_process_result_return_code = (
+                            script_process_result.get(
+                                "return_code"
                             )
                         )
 
                         if (
                             workflow_selection_job_successful_return_codes and
-                            script_process_result not in
+                            script_process_result_return_code not in
                                 workflow_selection_job_successful_return_codes
                         ):
                             workflow_result = False
 
                         if (
                             workflow_selection_job_unsuccessful_return_codes and
-                            script_process_result in
+                            script_process_result_return_code in
                                 workflow_selection_job_unsuccessful_return_codes
                         ):
                             workflow_result = False
@@ -482,7 +511,7 @@ def _allocate():
                     not isinstance(workflow_selection_target, (str))
                     or not workflow_selection_target
                 ):
-                    raise ValueError("")
+                    raise ValueError(f"")
 
                 result = run_workflow_selection(
                     workflow_selection_target

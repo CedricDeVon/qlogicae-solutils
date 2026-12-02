@@ -55,11 +55,13 @@ def _allocate():
             self.base_construct({
                 "data_manager": _WorkflowDataManager,
                 "required_plugins_before_on_setup": {
+                    "qlogicae_cor_v3_text_encoding",
                     "qlogicae_cor_v3_filesystem_navigation",
                     "qlogicae_cor_v3_script_process",
                     "qlogicae_cor_v3_command",
                 },
                 "required_plugins_before_on_run": {
+                    "qlogicae_cor_v3_text_encoding",
                     "qlogicae_cor_v3_filesystem_navigation",
                     "qlogicae_cor_v3_script_process",
                     "qlogicae_cor_v3_command",
@@ -78,7 +80,7 @@ def _allocate():
             result = (
                 workflow_manager.run_workflows({
                     "targets": targets,
-                })
+                }) and result
             )
 
             return result

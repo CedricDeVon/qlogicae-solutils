@@ -6,6 +6,9 @@ _WorkflowDataManager = None
 _ExternalDependencyManager = None
 _FilesystemNavigationDataManager = None
 
+_TextEncodingDataManager = None
+
+
 def _allocate():
     global _allocate
     global _WorkflowDataManager
@@ -26,6 +29,7 @@ def _allocate():
             if not _ExternalDependencyManager:
                 from .external_dependency_manager import ExternalDependencyManager
 
+                global _TextEncodingDataManager
                 global _FilesystemNavigationDataManager
 
                 _ExternalDependencyManager = (
@@ -37,6 +41,15 @@ def _allocate():
                         .import_module(
                             path="qlogicae_cor.v3.library.filesystem_navigation_data_manager",
                             member="FilesystemNavigationDataManager",
+                            is_member_callable=True,
+                        )
+                )
+                _TextEncodingDataManager = (
+                    _ExternalDependencyManager()
+                        .read_singleton()
+                        .import_module(
+                            path="qlogicae_cor.v3.library.text_encoding_data_manager",
+                            member="TextEncodingDataManager",
                             is_member_callable=True,
                         )
                 )
@@ -103,7 +116,7 @@ def _allocate():
 
                 case "successful_return_codes":
                     return (
-                        data.get("successful_return_codes", set()) or set()
+                        data.get("successful_return_codes", { 0 }) or { 0 }
                     )
 
                 case "unsuccessful_return_codes":
@@ -114,6 +127,24 @@ def _allocate():
                 case "process_type":
                     return (
                         data.get("process_type", "subprocess") or "subprocess"
+                    )
+
+                case "encoding_type":
+                    data = (
+                        data.get("encoding_type")
+                    )
+                    if not data:
+                        text_encoding_data_manager = (
+                            _TextEncodingDataManager()
+                                .read_singleton()
+                        )
+                        data = (
+                            text_encoding_data_manager
+                                .read_selected_encoding_type()
+                        )
+
+                    return (
+                         data
                     )
 
                 case "is_output_visible":
@@ -182,7 +213,9 @@ def _allocate():
                     )
 
                 case _:
-                    raise ValueError("")
+                    raise AttributeError(
+                        f"workflow property '{property_name}' does not exist"
+                    )
 
 
     _WorkflowDataManager = __WorkflowDataManager

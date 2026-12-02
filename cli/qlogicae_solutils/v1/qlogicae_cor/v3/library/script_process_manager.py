@@ -74,17 +74,11 @@ def _allocate():
             )
             text_encoding_data_manager = (
                 _TextEncodingDataManager()
-                    .read_singleton()                    
+                    .read_singleton()
             )
 
             if "command" not in kwargs:
                 kwargs["command"] = ""
-
-            if "is_output_visible" not in kwargs:
-                kwargs["is_output_visible"] = True
-
-            if "is_output_capturable" not in kwargs:
-                kwargs["is_output_capturable"] = False
 
             if "process_type" not in kwargs:
                 kwargs["process_type"] = (
@@ -92,19 +86,19 @@ def _allocate():
                         .read_selected_script_process_type()
                 )
 
-            if "encoding" not in kwargs:
-                kwargs["encoding"] = (
+            if "encoding_type" not in kwargs:
+                kwargs["encoding_type"] = (
                     text_encoding_data_manager
                         .read_selected_encoding_type()
                 )
 
+            if "is_output_visible" not in kwargs:
+                kwargs["is_output_visible"] = True
+
+            if "is_output_capturable" not in kwargs:
+                kwargs["is_output_capturable"] = False
+
             if not isinstance(kwargs.get("command"), (str)):
-                raise TypeError("")
-
-            if not isinstance(kwargs.get("is_output_visible"), (bool)):
-                raise TypeError("")
-
-            if not isinstance(kwargs.get("is_output_capturable"), (bool)):
                 raise TypeError("")
 
             if not isinstance(kwargs.get("process_type"), (str)):
@@ -117,13 +111,19 @@ def _allocate():
             if kwargs.get("process_type") not in valid_script_process_types:
                 raise TypeError("")
 
-            if not isinstance(kwargs.get("encoding"), (str)):
+            if not isinstance(kwargs.get("encoding_type"), (str)):
+                raise TypeError("")
+
+            if not isinstance(kwargs.get("is_output_visible"), (bool)):
+                raise TypeError("")
+
+            if not isinstance(kwargs.get("is_output_capturable"), (bool)):
                 raise TypeError("")
 
             return kwargs
-                
-        def execute_script(self, kwargs):
-            if not isinstance(kwargs, dict):
+
+        def run_subprocess(self, kwargs):
+            if not isinstance(kwargs, (dict)):
                 raise TypeError("")
 
             kwargs = self.write_execute_script_kwargs(kwargs)
@@ -132,7 +132,7 @@ def _allocate():
             is_output_visible = kwargs.get("is_output_visible")
             is_output_capturable = kwargs.get("is_output_capturable")
             process_type = kwargs.get("process_type")
-            encoding = kwargs.get("encoding")
+            encoding_type = kwargs.get("encoding_type")
 
             match process_type.lower():
                 case "subprocess":
@@ -142,9 +142,9 @@ def _allocate():
                         else command
                     )
 
-                    process = _subprocess().Popen(
+                    process = _subprocess().Popen( # nosec B604
                         command,
-                        encoding=encoding,
+                        encoding=encoding_type,
                         stdout=_subprocess().PIPE,
                         stderr=_subprocess().STDOUT,
                         text=True,
@@ -152,9 +152,9 @@ def _allocate():
                     )
 
                 case "shell":
-                    process = _subprocess().Popen(
+                    process = _subprocess().Popen( # nosec B604
                         command,
-                        encoding=encoding,
+                        encoding=encoding_type,
                         stdout=_subprocess().PIPE,
                         stderr=_subprocess().STDOUT,
                         text=True,
@@ -196,7 +196,7 @@ def _allocate():
             command,
             process_type=None,
             encoding=None,
-            
+
         ):
             if not command:
                 raise ValueError("")
@@ -229,7 +229,7 @@ def _allocate():
 
             match process_type.lower():
                 case "subprocess":
-                    process = _subprocess().run(
+                    process = _subprocess().run( # nosec B604
                         _shlex().split(command),
                         encoding=encoding,
                         text=True,

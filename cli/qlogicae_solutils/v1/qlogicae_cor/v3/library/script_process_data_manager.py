@@ -56,10 +56,10 @@ def _allocate():
                             ),
                             "is_output_hidden": (
                                 False
-                            ),                
+                            ),
                             "is_terminal_connection_enabled": (
                                 _sys().stdout.isatty()
-                            ),            
+                            ),
                         },
                         "valid_script_process_types": {
                             "shell",

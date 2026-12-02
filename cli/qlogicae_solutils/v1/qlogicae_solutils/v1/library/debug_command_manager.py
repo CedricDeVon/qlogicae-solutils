@@ -6,7 +6,6 @@ _DebugCommandManager = None
 _ExternalDependencyManager = None
 
 _KwargsManager = None
-_ConsoleDisplayManager = None
 _ValueCacheStorageManager = None
 
 
@@ -32,7 +31,6 @@ def _allocate():
                 )
 
                 global _KwargsManager
-                global _ConsoleDisplayManager
                 global _ValueCacheStorageManager
 
                 _ExternalDependencyManager = (
@@ -56,16 +54,6 @@ def _allocate():
                             is_member_callable=True,
                         )
                 )
-                _ConsoleDisplayManager = (
-                    _ExternalDependencyManager()
-                        .read_singleton()
-                        .import_module(
-                            path="qlogicae_cor.v3.library.console_display_manager",
-                            member="ConsoleDisplayManager",
-                            is_member_callable=True,
-                        )
-                )
-
             return True
 
         @DecoratorManager().read_singleton().application_method_wrapper({
@@ -96,11 +84,6 @@ def _allocate():
                 _ValueCacheStorageManager()
                     .read_singleton()
             )
-            # console_display_manager = (
-            #     _ConsoleDisplayManager()
-            #         .read_singleton()
-            # )
-
             data = {}
             if key_path:
                 data = (
@@ -119,9 +102,6 @@ def _allocate():
             print(
                 data
             )
-            # console_display_manager.display_object_tree({
-            #     "data": data
-            # })
 
             return True
 

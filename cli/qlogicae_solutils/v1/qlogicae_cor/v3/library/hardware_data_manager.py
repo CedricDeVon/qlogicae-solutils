@@ -45,7 +45,7 @@ def _allocate():
             return (
                 self.base_setup_plugin_data({
                     "data": {
-                        "options": {                            
+                        "options": {
                             "operating_system_type": (
                                 _platform().system()
                             ),

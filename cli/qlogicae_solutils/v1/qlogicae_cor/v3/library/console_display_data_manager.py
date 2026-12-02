@@ -69,6 +69,24 @@ def _allocate():
                             "default": {
                                 "style": {
                                     "options": {
+                                        "highlight_1": "none",
+                                        "highlight_2": "none",
+                                        "base_1": "none",
+                                        "base_2": "none",
+                                    }
+                                },
+                                "object_tree": {
+                                    "options": {
+                                        "is_skipped": True,
+                                        "indent_count": 4,
+                                        "maximum_depth": 100,
+                                        "vertical_space_count": 1,
+                                    }
+                                }
+                            },
+                            "qlogicae": {
+                                "style": {
+                                    "options": {
                                         "highlight_1": "bright_green",
                                         "highlight_2": "green",
                                         "base_1": "white",

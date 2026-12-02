@@ -64,22 +64,64 @@ def _allocate():
             return True
 
         @classmethod
-        def application_entry_wrapper(cls):
+        def application_entry_wrapper(cls, kwargs):
+            if not isinstance(kwargs, (dict)):
+                raise TypeError("")
+
+            file_reference = (
+                kwargs.get(
+                    "file_reference",
+                    None
+                ) or None
+            )
+
             def decorator(method):
                 @_functools().wraps(method)
                 def wrapper(*args, **kwargs):
+                    class_reference = (
+                        type(args[0])
+                        if args
+                        else None
+                    )
+
                     result = None
                     try:
-                        result = method(*args, **kwargs)                        
+                        result = method(*args, **kwargs)
 
-                    except KeyboardInterrupt:
-                        pass
-
-                    except Exception:
-                        print(
-                            "Something went wrong, please check your logs"
+                    except Exception as exception:
+                        debug_data_manager = (
+                            _DebugDataManager()
+                                .read_singleton()
                         )
-                        return False
+
+                        is_debugging_checkpoint_enabled = (
+                            debug_data_manager
+                                .read_is_enabled()
+                        )
+
+                        if is_debugging_checkpoint_enabled:
+                            debug_manager = (
+                                _DebugManager().read_singleton()
+                            )
+                            debug_manager.run_checkpoint({
+                                "method_reference": method,
+                                "file_reference": file_reference,
+                                "class_reference": class_reference,
+                                "decorator_reference": cls.application_method_wrapper,
+                                "log_level": "error",
+                                "message": (
+                                    f"{type(exception).__name__} "
+                                    f"{type(exception)} "
+                                    f"{exception.args} "
+                                    f"{repr(exception)}"
+                                ),
+                            })
+                            debug_manager.shutdown()
+
+                        print(
+                            "Something went wrong, please check your logs."
+                        )
+                        return 1
 
                     return result
 

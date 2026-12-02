@@ -54,6 +54,19 @@ def _allocate():
 
             return True
 
+        def shutdown(self):
+            file_log_manager = (
+                _FileLogManager()
+                    .read_singleton()
+            )
+            result = (
+                file_log_manager.shutdown()
+            )
+
+            return (
+                result
+            )
+
         def run_checkpoint(self, kwargs):
             if not isinstance(kwargs, (dict)):
                 raise TypeError("")

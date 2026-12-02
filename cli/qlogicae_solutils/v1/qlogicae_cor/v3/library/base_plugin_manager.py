@@ -171,26 +171,26 @@ def _allocate():
         def write_base_construct_kwargs(self, kwargs):
             if "data_manager" not in kwargs:
                 kwargs["data_manager"] = None
-            
+
             if "name" not in kwargs:
                 kwargs["name"] = (
                     kwargs["data_manager"]()
                         .read_singleton()
                         .read_root_key_path()
                 )
-            
+
             if "is_plugin_requirement_check_enabled" not in kwargs:
                 kwargs["is_plugin_requirement_check_enabled"] = True
 
             if "required_plugins_before_on_setup" not in kwargs:
                 kwargs["required_plugins_before_on_setup"] = set()
-            
+
             if "required_plugins_before_on_run" not in kwargs:
                 kwargs["required_plugins_before_on_run"] = set()
-            
+
             if "required_plugins_before_on_shutdown" not in kwargs:
                 kwargs["required_plugins_before_on_shutdown"] = set()
-            
+
             return kwargs
 
         def read_name(self):

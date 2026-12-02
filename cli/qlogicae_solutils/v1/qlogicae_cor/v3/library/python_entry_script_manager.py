@@ -64,15 +64,14 @@ def run_script(
 
             try:
                 process.wait(timeout=5)
-                
+
             except _subprocess.TimeoutExpired:
                 process.kill()
                 process.wait()
 
         return 130
 
-    except (OSError, ValueError, RuntimeError) as error:
-        print(f"{error}", file=_sys.stderr)
+    except (OSError, ValueError, RuntimeError):
         return 1
 
 

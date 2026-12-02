@@ -124,7 +124,7 @@ def _allocate():
             result = (
                 workflow_manager.run_workflow_selections(
                     kwargs
-                )
+                ) and result
             )
 
             return result

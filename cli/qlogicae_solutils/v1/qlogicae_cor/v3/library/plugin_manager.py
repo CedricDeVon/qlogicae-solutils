@@ -198,7 +198,7 @@ def _allocate():
             plugin_data_manager = (
                 _PluginDataManager()
                     .read_singleton()
-            )            
+            )
 
             plugin_data_manager.setup(
                 kwargs
@@ -321,7 +321,7 @@ def _allocate():
                 result = (
                     callback(
                         plugin_item
-                    )
+                    ) and result
                 )
 
             return result
@@ -402,8 +402,6 @@ def _allocate():
             ):
                 raise TypeError("")
 
-
-            result = True
             plugin_method_1 = (
                 getattr(
                     plugin_item,
