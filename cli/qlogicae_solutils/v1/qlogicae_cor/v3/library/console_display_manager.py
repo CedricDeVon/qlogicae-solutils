@@ -6,6 +6,7 @@ _ConsoleDisplayManager = None
 _ExternalDependencyManager = None
 
 _collections = None
+_ScriptProcessDataManager = None
 _ConsoleDisplayDataManager = None
 
 
@@ -28,6 +29,7 @@ def _allocate():
                 from .external_dependency_manager import ExternalDependencyManager
 
                 global _collections
+                global _ScriptProcessDataManager
                 global _ConsoleDisplayDataManager
 
                 _ExternalDependencyManager = (
@@ -46,6 +48,47 @@ def _allocate():
                         is_member_callable=True
                     )
                 )
+                _ScriptProcessDataManager = (
+                    _ExternalDependencyManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.script_process_data_manager",
+                        member="ScriptProcessDataManager",
+                        is_member_callable=True,
+                    )
+                )
+
+            return True
+
+        def clear_console_lines(self, count):
+            if not isinstance(count, (int)):
+                raise TypeError("")
+
+            script_process_data_manager = (
+                _ScriptProcessDataManager()
+                    .read_singleton()
+            )
+            if (
+                not script_process_data_manager
+                    .read_is_terminal_connection_enabled()
+            ):
+                return True
+
+            for _ in range(count):
+                print("\033[1A\033[2K", end="", flush=True)
+
+            return True
+
+        def clear_console_screen(self):
+            script_process_data_manager = (
+                _ScriptProcessDataManager()
+                    .read_singleton()
+            )
+            if (
+                not script_process_data_manager
+                    .read_is_terminal_connection_enabled()
+            ):
+                return True
+
+            print("\033[2J\033[H", end="", flush=True)
 
             return True
 

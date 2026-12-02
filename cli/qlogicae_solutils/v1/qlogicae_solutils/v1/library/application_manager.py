@@ -14,11 +14,13 @@ def _allocate():
     global _ApplicationManager
 
     from qlogicae_cor.v3.library.abstract_manager import AbstractManager
+    from qlogicae_cor.v3.library.decorator_manager import DecoratorManager
 
     class __ApplicationManager(AbstractManager()):
         def __init__(self):
             self.construct()
 
+        @DecoratorManager().read_singleton().application_entry_wrapper()
         def construct(self):
             global _ExternalDependencyManager
 
@@ -50,6 +52,7 @@ def _allocate():
 
             return True
 
+        @DecoratorManager().read_singleton().application_entry_wrapper()
         def run(self):
             plugin_manager = (
                 _PluginManager()

@@ -64,6 +64,30 @@ def _allocate():
             return True
 
         @classmethod
+        def application_entry_wrapper(cls):
+            def decorator(method):
+                @_functools().wraps(method)
+                def wrapper(*args, **kwargs):
+                    result = None
+                    try:
+                        result = method(*args, **kwargs)                        
+
+                    except KeyboardInterrupt:
+                        pass
+
+                    except Exception:
+                        print(
+                            "Something went wrong, please check your logs"
+                        )
+                        return False
+
+                    return result
+
+                return wrapper
+
+            return decorator
+
+        @classmethod
         def application_method_wrapper(cls, kwargs):
             if not isinstance(kwargs, (dict)):
                 raise TypeError("")

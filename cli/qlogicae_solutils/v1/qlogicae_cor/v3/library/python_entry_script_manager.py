@@ -42,29 +42,37 @@ def run_script(
             pathlib
         )
 
+    process = None
     try:
-        result = (
-            _subprocess.run( # nosec B603
-                [
-                    _sys.executable,
-                    str(_pathlib.Path(
-                        script_filesystem_path
-                    ).resolve().parent / _pathlib.Path(
-                        *executable_filesystem_path
-                    )),
-                    *_sys.argv[1:],
-                ],
-                check=False, # nosec B603
-                shell=False, # nosec B603
-            )
+        process = _subprocess.Popen(  # nosec B603
+            [
+                _sys.executable,
+                str(
+                    _pathlib.Path(script_filesystem_path).resolve().parent
+                    / _pathlib.Path(*executable_filesystem_path)
+                ),
+                *_sys.argv[1:],
+            ],
+            shell=False,
         )
-        return (
-            result.returncode
-        )
+
+        return process.wait()
+
+    except KeyboardInterrupt:
+        if process is not None and process.poll() is None:
+            process.terminate()
+
+            try:
+                process.wait(timeout=5)
+                
+            except _subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+
+        return 130
 
     except (OSError, ValueError, RuntimeError) as error:
-        print(f"{error}", file=sys.stderr)
-
+        print(f"{error}", file=_sys.stderr)
         return 1
 
 

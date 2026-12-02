@@ -427,7 +427,7 @@ def _allocate():
                             workflow_data_manager
                                 .read_property(
                                     workflow_selection_job,
-                                    "process"
+                                    "process_type"
                                 )
                         )
                         workflow_selection_job_successful_return_codes = (

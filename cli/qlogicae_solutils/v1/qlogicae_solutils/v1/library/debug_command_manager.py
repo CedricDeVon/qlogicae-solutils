@@ -96,10 +96,10 @@ def _allocate():
                 _ValueCacheStorageManager()
                     .read_singleton()
             )
-            console_display_manager = (
-                _ConsoleDisplayManager()
-                    .read_singleton()
-            )
+            # console_display_manager = (
+            #     _ConsoleDisplayManager()
+            #         .read_singleton()
+            # )
 
             data = {}
             if key_path:
@@ -116,9 +116,12 @@ def _allocate():
                         .read_all_data()
                 )
 
-            console_display_manager.display_object_tree({
-                "data": data
-            })
+            print(
+                data
+            )
+            # console_display_manager.display_object_tree({
+            #     "data": data
+            # })
 
             return True
 

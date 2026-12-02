@@ -111,9 +111,19 @@ def _allocate():
                         data.get("unsuccessful_return_codes", set()) or set()
                     )
 
-                case "process":
+                case "process_type":
                     return (
-                        data.get("process", "subprocess") or "subprocess"
+                        data.get("process_type", "subprocess") or "subprocess"
+                    )
+
+                case "is_output_visible":
+                    return (
+                        data.get("is_output_visible", True)
+                    )
+
+                case "is_output_capturable":
+                    return (
+                        data.get("is_output_capturable", False)
                     )
 
                 case "delay":
