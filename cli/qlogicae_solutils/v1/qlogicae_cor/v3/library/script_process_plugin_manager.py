@@ -42,7 +42,13 @@ def _allocate():
                 )
 
             self.base_construct({
-                "data_manager": _ScriptProcessDataManager
+                "data_manager": _ScriptProcessDataManager,
+                "required_plugins_before_on_setup": {
+                    "qlogicae_cor_v3_text_encoding"
+                },
+                "required_plugins_before_on_run": {
+                    "qlogicae_cor_v3_text_encoding"
+                },
             })
 
             return True

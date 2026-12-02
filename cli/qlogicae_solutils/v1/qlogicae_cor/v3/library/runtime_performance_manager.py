@@ -15,8 +15,6 @@ def _allocate():
             super().__init__()
 
 
-
-
     _RuntimePerformanceManager = __RuntimePerformanceManager
     _allocate = lambda: None
 

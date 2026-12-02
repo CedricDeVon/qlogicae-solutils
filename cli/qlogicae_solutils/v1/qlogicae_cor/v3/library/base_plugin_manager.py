@@ -12,8 +12,79 @@ def _allocate():
 
     class __BasePluginManager(AbstractManager()):
         __slots__ = (
+            "_name",
             "_data_manager",
+            "_is_plugin_requirement_check_enabled",
+            "_required_plugins_before_on_setup",
+            "_required_plugins_before_on_run",
+            "_required_plugins_before_on_shutdown",
         )
+
+        @property
+        def name(self):
+            return self._name
+
+        @name.setter
+        def name(self, value):
+            if not isinstance(value, (str)):
+                raise TypeError("")
+
+            self._name = value
+
+        @property
+        def data_manager(self):
+            return self._data_manager
+
+        @data_manager.setter
+        def data_manager(self, value):
+            if not isinstance(value, (object)):
+                raise TypeError("")
+
+            self._data_manager = value
+
+        @property
+        def is_plugin_requirement_check_enabled(self):
+            return self._is_plugin_requirement_check_enabled
+
+        @is_plugin_requirement_check_enabled.setter
+        def is_plugin_requirement_check_enabled(self, value):
+            if not isinstance(value, (set)):
+                raise TypeError("")
+
+            self._is_plugin_requirement_check_enabled = value
+
+        @property
+        def required_plugins_before_on_setup(self):
+            return self._required_plugins_before_on_setup
+
+        @required_plugins_before_on_setup.setter
+        def required_plugins_before_on_setup(self, value):
+            if not isinstance(value, (set)):
+                raise TypeError("")
+
+            self._required_plugins_before_on_setup = value
+
+        @property
+        def required_plugins_before_on_run(self):
+            return self._required_plugins_before_on_run
+
+        @required_plugins_before_on_run.setter
+        def required_plugins_before_on_run(self, value):
+            if not isinstance(value, (set)):
+                raise TypeError("")
+
+            self._required_plugins_before_on_run = value
+
+        @property
+        def required_plugins_before_on_shutdown(self):
+            return self._required_plugins_before_on_shutdown
+
+        @required_plugins_before_on_shutdown.setter
+        def required_plugins_before_on_shutdown(self, value):
+            if not isinstance(value, (set)):
+                raise TypeError("")
+
+            self._required_plugins_before_on_shutdown = value
 
         def __init__(self):
             super().__init__()
@@ -22,20 +93,123 @@ def _allocate():
             if not isinstance(kwargs, (dict)):
                 raise TypeError("")
 
+            kwargs = (
+                self.write_base_construct_kwargs(
+                    kwargs
+                )
+            )
+
             data_manager = (
                 kwargs.get(
                     "data_manager",
-                    None
-                ) or None
+                )
             )
             if not isinstance(data_manager, (object)):
+                raise TypeError("")
+
+            name = (
+                kwargs.get(
+                    "name",
+                )
+            )
+            if not isinstance(name, (str)):
+                raise TypeError("")
+
+            is_plugin_requirement_check_enabled = (
+                kwargs.get(
+                    "is_plugin_requirement_check_enabled",
+                )
+            )
+            if not isinstance(is_plugin_requirement_check_enabled, (bool)):
+                raise TypeError("")
+
+            required_plugins_before_on_setup = (
+                kwargs.get(
+                    "required_plugins_before_on_setup",
+                )
+            )
+            if not isinstance(required_plugins_before_on_setup, (set)):
+                raise TypeError("")
+
+            required_plugins_before_on_run = (
+                kwargs.get(
+                    "required_plugins_before_on_run",
+                )
+            )
+            if not isinstance(required_plugins_before_on_run, (set)):
+                raise TypeError("")
+
+            required_plugins_before_on_shutdown = (
+                kwargs.get(
+                    "required_plugins_before_on_shutdown",
+                )
+            )
+            if not isinstance(required_plugins_before_on_shutdown, (set)):
                 raise TypeError("")
 
             self._data_manager = (
                 data_manager
             )
+            self._name = (
+                name
+            )
+            self._is_plugin_requirement_check_enabled = (
+                is_plugin_requirement_check_enabled
+            )
+            self._required_plugins_before_on_setup = (
+                required_plugins_before_on_setup
+            )
+            self._required_plugins_before_on_run = (
+                required_plugins_before_on_run
+            )
+            self._required_plugins_before_on_shutdown = (
+                required_plugins_before_on_shutdown
+            )
 
             return True
+
+        def write_base_construct_kwargs(self, kwargs):
+            if "data_manager" not in kwargs:
+                kwargs["data_manager"] = None
+            
+            if "name" not in kwargs:
+                kwargs["name"] = (
+                    kwargs["data_manager"]()
+                        .read_singleton()
+                        .read_root_key_path()
+                )
+            
+            if "is_plugin_requirement_check_enabled" not in kwargs:
+                kwargs["is_plugin_requirement_check_enabled"] = True
+
+            if "required_plugins_before_on_setup" not in kwargs:
+                kwargs["required_plugins_before_on_setup"] = set()
+            
+            if "required_plugins_before_on_run" not in kwargs:
+                kwargs["required_plugins_before_on_run"] = set()
+            
+            if "required_plugins_before_on_shutdown" not in kwargs:
+                kwargs["required_plugins_before_on_shutdown"] = set()
+            
+            return kwargs
+
+        def read_name(self):
+            return self._name
+
+        def read_data_manager(self):
+            return self._data_manager
+
+        def read_is_plugin_requirement_check_enabled(self):
+            return self._is_plugin_requirement_check_enabled
+
+        def read_required_plugins_before_on_setup(self):
+            return self._required_plugins_before_on_setup
+
+        def read_required_plugins_before_on_run(self):
+            return self._required_plugins_before_on_run
+
+        def read_required_plugins_before_on_shutdown(self):
+            return self._required_plugins_before_on_shutdown
 
         def export_plugin(self):
             if not self._data_manager:

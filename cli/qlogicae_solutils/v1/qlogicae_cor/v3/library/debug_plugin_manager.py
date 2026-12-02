@@ -41,7 +41,13 @@ def _allocate():
                 )
 
             self.base_construct({
-                "data_manager": _DebugDataManager
+                "data_manager": _DebugDataManager,
+                "required_plugins_before_on_setup": {
+                    "qlogicae_cor_v3_file_log"
+                },
+                "required_plugins_before_on_run": {
+                    "qlogicae_cor_v3_file_log"
+                },
             })
 
             return True

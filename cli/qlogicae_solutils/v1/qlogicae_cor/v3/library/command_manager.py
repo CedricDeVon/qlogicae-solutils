@@ -247,6 +247,26 @@ def _allocate():
 
             return result
 
+        def convert_boolean_to_exit_code(self, value):
+            if not isinstance(value, (bool)):
+                raise TypeError("")
+
+            return (
+                0
+                if value
+                else -1
+            )
+
+        def convert_exit_code_to_boolean(self, value):
+            if not isinstance(value, (int)):
+                raise TypeError("")
+
+            return (
+                True
+                if value == 0
+                else False
+            )
+
 
     _CommandManager = __CommandManager
     _allocate = lambda: None
