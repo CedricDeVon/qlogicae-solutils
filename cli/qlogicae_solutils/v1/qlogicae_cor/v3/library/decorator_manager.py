@@ -6,7 +6,7 @@ _DecoratorManager = None
 _ImportManager = None
 
 _functools = None
-_InternalManager = None
+_InternalDataManager = None
 
 
 def _allocate():
@@ -28,7 +28,7 @@ def _allocate():
                 from .import_manager import ImportManager
                 
                 global _functools
-                global _InternalManager
+                global _InternalDataManager
 
                 _ImportManager = (
                     ImportManager()
@@ -41,12 +41,12 @@ def _allocate():
                             path="functools"
                         )
                 )
-                _InternalManager = (
+                _InternalDataManager = (
                     _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.internal_manager",
-                            member="InternalManager",
+                            path="qlogicae_cor.v3.library.internal_data_manager",
+                            member="InternalDataManager",
                             is_member_callable=True,
                         )
                 )
@@ -58,8 +58,8 @@ def _allocate():
             if not isinstance(kwargs, (dict)):
                 raise TypeError("")
 
-            internal_manager = (
-                _InternalManager()
+            internal_data_manager = (
+                _InternalDataManager()
                     .read_singleton()
             )
 
@@ -73,7 +73,7 @@ def _allocate():
 
                     except Exception as exception:
                         if (
-                            internal_manager
+                            internal_data_manager
                                 .read_is_application_entry_method_try_catch_throw_enabled()
                         ):
                             raise exception
