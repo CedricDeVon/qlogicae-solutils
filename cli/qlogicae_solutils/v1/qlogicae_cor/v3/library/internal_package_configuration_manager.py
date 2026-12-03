@@ -1,17 +1,17 @@
 __all__ = (
-    "InternalDataManager",
+    "InternalPackageConfigurationManager",
 )
 
 _pathlib = None
-_InternalDataManager = None
+_InternalPackageConfigurationManager = None
 
 def _allocate():
     global _allocate
-    global _InternalDataManager
+    global _InternalPackageConfigurationManager
 
     from .abstract_manager import AbstractManager
 
-    class __InternalDataManager(AbstractManager()):
+    class __InternalPackageConfigurationManager(AbstractManager()):
         __slots__ = (
             "_properties",
             "_target_filesystem_path",
@@ -46,14 +46,63 @@ def _allocate():
                     "configuration" /
                     "root.json"
                 )
-            
-                with self._target_filesystem_path.open(
+                self._properties = (
+                    self.read_file_data()
+                )
+
+            return True
+
+        def read_file_data(self):
+            if not isinstance(self._target_filesystem_path, (str, _pathlib.Path)):
+                raise TypeError("")
+
+            data = {}
+            with self._target_filesystem_path.open(
                     mode="r",
                     encoding="utf-8",
                 ) as file:
-                    self._properties = (
+                    data = (
                         _json.load(file) or {}
                     )
+
+            return data
+
+        def write_file_data(self, data):
+            if not isinstance(self._target_filesystem_path, (str, _pathlib.Path)):
+                raise TypeError("")
+
+            if not isinstance(data, (dict)):
+                raise TypeError("")
+
+            with self._target_filesystem_path.open(
+                    mode="w",
+                    encoding="utf-8",
+                ) as file:
+                    _json().dump(
+                        data,
+                        file,
+                        indent=4,
+                        ensure_ascii=False,
+                        sort_keys=False,
+                    )
+
+            return True
+
+        def write_file_data_property(self, key, value):
+            if not isinstance(self._target_filesystem_path, (str, _pathlib.Path)):
+                raise TypeError("")
+
+            if not isinstance(key, (str)):
+                raise TypeError("")
+
+            data = (
+                self.read_file_data()
+            )
+            data[key] = value
+
+            self.write_file_data(
+                data
+            )
 
             return True
 
@@ -103,16 +152,16 @@ def _allocate():
             )
 
 
-    _InternalDataManager = __InternalDataManager
+    _InternalPackageConfigurationManager = __InternalPackageConfigurationManager
     _allocate = lambda: None
 
 
-def InternalDataManager():
-    if _InternalDataManager is None:
+def InternalPackageConfigurationManager():
+    if _InternalPackageConfigurationManager is None:
         _allocate()
 
-    return _InternalDataManager
+    return _InternalPackageConfigurationManager
 
 
-# InternalDataManager()
+# InternalPackageConfigurationManager()
 

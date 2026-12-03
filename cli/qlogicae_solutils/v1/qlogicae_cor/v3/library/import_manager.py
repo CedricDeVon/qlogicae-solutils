@@ -5,7 +5,7 @@ __all__ = (
 _ImportTarget = None
 _ImportManager = None
 
-_InternalDataManager = None
+_InternalPackageConfigurationManager = None
 
 
 def _allocate():
@@ -63,7 +63,7 @@ def _allocate():
             if not _ImportTarget:
                 from qlogicae_cor.v3.library.import_target import ImportTarget
 
-                global _InternalDataManager
+                global _InternalPackageConfigurationManager
 
                 _ImportTarget = (
                     ImportTarget()
@@ -72,15 +72,15 @@ def _allocate():
             self._import_targets = {}
             self._is_pre_allocated = False
 
-            _InternalDataManager = (
+            _InternalPackageConfigurationManager = (
                 self.import_module(
-                    path="qlogicae_cor.v3.library.internal_data_manager",
-                    member="InternalDataManager",
+                    path="qlogicae_cor.v3.library.internal_package_configuration_manager",
+                    member="InternalPackageConfigurationManager",
                     is_member_callable=True,
                 )
             )
             self._is_pre_allocated = (
-                _InternalDataManager()
+                _InternalPackageConfigurationManager()
                     .read_singleton()
                     .read_is_import_pre_allocated()
             )
