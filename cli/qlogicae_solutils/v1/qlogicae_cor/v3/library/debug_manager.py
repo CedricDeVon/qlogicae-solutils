@@ -33,116 +33,119 @@ def _allocate():
                 _ExternalDependencyManager = (
                     ExternalDependencyManager()
                 )
-                _FileLogManager = (
-                    _ExternalDependencyManager()
-                        .read_singleton()
-                        .import_module(
-                            path="qlogicae_cor.v3.library.file_log_manager",
-                            member="FileLogManager",
-                            is_member_callable=True,
-                        )
-                )
-                _DebugDataManager = (
-                    _ExternalDependencyManager()
-                        .read_singleton()
-                        .import_module(
-                            path="qlogicae_cor.v3.library.debug_data_manager",
-                            member="DebugDataManager",
-                            is_member_callable=True,
-                        )
-                )
+                # _FileLogManager = (
+                #     _ExternalDependencyManager()
+                #         .read_singleton()
+                #         .import_module(
+                #             path="qlogicae_cor.v3.library.file_log_manager",
+                #             member="FileLogManager",
+                #             is_member_callable=True,
+                #         )
+                # )
+                # _DebugDataManager = (
+                #     _ExternalDependencyManager()
+                #         .read_singleton()
+                #         .import_module(
+                #             path="qlogicae_cor.v3.library.debug_data_manager",
+                #             member="DebugDataManager",
+                #             is_member_callable=True,
+                #         )
+                # )
 
             return True
 
         def shutdown(self):
-            file_log_manager = (
-                _FileLogManager()
-                    .read_singleton()
-            )
-            result = (
-                file_log_manager.shutdown()
-            )
+            return True
+            # file_log_manager = (
+            #     _FileLogManager()
+            #         .read_singleton()
+            # )
+            # result = (
+            #     file_log_manager.shutdown()
+            # )
 
-            return (
-                result
-            )
+            # return (
+            #     result
+            # )
 
         def run_checkpoint(self, kwargs):
-            if not isinstance(kwargs, (dict)):
-                raise TypeError("")
+            return True
+            # if not isinstance(kwargs, (dict)):
+            #     raise TypeError("")
 
-            debug_data_manager = (
-                _DebugDataManager()
-                    .read_singleton()
-            )
-            if (
-                not debug_data_manager
-                    .read_is_enabled()
-            ):
-                return True
+            # debug_data_manager = (
+            #     _DebugDataManager()
+            #         .read_singleton()
+            # )
+            # if (
+            #     not debug_data_manager
+            #         .read_is_enabled()
+            # ):
+            #     return True
 
-            file_log_manager = (
-                _FileLogManager()
-                    .read_singleton()
-            )
+            # file_log_manager = (
+            #     _FileLogManager()
+            #         .read_singleton()
+            # )
 
-            log_level = (
-                kwargs.get(
-                    "log_level",
-                    "debug",
-                ) or "debug"
-            )
+            # log_level = (
+            #     kwargs.get(
+            #         "log_level",
+            #         "debug",
+            #     ) or "debug"
+            # )
 
-            result = True
-            result = file_log_manager.cache_log(
-                self.write_file_log_message(kwargs),
-                log_level,
-            )
+            # result = True
+            # result = file_log_manager.cache_log(
+            #     self.write_file_log_message(kwargs),
+            #     log_level,
+            # )
 
-            return result
+            # return result
 
         def write_file_log_message(self, kwargs):
-            if not isinstance(kwargs, (dict)):
-                raise TypeError("")
+            return {}
+            # if not isinstance(kwargs, (dict)):
+            #     raise TypeError("")
 
-            message = (
-                kwargs.get(
-                    "message",
-                    "",
-                ) or ""
-            )
-            method_reference = (
-                kwargs.get(
-                    "method_reference",
-                    None,
-                ) or None
-            )
-            decorator_reference = (
-                kwargs.get(
-                    "decorator_reference",
-                    None,
-                ) or None
-            )
-            class_reference = (
-                kwargs.get(
-                    "class_reference",
-                    None,
-                ) or None
-            )
-            file_reference = (
-                kwargs.get(
-                    "file_reference",
-                    None,
-                ) or None
-            )
+            # message = (
+            #     kwargs.get(
+            #         "message",
+            #         "",
+            #     ) or ""
+            # )
+            # method_reference = (
+            #     kwargs.get(
+            #         "method_reference",
+            #         None,
+            #     ) or None
+            # )
+            # decorator_reference = (
+            #     kwargs.get(
+            #         "decorator_reference",
+            #         None,
+            #     ) or None
+            # )
+            # class_reference = (
+            #     kwargs.get(
+            #         "class_reference",
+            #         None,
+            #     ) or None
+            # )
+            # file_reference = (
+            #     kwargs.get(
+            #         "file_reference",
+            #         None,
+            #     ) or None
+            # )
 
-            return (
-                f"{f"{message} | " if message else ""}"
-                f"{f"{method_reference} | " if method_reference else ""}"
-                f"{f"{decorator_reference} | " if decorator_reference else ""}"
-                f"{f"{class_reference} | " if class_reference else ""}"
-                f"{f"{file_reference}" if file_reference else ""}"
-            )
+            # return (
+            #     f"{f"{message} | " if message else ""}"
+            #     f"{f"{method_reference} | " if method_reference else ""}"
+            #     f"{f"{decorator_reference} | " if decorator_reference else ""}"
+            #     f"{f"{class_reference} | " if class_reference else ""}"
+            #     f"{f"{file_reference}" if file_reference else ""}"
+            # )
 
 
 

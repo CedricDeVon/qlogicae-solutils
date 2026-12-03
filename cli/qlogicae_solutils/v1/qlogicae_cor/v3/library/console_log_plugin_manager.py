@@ -64,7 +64,11 @@ def _allocate():
                 )
 
             self.base_construct({
-                "data_manager": _ConsoleLogDataManager
+                "data_manager": _ConsoleLogDataManager,
+                "required_plugins_before_on_setup": {
+                    "qlogicae_cor_v3_timestamp",
+                    "qlogicae_cor_v3_text_encoding",
+                },
             })
 
             return True

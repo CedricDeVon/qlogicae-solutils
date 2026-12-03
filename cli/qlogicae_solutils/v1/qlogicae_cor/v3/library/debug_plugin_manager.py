@@ -45,9 +45,6 @@ def _allocate():
                 "required_plugins_before_on_setup": {
                     "qlogicae_cor_v3_file_log"
                 },
-                "required_plugins_before_on_run": {
-                    "qlogicae_cor_v3_file_log"
-                },
             })
 
             return True

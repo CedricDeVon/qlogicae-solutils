@@ -47,10 +47,6 @@ def _allocate():
                     "qlogicae_cor_v3_build",
                     "qlogicae_cor_v3_text_encoding",
                 },
-                "required_plugins_before_on_run": {
-                    "qlogicae_cor_v3_build",
-                    "qlogicae_cor_v3_text_encoding",
-                },
             })
 
             return True

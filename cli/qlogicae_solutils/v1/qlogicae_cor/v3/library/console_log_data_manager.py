@@ -5,6 +5,8 @@ __all__ = (
 _ConsoleLogDataManager = None
 _ExternalDependencyManager = None
 
+_ConsoleLogFormat = None
+
 
 def _allocate():
     global _allocate
@@ -18,10 +20,39 @@ def _allocate():
                 "sub_root_key_path": "console_log"
             })
 
+            self.construct()
+
+        def construct(self):
+            global _ExternalDependencyManager
+
+            if not _ExternalDependencyManager:
+                from .external_dependency_manager import ExternalDependencyManager
+
+                global _ConsoleLogFormat
+
+                _ExternalDependencyManager = (
+                    ExternalDependencyManager()
+                )
+                _ConsoleLogFormat = (
+                    _ExternalDependencyManager()
+                        .read_singleton()
+                        .import_module(
+                            path="qlogicae_cor.v3.library.console_log_format",
+                            member="ConsoleLogFormat",
+                            is_member_callable=True,
+                        )
+                )
+
+            return True
+
+
         def setup_plugin_data(self):
             return (
                 self.base_setup_plugin_data({
                     "data": {
+                        "format_class": (
+                            _ConsoleLogFormat()
+                        ),
                         "options": {
                             "is_enabled": False,
                             "is_verbose_enabled": True,
@@ -30,6 +61,21 @@ def _allocate():
                         }
                     }
                 })
+            )
+
+        def read_format_class(self):
+            return (
+                self.read_one_data(
+                    ("format_class",),
+                ) or _ConsoleLogFormat()
+            )
+
+        def write_format_class(self, value):
+            return (
+                self.write_one_data(
+                    ("format_class",),
+                    value
+                )
             )
 
         def read_is_enabled(self):

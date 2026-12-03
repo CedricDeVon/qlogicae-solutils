@@ -45,7 +45,7 @@ def _allocate():
             value,
         ):
             if not value:
-                raise ValueError("requires 'defined' value type")
+                raise ValueError("'defined' type required")
 
             return False
 
@@ -57,7 +57,7 @@ def _allocate():
         ):
             if not isinstance(value, types):
                 raise TypeError(
-                    f"requires '{types}' value type"
+                    f"'{types}' type(s) required"
                 )
 
             return False
@@ -69,12 +69,23 @@ def _allocate():
         ):
             if not callable(value):
                 raise TypeError(
-                    "requires 'function' value type"
+                    "'function' type required"
                 )
 
             return False
 
+        @classmethod
+        def throw_if_invalid(
+            cls,
+            condition,
+            message,
+        ):
+            if not condition:
+                raise Exception(
+                    message
+                )
 
+            return False
 
 
     _AbstractManager = __AbstractManager

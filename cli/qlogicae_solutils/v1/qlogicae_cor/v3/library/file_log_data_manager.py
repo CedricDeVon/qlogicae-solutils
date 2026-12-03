@@ -5,6 +5,8 @@ __all__ = (
 _FileLogDataManager = None
 _ExternalDependencyManager = None
 
+_FileLogFormat = None
+
 
 def _allocate():
     global _allocate
@@ -18,10 +20,38 @@ def _allocate():
                 "sub_root_key_path": "file_log"
             })
 
+            self.construct()
+
+        def construct(self):
+            global _ExternalDependencyManager
+
+            if not _ExternalDependencyManager:
+                from .external_dependency_manager import ExternalDependencyManager
+
+                global _FileLogFormat
+
+                _ExternalDependencyManager = (
+                    ExternalDependencyManager()
+                )
+                _FileLogFormat = (
+                    _ExternalDependencyManager()
+                        .read_singleton()
+                        .import_module(
+                            path="qlogicae_cor.v3.library.file_log_format",
+                            member="FileLogFormat",
+                            is_member_callable=True,
+                        )
+                )
+
+            return True
+
         def setup_plugin_data(self):
             return (
                 self.base_setup_plugin_data({
                     "data": {
+                        "format_class": (
+                            _FileLogFormat()
+                        ),
                         "options": {
                             "log_level": 10,
                             "stack_level": 3,
@@ -31,6 +61,21 @@ def _allocate():
                         }
                     }
                 })
+            )
+
+        def read_format_class(self):
+            return (
+                self.read_one_data(
+                    ("format_class",),
+                ) or _FileLogFormat()
+            )
+
+        def write_format_class(self, value):
+            return (
+                self.write_one_data(
+                    ("format_class",),
+                    value
+                )
             )
 
         def read_options(self):

@@ -60,12 +60,6 @@ def _allocate():
                     "qlogicae_cor_v3_script_process",
                     "qlogicae_cor_v3_command",
                 },
-                "required_plugins_before_on_run": {
-                    "qlogicae_cor_v3_text_encoding",
-                    "qlogicae_cor_v3_filesystem_navigation",
-                    "qlogicae_cor_v3_script_process",
-                    "qlogicae_cor_v3_command",
-                },
             })
 
             return True
