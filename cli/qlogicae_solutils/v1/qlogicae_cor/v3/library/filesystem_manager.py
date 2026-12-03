@@ -3,14 +3,14 @@ __all__ = (
 )
 
 _FilesystemManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _os = None
 _re = None
 _shutil = None
 _pathlib = None
-_FilesystemDataManager = None
-_TextEncodingDataManager = None
+_FilesystemPluginDataManager = None
+_TextEncodingPluginDataManager = None
 
 
 def _allocate():
@@ -26,56 +26,56 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _os
                 global _re
                 global _shutil
                 global _pathlib
-                global _FilesystemDataManager
-                global _TextEncodingDataManager
+                global _FilesystemPluginDataManager
+                global _TextEncodingPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
                 _os = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="os",
                     )
                 )
                 _re = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="re",
                     )
                 )
                 _shutil = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="shutil",
                     )
                 )
                 _pathlib = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="pathlib",
                     )
                 )
-                _FilesystemDataManager = (
-                    _ExternalDependencyManager()
+                _FilesystemPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.filesystem_data_manager",
-                            member="FilesystemDataManager",
+                            path="qlogicae_cor.v3.library.filesystem_plugin_data_manager",
+                            member="FilesystemPluginDataManager",
                             is_member_callable=True,
                         )
                 )
-                _TextEncodingDataManager = (
-                    _ExternalDependencyManager()
+                _TextEncodingPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.text_encoding_data_manager",
-                            member="TextEncodingDataManager",
+                            path="qlogicae_cor.v3.library.text_encoding_plugin_data_manager",
+                            member="TextEncodingPluginDataManager",
                             is_member_callable=True,
                         )
                 )
@@ -155,7 +155,7 @@ def _allocate():
             ) or "utf-8"
             if not selected_encoding_type:
                 selected_encoding_type = (
-                    _TextEncodingDataManager()
+                    _TextEncodingPluginDataManager()
                         .read_singleton()
                         .read_selected_encoding_type()
                 )
@@ -232,12 +232,12 @@ def _allocate():
                 kwargs.get("excluded_regex_patterns", ()) or ()
             )
 
-            filesystem_data_manager = (
-                _FilesystemDataManager()
+            filesystem_plugin_data_manager = (
+                _FilesystemPluginDataManager()
                     .read_singleton()
             )
             default_remove_excluded_filesystem_paths = (
-                filesystem_data_manager
+                filesystem_plugin_data_manager
                     .read_default_remove_excluded_filesystem_paths()
             )
             excluded_filesystem_paths = (

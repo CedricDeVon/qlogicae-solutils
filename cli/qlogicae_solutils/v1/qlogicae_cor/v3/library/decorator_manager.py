@@ -3,11 +3,10 @@ __all__ = (
 )
 
 _DecoratorManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _functools = None
-_DebugManager = None
-_DebugDataManager = None
+_InternalManager = None
 
 
 def _allocate():
@@ -23,43 +22,34 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
+                
                 global _functools
-                global _DebugManager
-                global _DebugDataManager
+                global _InternalManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
 
                 _functools = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="functools"
                         )
                 )
-                # _DebugManager = (
-                #     _ExternalDependencyManager()
-                #         .read_singleton()
-                #         .import_module(
-                #             path="qlogicae_cor.v3.library.debug_manager",
-                #             member="DebugManager",
-                #             is_member_callable=True,
-                #         )
-                # )
-                # _DebugDataManager = (
-                #     _ExternalDependencyManager()
-                #         .read_singleton()
-                #         .import_module(
-                #             path="qlogicae_cor.v3.library.debug_data_manager",
-                #             member="DebugDataManager",
-                #             is_member_callable=True,
-                #         )
-                # )
+                _InternalManager = (
+                    _ImportManager()
+                        .read_singleton()
+                        .import_module(
+                            path="qlogicae_cor.v3.library.internal_manager",
+                            member="InternalManager",
+                            is_member_callable=True,
+                        )
+                )
 
             return True
 
@@ -68,61 +58,31 @@ def _allocate():
             if not isinstance(kwargs, (dict)):
                 raise TypeError("")
 
-            file_reference = (
-                kwargs.get(
-                    "file_reference",
-                    None
-                ) or None
+            internal_manager = (
+                _InternalManager()
+                    .read_singleton()
             )
 
             def decorator(method):
                 @_functools().wraps(method)
                 def wrapper(*args, **kwargs):
-                    class_reference = (
-                        type(args[0])
-                        if args
-                        else None
-                    )
-
-                    result = None
+                    result = True
+                    
                     try:
-                        result = method(*args, **kwargs)
+                        result = method(*args, **kwargs) and result
 
                     except Exception as exception:
-                        # debug_data_manager = (
-                        #     _DebugDataManager()
-                        #         .read_singleton()
-                        # )
+                        if (
+                            internal_manager
+                                .read_is_application_entry_method_try_catch_throw_enabled()
+                        ):
+                            raise exception
 
-                        # is_debugging_checkpoint_enabled = (
-                        #     debug_data_manager
-                        #         .read_is_enabled()
-                        # )
+                        else:
+                            print(exception)
 
-                        # if is_debugging_checkpoint_enabled:
-                        #     debug_manager = (
-                        #         _DebugManager().read_singleton()
-                        #     )
-                        #     debug_manager.run_checkpoint({
-                        #         "method_reference": method,
-                        #         "file_reference": file_reference,
-                        #         "class_reference": class_reference,
-                        #         "decorator_reference": cls.application_method_wrapper,
-                        #         "log_level": "error",
-                        #         "message": (
-                        #             f"{type(exception).__name__} "
-                        #             f"{type(exception)} "
-                        #             f"{exception.args} "
-                        #             f"{repr(exception)}"
-                        #         ),
-                        #     })
-                        #     debug_manager.shutdown()
-
-                        print(
-                            "Something went wrong, please check your logs."
-                        )
                         return 1
-
+                    
                     return result
 
                 return wrapper
@@ -134,82 +94,11 @@ def _allocate():
             if not isinstance(kwargs, (dict)):
                 raise TypeError("")
 
-            file_reference = (
-                kwargs.get(
-                    "file_reference",
-                    None
-                ) or None
-            )
-
-            # debug_data_manager = (
-            #     _DebugDataManager()
-            #         .read_singleton()
-            # )
-
             def decorator(method):
                 @_functools().wraps(method)
                 def wrapper(*args, **kwargs):
-                    # class_reference = (
-                    #     type(args[0])
-                    #     if args
-                    #     else None
-                    # )
-
-                    # is_debugging_checkpoint_enabled = (
-                    #     debug_data_manager
-                    #         .read_is_enabled()
-                    # )
                     result = None
-                    try:
-                        # if is_debugging_checkpoint_enabled:
-                        #     debug_manager = (
-                        #         _DebugManager().read_singleton()
-                        #     )
-                        #     debug_manager.run_checkpoint({
-                        #         "method_reference": method,
-                        #         "file_reference": file_reference,
-                        #         "class_reference": class_reference,
-                        #         "decorator_reference": cls.application_method_wrapper,
-                        #         "log_level": "debug",
-                        #         "message": "Start",
-                        #     })
-
-                        result = method(*args, **kwargs)
-
-                        # if is_debugging_checkpoint_enabled:
-                        #     debug_manager = (
-                        #         _DebugManager().read_singleton()
-                        #     )
-                        #     debug_manager.run_checkpoint({
-                        #         "method_reference": method,
-                        #         "file_reference": file_reference,
-                        #         "class_reference": class_reference,
-                        #         "decorator_reference": cls.application_method_wrapper,
-                        #         "log_level": "debug",
-                        #         "message": "End",
-                        #     })
-
-                    except Exception as exception:
-                        # if is_debugging_checkpoint_enabled:
-                        #     debug_manager = (
-                        #         _DebugManager().read_singleton()
-                        #     )
-                        #     debug_manager.run_checkpoint({
-                        #         "method_reference": method,
-                        #         "file_reference": file_reference,
-                        #         "class_reference": class_reference,
-                        #         "decorator_reference": cls.application_method_wrapper,
-                        #         "log_level": "error",
-                        #         "message": (
-                        #             f"{type(exception).__name__} "
-                        #             f"{type(exception)} "
-                        #             f"{exception.args} "
-                        #             f"{repr(exception)}"
-                        #         ),
-                        #     })
-
-                        raise exception
-
+                    result = method(*args, **kwargs)
                     return result
 
                 return wrapper

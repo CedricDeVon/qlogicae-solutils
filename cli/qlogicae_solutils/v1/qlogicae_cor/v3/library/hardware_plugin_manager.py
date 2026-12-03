@@ -4,45 +4,45 @@ __all__ = (
 
 _HardwarePluginManager = None
 
-_HardwareDataManager = None
-_ExternalDependencyManager = None
+_HardwarePluginDataManager = None
+_ImportManager = None
 
 
 def _allocate():
     global _allocate
     global _HardwarePluginManager
 
-    from .base_plugin_manager import BasePluginManager
+    from .abstract_plugin_manager import AbstractPluginManager
 
-    class __HardwarePluginManager(BasePluginManager()):
+    class __HardwarePluginManager(AbstractPluginManager()):
         def __init__(self):
             super().__init__()
 
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
-                global _HardwareDataManager
+                global _HardwarePluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
-                _HardwareDataManager = (
-                    _ExternalDependencyManager()
+                _HardwarePluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.hardware_data_manager",
-                            member="HardwareDataManager",
+                            path="qlogicae_cor.v3.library.hardware_plugin_data_manager",
+                            member="HardwarePluginDataManager",
                             is_member_callable=True,
                         )
                 )
 
             self.base_construct({
-                "data_manager": _HardwareDataManager
+                "data_manager": _HardwarePluginDataManager
             })
 
             return True

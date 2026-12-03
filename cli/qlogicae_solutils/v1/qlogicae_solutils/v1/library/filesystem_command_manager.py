@@ -3,7 +3,7 @@ __all__ = (
 )
 
 _FilesystemCommandManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _KwargsManager = None
 _FilesystemManager = None
@@ -24,11 +24,11 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from qlogicae_cor.v3.library.external_dependency_manager import (
-                    ExternalDependencyManager,
+            if not _ImportManager:
+                from qlogicae_cor.v3.library.import_manager import (
+                    ImportManager,
                 )
 
                 global _KwargsManager
@@ -36,11 +36,11 @@ def _allocate():
                 global _FilesystemMetadataManager
                 global _FilesystemCompressionManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
                 _FilesystemManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.filesystem_manager",
@@ -49,7 +49,7 @@ def _allocate():
                         )
                 )
                 _FilesystemCompressionManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.filesystem_compression_manager",
@@ -58,7 +58,7 @@ def _allocate():
                         )
                 )
                 _FilesystemMetadataManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.filesystem_metadata_manager",
@@ -67,7 +67,7 @@ def _allocate():
                         )
                 )
                 _KwargsManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.kwargs_manager",

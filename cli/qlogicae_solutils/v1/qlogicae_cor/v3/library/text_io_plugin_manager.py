@@ -3,46 +3,46 @@ __all__ = (
 )
 
 _TextIoPluginManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
-_TextIoDataManager = None
+_TextIoPluginataManager = None
 
 
 def _allocate():
     global _allocate
     global _TextIoPluginManager
 
-    from .base_plugin_manager import BasePluginManager
+    from .abstract_plugin_manager import AbstractPluginManager
 
-    class __TextIoPluginManager(BasePluginManager()):
+    class __TextIoPluginManager(AbstractPluginManager()):
         def __init__(self):
             super().__init__()
 
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
-                global _TextIoDataManager
+                global _TextIoPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
-                _TextIoDataManager = (
-                    _ExternalDependencyManager()
+                _TextIoPluginataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.text_io_data_manager",
-                            member="TextIoDataManager",
+                            path="qlogicae_cor.v3.library.text_io_plugin_data_manager",
+                            member="TextIoPluginataManager",
                             is_member_callable=True,
                         )
                 )
 
             self.base_construct({
-                "data_manager": _TextIoDataManager,
+                "data_manager": _TextIoPluginDataManager,
                 "required_plugins_before_on_setup": {
                     "qlogicae_cor_v3_text_encoding"
                 },

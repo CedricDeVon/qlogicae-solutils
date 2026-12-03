@@ -3,11 +3,11 @@ __all__ = (
 )
 
 _FilesystemNavigationManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _os = None
 _pathlib = None
-_FilesystemNavigationDataManager = None
+_FilesystemNavigationPluginDataManager = None
 
 
 def _allocate():
@@ -23,33 +23,33 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _os
                 global _pathlib
-                global _FilesystemNavigationDataManager
+                global _FilesystemNavigationPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
 
                 _os = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="os"
                     )
                 )
                 _pathlib = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="pathlib"
                     )
                 )
-                _FilesystemNavigationDataManager = (
-                    _ExternalDependencyManager().read_singleton().import_module(
-                        path="qlogicae_cor.v3.library.filesystem_navigation_data_manager",
-                        member="FilesystemNavigationDataManager",
+                _FilesystemNavigationPluginDataManager = (
+                    _ImportManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.filesystem_navigation_plugin_data_manager",
+                        member="FilesystemNavigationPluginDataManager",
                         is_member_callable=True
                     )
                 )
@@ -60,13 +60,13 @@ def _allocate():
             if not isinstance(filesystem_path, (str, _pathlib().Path)):
                 raise TypeError("")
 
-            filesystem_navigation_data_manager = (
-                _FilesystemNavigationDataManager()
+            filesystem_navigation_plugin_data_manager = (
+                _FilesystemNavigationPluginDataManager()
                     .read_singleton()
             )
 
             filesystem_current_executing_filesystem_path = (
-                filesystem_navigation_data_manager
+                filesystem_navigation_plugin_data_manager
                     .read_current_executing_filesystem_path()
             )
 
@@ -76,7 +76,7 @@ def _allocate():
             ):
                 return True
 
-            filesystem_navigation_data_manager.write_previous_executing_filesystem_path(
+            filesystem_navigation_plugin_data_manager.write_previous_executing_filesystem_path(
                 filesystem_current_executing_filesystem_path
             )
 
@@ -87,7 +87,7 @@ def _allocate():
                     .resolve()
             )
 
-            filesystem_navigation_data_manager.write_current_executing_filesystem_path(
+            filesystem_navigation_plugin_data_manager.write_current_executing_filesystem_path(
                 filesystem_path
             )
 

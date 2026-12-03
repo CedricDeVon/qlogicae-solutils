@@ -4,44 +4,44 @@ __all__ = (
 
 _BuildPluginManager = None
 
-_BuildDataManager = None
-_ExternalDependencyManager = None
+_BuildPluginDataManager = None
+_ImportManager = None
 
 
 def _allocate():
     global _allocate
     global _BuildPluginManager
 
-    from .base_plugin_manager import BasePluginManager
+    from .abstract_plugin_manager import AbstractPluginManager
 
-    class __BuildPluginManager(BasePluginManager()):
+    class __BuildPluginManager(AbstractPluginManager()):
         def __init__(self):
             super().__init__()
 
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
-            global _BuildDataManager
+            global _ImportManager
+            global _BuildPluginDataManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
-                _BuildDataManager = (
-                    _ExternalDependencyManager()
+                _BuildPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.build_data_manager",
-                            member="BuildDataManager",
+                            path="qlogicae_cor.v3.library.build_plugin_data_manager",
+                            member="BuildPluginDataManager",
                             is_member_callable=True,
                         )
                 )
 
             self.base_construct({
-                "data_manager": _BuildDataManager
+                "data_manager": _BuildPluginDataManager
             })
 
             return True

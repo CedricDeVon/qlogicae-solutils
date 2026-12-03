@@ -2,13 +2,13 @@ __all__ = (
     "PersistentCacheStorageManager",
 )
 
-_ExternalDependencyManager = None
+_ImportManager = None
 _PersistentCacheStorageManager = None
 
 _dbm = None
 _time = None
 _pickle = None
-_PersistentCacheStorageDataManager = None
+_PersistentCacheStoragePluginDataManager = None
 
 
 def _allocate():
@@ -37,43 +37,43 @@ def _allocate():
                 self._database = None
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _dbm
                 global _time
                 global _pickle
-                global _PersistentCacheStorageDataManager
+                global _PersistentCacheStoragePluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
                 _dbm = (
-                    _ExternalDependencyManager().read_singleton()
+                    _ImportManager().read_singleton()
                         .import_module(
                             path="dbm"
                         )
                 )
                 _pickle = (
-                    _ExternalDependencyManager().read_singleton()
+                    _ImportManager().read_singleton()
                         .import_module(
                             path="pickle"
                         )
                 )
                 _time = (
-                    _ExternalDependencyManager().read_singleton()
+                    _ImportManager().read_singleton()
                         .import_module(
                             path="time"
                         )
                 )
-                _PersistentCacheStorageDataManager = (
-                    _ExternalDependencyManager()
+                _PersistentCacheStoragePluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.persistent_cache_storage_data_manager",
-                            member="PersistentCacheStorageDataManager",
+                            path="qlogicae_cor.v3.library.persistent_cache_storage_plugin_data_manager",
+                            member="PersistentCacheStoragePluginDataManager",
                             is_member_callable=True,
                         )
                 )
@@ -83,10 +83,10 @@ def _allocate():
             return True
 
         def setup_properties(self, kwargs):
-            persistent_cache_storage_data_manager = (
-                _PersistentCacheStorageDataManager().read_singleton()
+            persistent_cache_storage_plugin_data_manager = (
+                _PersistentCacheStoragePluginDataManager().read_singleton()
             )
-            persistent_cache_storage_data_manager.write_setup_kwargs(kwargs)
+            persistent_cache_storage_plugin_data_manager.write_setup_kwargs(kwargs)
             return True
 
         def shutdown(self):
@@ -100,7 +100,7 @@ def _allocate():
         @property
         def database_path(self):
             return (
-                _PersistentCacheStorageDataManager()
+                _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
                     .read_root_database_path()
             )
@@ -113,7 +113,7 @@ def _allocate():
                 )
             self._ensure_closed()
             (
-                _PersistentCacheStorageDataManager()
+                _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
                     .write_root_database_path(value)
             )
@@ -121,7 +121,7 @@ def _allocate():
         @property
         def create_missing(self):
             return (
-                _PersistentCacheStorageDataManager()
+                _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
                     .read_root_create_missing()
             )
@@ -134,7 +134,7 @@ def _allocate():
                 )
             self._ensure_closed()
             (
-                _PersistentCacheStorageDataManager()
+                _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
                     .write_root_create_missing(value)
             )
@@ -142,7 +142,7 @@ def _allocate():
         @property
         def lifespan_in_seconds(self):
             return (
-                _PersistentCacheStorageDataManager()
+                _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
                     .read_root_lifespan_in_seconds()
             )
@@ -158,14 +158,14 @@ def _allocate():
                     "'lifespan_in_seconds' must be >= 0",
                 )
             (
-                _PersistentCacheStorageDataManager()
+                _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
                     .write_root_lifespan_in_seconds(float(value))
             )
         @property
         def file_mode(self):
             return (
-                _PersistentCacheStorageDataManager()
+                _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
                     .read_root_file_mode()
             )
@@ -182,7 +182,7 @@ def _allocate():
                 )
             self._ensure_closed()
             (
-                _PersistentCacheStorageDataManager()
+                _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
                     .write_root_file_mode(value)
             )
@@ -190,7 +190,7 @@ def _allocate():
         @property
         def key_encoding(self):
             return (
-                _PersistentCacheStorageDataManager()
+                _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
                     .read_root_key_encoding()
             )
@@ -208,7 +208,7 @@ def _allocate():
                     f"unknown encoding: '{value}'",
                 ) from exception
             (
-                _PersistentCacheStorageDataManager()
+                _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
                     .write_root_key_encoding(value)
             )
@@ -216,7 +216,7 @@ def _allocate():
         @property
         def pickle_protocol(self):
             return (
-                _PersistentCacheStorageDataManager()
+                _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
                     .read_root_pickle_protocol()
             )
@@ -236,7 +236,7 @@ def _allocate():
                     "'pickle_protocol' is outside the supported range",
                 )
             (
-                _PersistentCacheStorageDataManager()
+                _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
                     .write_root_pickle_protocol(value)
             )
@@ -244,7 +244,7 @@ def _allocate():
         @property
         def auto_remove_expired(self):
             return (
-                _PersistentCacheStorageDataManager()
+                _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
                     .read_root_auto_remove_expired()
             )
@@ -256,7 +256,7 @@ def _allocate():
                     "'auto_remove_expired' must be a boolean",
                 )
             (
-                _PersistentCacheStorageDataManager()
+                _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
                     .write_root_auto_remove_expired(value)
             )
@@ -264,7 +264,7 @@ def _allocate():
         @property
         def auto_remove_invalid(self):
             return (
-                _PersistentCacheStorageDataManager()
+                _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
                     .read_root_auto_remove_invalid()
             )
@@ -276,7 +276,7 @@ def _allocate():
                     "'auto_remove_invalid' must be a boolean",
                 )
             (
-                _PersistentCacheStorageDataManager()
+                _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
                     .write_root_auto_remove_invalid(value)
             )
@@ -284,7 +284,7 @@ def _allocate():
         @property
         def sync_on_write(self):
             return (
-                _PersistentCacheStorageDataManager()
+                _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
                     .read_root_sync_on_write()
             )
@@ -296,7 +296,7 @@ def _allocate():
                     "'sync_on_write' must be a boolean",
                 )
             (
-                _PersistentCacheStorageDataManager()
+                _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
                     .write_sync_on_write(value)
             )
@@ -320,15 +320,15 @@ def _allocate():
             if self._database is not None:
                 return False
 
-            persistent_cache_storage_data_manager = (
-                _PersistentCacheStorageDataManager().read_singleton()
+            persistent_cache_storage_plugin_data_manager = (
+                _PersistentCacheStoragePluginDataManager().read_singleton()
             )
             database_path = (
-                persistent_cache_storage_data_manager
+                persistent_cache_storage_plugin_data_manager
                     .read_root_database_path()
             )
             file_mode = (
-                persistent_cache_storage_data_manager
+                persistent_cache_storage_plugin_data_manager
                     .read_root_file_mode()
             )
 
@@ -351,11 +351,11 @@ def _allocate():
             return True
 
         def _sync_database(self, database):
-            persistent_cache_storage_data_manager = (
-                _PersistentCacheStorageDataManager().read_singleton()
+            persistent_cache_storage_plugin_data_manager = (
+                _PersistentCacheStoragePluginDataManager().read_singleton()
             )
             sync_on_write = (
-                persistent_cache_storage_data_manager
+                persistent_cache_storage_plugin_data_manager
                     .read_root_sync_on_write()
             )
             if sync_on_write:
@@ -366,11 +366,11 @@ def _allocate():
                 raise TypeError(
                     "'key_path' must be a string",
                 )
-            persistent_cache_storage_data_manager = (
-                _PersistentCacheStorageDataManager().read_singleton()
+            persistent_cache_storage_plugin_data_manager = (
+                _PersistentCacheStoragePluginDataManager().read_singleton()
             )
             key_encoding = (
-                persistent_cache_storage_data_manager
+                persistent_cache_storage_plugin_data_manager
                     .read_root_key_encoding()
             )
             return key_path.encode(
@@ -378,11 +378,11 @@ def _allocate():
             )
 
         def _decode_key(self, key_path):
-            persistent_cache_storage_data_manager = (
-                _PersistentCacheStorageDataManager().read_singleton()
+            persistent_cache_storage_plugin_data_manager = (
+                _PersistentCacheStoragePluginDataManager().read_singleton()
             )
             key_encoding = (
-                persistent_cache_storage_data_manager
+                persistent_cache_storage_plugin_data_manager
                     .read_root_key_encoding()
             )
             return key_path.decode(
@@ -390,11 +390,11 @@ def _allocate():
             )
 
         def _serialize(self, value):
-            persistent_cache_storage_data_manager = (
-                _PersistentCacheStorageDataManager().read_singleton()
+            persistent_cache_storage_plugin_data_manager = (
+                _PersistentCacheStoragePluginDataManager().read_singleton()
             )
             pickle_protocol = (
-                persistent_cache_storage_data_manager
+                persistent_cache_storage_plugin_data_manager
                     .read_root_pickle_protocol()
             )
             return _pickle().dumps(
@@ -407,11 +407,11 @@ def _allocate():
             return _pickle().loads(value)
 
         def _is_expired(self, created_at, current_time):
-            persistent_cache_storage_data_manager = (
-                _PersistentCacheStorageDataManager().read_singleton()
+            persistent_cache_storage_plugin_data_manager = (
+                _PersistentCacheStoragePluginDataManager().read_singleton()
             )
             lifespan_in_seconds = (
-                persistent_cache_storage_data_manager
+                persistent_cache_storage_plugin_data_manager
                     .read_root_lifespan_in_seconds()
             )
             if lifespan_in_seconds <= 0:
@@ -428,15 +428,15 @@ def _allocate():
         ):
             if encoded_key not in database:
                 return None
-            persistent_cache_storage_data_manager = (
-                _PersistentCacheStorageDataManager().read_singleton()
+            persistent_cache_storage_plugin_data_manager = (
+                _PersistentCacheStoragePluginDataManager().read_singleton()
             )
             auto_remove_invalid = (
-                persistent_cache_storage_data_manager
+                persistent_cache_storage_plugin_data_manager
                     .read_root_auto_remove_invalid()
             )
             auto_remove_expired = (
-                persistent_cache_storage_data_manager
+                persistent_cache_storage_plugin_data_manager
                     .read_root_auto_remove_expired()
             )
             try:
@@ -502,11 +502,11 @@ def _allocate():
             database = self._require_database()
             current_time = _time().time()
             result = {}
-            persistent_cache_storage_data_manager = (
-                _PersistentCacheStorageDataManager().read_singleton()
+            persistent_cache_storage_plugin_data_manager = (
+                _PersistentCacheStoragePluginDataManager().read_singleton()
             )
             auto_remove_invalid = (
-                persistent_cache_storage_data_manager
+                persistent_cache_storage_plugin_data_manager
                     .read_root_auto_remove_invalid()
             )
             for key_path in key_paths:
@@ -630,11 +630,11 @@ def _allocate():
             database = self._require_database()
             current_time = _time().time()
             removed = 0
-            persistent_cache_storage_data_manager = (
-                _PersistentCacheStorageDataManager().read_singleton()
+            persistent_cache_storage_plugin_data_manager = (
+                _PersistentCacheStoragePluginDataManager().read_singleton()
             )
             auto_remove_invalid = (
-                persistent_cache_storage_data_manager
+                persistent_cache_storage_plugin_data_manager
                     .read_root_auto_remove_invalid()
             )
             for encoded_key in tuple(database.keys()):

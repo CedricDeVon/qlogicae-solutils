@@ -3,12 +3,12 @@ __all__ = (
 )
 
 _JsonFileIoManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _json = None
 _pathlib = None
-_JsonIoDataManager = None
-_TextEncodingDataManager = None
+_JsonIoPluginDataManager = None
+_TextEncodingPluginDataManager = None
 
 
 def _allocate():
@@ -24,41 +24,41 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _json
                 global _pathlib
-                global _JsonIoDataManager
-                global _TextEncodingDataManager
+                global _JsonIoPluginDataManager
+                global _TextEncodingPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
 
                 _json = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="json",
                     )
                 )
                 _pathlib = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="pathlib",
                     )
                 )
-                _JsonIoDataManager = (
-                    _ExternalDependencyManager().read_singleton().import_module(
-                        path="qlogicae_cor.v3.library.json_io_data_manager",
-                        member="JsonIoDataManager",
+                _JsonIoPluginDataManager = (
+                    _ImportManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.json_io_plugin_data_manager",
+                        member="JsonIoPluginDataManager",
                         is_member_callable=True,
                     )
                 )
-                _TextEncodingDataManager = (
-                    _ExternalDependencyManager().read_singleton().import_module(
-                        path="qlogicae_cor.v3.library.text_encoding_manager",
-                        member="TextEncodingDataManager",
+                _TextEncodingPluginDataManager = (
+                    _ImportManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.text_encoding_plugin_data_manager",
+                        member="TextEncodingPluginDataManager",
                         is_member_callable=True,
                     )
                 )
@@ -73,14 +73,14 @@ def _allocate():
 
             output_data = {}
 
-            text_encoding_manager = (
-                _TextEncodingDataManager()
+            text_encoding_plugin_data_manager = (
+                _TextEncodingPluginDataManager()
                     .read_singleton()
             )
 
             if not encoding:
                 encoding = (
-                    text_encoding_manager
+                    text_encoding_plugin_data_manager
                         .read_selected_encoding_type()
                 )
 
@@ -105,18 +105,18 @@ def _allocate():
                 exist_ok=True,
             )
 
-            json_io_data_manager = (
-                _JsonIoDataManager()
+            json_io_plugin_data_manager = (
+                _JsonIoPluginDataManager()
                     .read_singleton()
             )
-            text_encoding_manager = (
-                _TextEncodingDataManager()
+            text_encoding_plugin_data_manager = (
+                _TextEncodingPluginDataManager()
                     .read_singleton()
             )
 
             if not encoding:
                 encoding = (
-                    text_encoding_manager
+                    text_encoding_plugin_data_manager
                         .read_selected_encoding_type()
                 )
 
@@ -130,15 +130,15 @@ def _allocate():
                     data,
                     file,
                     indent=(
-                        json_io_data_manager
+                        json_io_plugin_data_manager
                             .read_indent_count()
                     ),
                     ensure_ascii=(
-                        json_io_data_manager
+                        json_io_plugin_data_manager
                             .read_is_ascii_format_enabled()
                     ),
                     sort_keys=(
-                        json_io_data_manager
+                        json_io_plugin_data_manager
                             .read_is_key_sortable()
                     ),
                 )

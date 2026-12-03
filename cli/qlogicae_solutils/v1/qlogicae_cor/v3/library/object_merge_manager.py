@@ -3,7 +3,7 @@ __all__ = (
 )
 
 _ObjectMergeManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _copy = None
 
@@ -21,18 +21,18 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _copy
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
                 _copy = (
-                    _ExternalDependencyManager().read_singleton()
+                    _ImportManager().read_singleton()
                         .import_module(
                             path="copy"
                         )

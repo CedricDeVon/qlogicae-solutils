@@ -2,38 +2,38 @@ __all__ = (
     "PersistentCacheStoragePluginManager",
 )
 
-_ExternalDependencyManager = None
+_ImportManager = None
 _PersistentCacheStoragePluginManager = None
 
 _PersistentCacheStorageManager = None
-_PersistentCacheStorageDataManager = None
+_PersistentCacheStoragePluginDataManager = None
 
 def _allocate():
     global _allocate
     global _PersistentCacheStoragePluginManager
 
-    from .base_plugin_manager import BasePluginManager
+    from .abstract_plugin_manager import AbstractPluginManager
 
-    class __PersistentCacheStoragePluginManager(BasePluginManager()):
+    class __PersistentCacheStoragePluginManager(AbstractPluginManager()):
         def __init__(self):
             super().__init__()
 
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _PersistentCacheStorageManager
-                global _PersistentCacheStorageDataManager
+                global _PersistentCacheStoragePluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
                 _PersistentCacheStorageManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.persistent_cache_storage_manager",
@@ -41,18 +41,18 @@ def _allocate():
                             is_member_callable=True,
                         )
                 )
-                _PersistentCacheStorageDataManager = (
-                    _ExternalDependencyManager()
+                _PersistentCacheStoragePluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.persistent_cache_storage_data_manager",
-                            member="PersistentCacheStorageDataManager",
+                            path="qlogicae_cor.v3.library.persistent_cache_storage_plugin_data_manager",
+                            member="PersistentCacheStoragePluginDataManager",
                             is_member_callable=True,
                         )
                 )
 
             self.base_construct({
-                "data_manager": _PersistentCacheStorageDataManager,
+                "data_manager": _PersistentCacheStoragePluginDataManager,
                 "required_plugins_before_on_setup": {
                     "qlogicae_cor_v3_text_encoding"
                 },

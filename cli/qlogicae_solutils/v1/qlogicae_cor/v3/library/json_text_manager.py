@@ -3,10 +3,10 @@ __all__ = (
 )
 
 _JsonTextManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _json = None
-_JsonIoDataManager = None
+_JsonIoPluginDataManager = None
 
 
 def _allocate():
@@ -22,27 +22,27 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _json
-                global _JsonIoDataManager
+                global _JsonIoPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
 
                 _json = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="json",
                     )
                 )
-                _JsonIoDataManager = (
-                    _ExternalDependencyManager().read_singleton().import_module(
-                        path="qlogicae_cor.v3.library.json_io_data_manager",
-                        member="JsonIoDataManager",
+                _JsonIoPluginDataManager = (
+                    _ImportManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.json_io_plugin_data_manager",
+                        member="JsonIoPluginDataManager",
                         is_member_callable=True,
                     )
                 )
@@ -58,18 +58,18 @@ def _allocate():
             return _json().loads(value)
 
         def convert_to_string(self, value):
-            json_io_data_manager = (
-                _JsonIoDataManager().read_singleton()
+            json_io_plugin_data_manager = (
+                _JsonIoPluginDataManager().read_singleton()
             )
 
             result = _json().dumps(
                 value,
                 indent=(
-                    json_io_data_manager
+                    json_io_plugin_data_manager
                         .read_indent_count()
                 ),
                 ensure_ascii=(
-                    json_io_data_manager
+                    json_io_plugin_data_manager
                         .read_is_ascii_format_enabled()
                 ),
             )

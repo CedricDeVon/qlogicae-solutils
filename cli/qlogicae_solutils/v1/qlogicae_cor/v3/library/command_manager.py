@@ -3,7 +3,7 @@ __all__ = (
 )
 
 _CommandManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _argparse = None
 _CommandFunctionManager = None
@@ -27,26 +27,26 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _argparse
                 global _CommandFunctionManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
                 _argparse = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="argparse",
                         )
                 )
                 _CommandFunctionManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.command_function_manager",
@@ -248,9 +248,6 @@ def _allocate():
             return result
 
         def convert_boolean_to_exit_code(self, value):
-            if not isinstance(value, (bool)):
-                raise TypeError("")
-
             return (
                 0
                 if value
@@ -258,9 +255,6 @@ def _allocate():
             )
 
         def convert_exit_code_to_boolean(self, value):
-            if not isinstance(value, (int)):
-                raise TypeError("")
-
             return (
                 True
                 if value == 0

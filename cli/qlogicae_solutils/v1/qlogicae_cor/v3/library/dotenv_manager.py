@@ -3,12 +3,12 @@ __all__ = (
 )
 
 _DotenvManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _os = None
 _pathlib = None
-_DotenvDataManager = None
-_TextEncodingDataManager = None
+_DotenvPluginDataManager = None
+_TextEncodingPluginDataManager = None
 
 
 def _allocate():
@@ -24,39 +24,39 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _os
-                global _DotenvDataManager
-                global _TextEncodingDataManager
+                global _DotenvPluginDataManager
+                global _TextEncodingPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
 
                 _os = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="os"
                     )
                 )
                 _pathlib = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="pathlib"
                     )
                 )
-                _DotenvDataManager = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                _DotenvPluginDataManager = (
+                    _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.dotenv_data_manager",
-                        member="DotenvDataManager",
+                        member="DotenvPluginDataManager",
                         is_member_callable=True
                     )
                 )
-                _TextEncodingDataManager = (
-                    _ExternalDependencyManager().read_singleton().import_module(
-                        path="qlogicae_cor.v3.library.text_encoding_data_manager",
+                _TextEncodingPluginDataManager = (
+                    _ImportManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.text_encoding_plugin_data_manager",
                         member="TextEncodingManager",
                         is_member_callable=True,
                     )
@@ -69,7 +69,7 @@ def _allocate():
                 raise TypeError("")
 
             dotenv_data_manager = (
-                _DotenvDataManager()
+                _DotenvPluginDataManager()
                     .read_singleton()
             )
             is_override_enabled = (
@@ -114,13 +114,13 @@ def _allocate():
             if not isinstance(target_filesystem_path, (str)):
                 raise TypeError("")
 
-            text_encoding_data_manager = (
-                _TextEncodingDataManager()
+            text_encoding_plugin_data_manager = (
+                _TextEncodingPluginDataManager()
                     .read_singleton()
             )
 
             text_encoding = (
-                text_encoding_data_manager
+                text_encoding_plugin_data_manager
                     .read_selected_encoding_type()
             )
 

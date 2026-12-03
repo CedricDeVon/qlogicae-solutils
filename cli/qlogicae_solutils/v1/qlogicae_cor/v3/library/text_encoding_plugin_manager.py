@@ -3,46 +3,46 @@ __all__ = (
 )
 
 _TextEncodingPluginManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
-_TextEncodingDataManager = None
+_TextEncodingPluginDataManager = None
 
 
 def _allocate():
     global _allocate
     global _TextEncodingPluginManager
 
-    from .base_plugin_manager import BasePluginManager
+    from .abstract_plugin_manager import AbstractPluginManager
 
-    class __TextEncodingPluginManager(BasePluginManager()):
+    class __TextEncodingPluginManager(AbstractPluginManager()):
         def __init__(self):
             super().__init__()
 
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
-                global _TextEncodingDataManager
+                global _TextEncodingPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
-                _TextEncodingDataManager = (
-                    _ExternalDependencyManager()
+                _TextEncodingPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.text_encoding_data_manager",
-                            member="TextEncodingDataManager",
+                            path="qlogicae_cor.v3.library.text_encoding_plugin_data_manager",
+                            member="TextEncodingPluginDataManager",
                             is_member_callable=True,
                         )
                 )
 
             self.base_construct({
-                "data_manager": _TextEncodingDataManager
+                "data_manager": _TextEncodingPluginDataManager
             })
 
             return True

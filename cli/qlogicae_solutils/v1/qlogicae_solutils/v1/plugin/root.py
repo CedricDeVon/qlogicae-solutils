@@ -34,15 +34,6 @@ def _allocate():
         },
         {
             "level": 1,
-            "root_key_path": "qlogicae_cor_v3_debug",
-            "data": {
-                "options": {
-                    "is_enabled": False,
-                }
-            }
-        },
-        {
-            "level": 1,
             "root_key_path": "qlogicae_cor_v3_text_encoding",
             "data": {
                 "options": {
@@ -67,19 +58,7 @@ def _allocate():
                     "commands": [],
                 },
             }
-        },
-        {
-            "level": 1,
-            "root_key_path": "qlogicae_cor_v3_file_log",
-            "data": {
-                "options": {
-                    "is_enabled": True,
-                    "target_filesystem_paths": [
-                        "qlogicae/solutils/v1/private/log/all.log"
-                    ]
-                }
-            }
-        },
+        },        
     )
     
 
@@ -91,3 +70,26 @@ def export_plugin():
         _allocate()
 
     return _data
+
+
+# {
+#     "level": 1,
+#     "root_key_path": "qlogicae_cor_v3_debug",
+#     "data": {
+#         "options": {
+#             "is_enabled": False,
+#         }
+#     }
+# },
+# {
+#     "level": 1,
+#     "root_key_path": "qlogicae_cor_v3_file_log",
+#     "data": {
+#         "options": {
+#             "is_enabled": True,
+#             "target_filesystem_paths": [
+#                 "qlogicae/solutils/v1/private/log/all.log"
+#             ]
+#         }
+#     }
+# },

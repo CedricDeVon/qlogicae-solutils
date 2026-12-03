@@ -2,47 +2,47 @@ __all__ = (
     "TimestampPluginManager",
 )
 
-_ExternalDependencyManager = None
+_ImportManager = None
 _TimestampPluginManager = None
 
-_TimestampDataManager = None
+_TimestampPluginDataManager = None
 
 
 def _allocate():
     global _allocate
     global _TimestampPluginManager
 
-    from .base_plugin_manager import BasePluginManager
+    from .abstract_plugin_manager import AbstractPluginManager
 
-    class __TimestampPluginManager(BasePluginManager()):
+    class __TimestampPluginManager(AbstractPluginManager()):
         def __init__(self):
             super().__init__()
 
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
-                global _TimestampDataManager
+                global _TimestampPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
-                _TimestampDataManager = (
-                    _ExternalDependencyManager()
+                _TimestampPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.timestamp_data_manager",
-                            member="TimestampDataManager",
+                            path="qlogicae_cor.v3.library.timestamp_plugin_data_manager",
+                            member="TimestampPluginDataManager",
                             is_member_callable=True,
                         )
                 )
 
             self.base_construct({
-                "data_manager": _TimestampDataManager,
+                "data_manager": _TimestampPluginDataManager,
                 "required_plugins_before_on_setup": {
                     "qlogicae_cor_v3_time_zone"
                 },

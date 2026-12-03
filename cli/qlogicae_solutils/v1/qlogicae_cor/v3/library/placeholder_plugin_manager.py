@@ -3,46 +3,46 @@ __all__ = (
 )
 
 _PlaceholderPluginManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
-_PlaceholderDataManager = None
+_PlaceholderPluginDataManager = None
 
 
 def _allocate():
     global _allocate
     global _PlaceholderPluginManager
 
-    from .base_plugin_manager import BasePluginManager
+    from .abstract_plugin_manager import AbstractPluginManager
 
-    class __PlaceholderPluginManager(BasePluginManager()):
+    class __PlaceholderPluginManager(AbstractPluginManager()):
         def __init__(self):
             super().__init__()
 
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
-                global _PlaceholderDataManager
+                global _PlaceholderPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
-                _PlaceholderDataManager = (
-                    _ExternalDependencyManager()
+                _PlaceholderPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.placeholder_data_manager",
-                            member="PlaceholderDataManager",
+                            path="qlogicae_cor.v3.library.placeholder_plugin_data_manager",
+                            member="PlaceholderPluginDataManager",
                             is_member_callable=True,
                         )
                 )
 
             self.base_construct({
-                "data_manager": _PlaceholderDataManager
+                "data_manager": _PlaceholderPluginDataManager
             })
 
             return True

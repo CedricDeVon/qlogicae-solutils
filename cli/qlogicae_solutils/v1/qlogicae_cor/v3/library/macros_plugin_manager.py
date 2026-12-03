@@ -3,46 +3,46 @@ __all__ = (
 )
 
 _MacrosPluginManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
-_MacrosDataManager = None
+_MacrosPluginDataManager = None
 
 
 def _allocate():
     global _allocate
     global _MacrosPluginManager
 
-    from .base_plugin_manager import BasePluginManager
+    from .abstract_plugin_manager import AbstractPluginManager
 
-    class __MacrosPluginManager(BasePluginManager()):
+    class __MacrosPluginManager(AbstractPluginManager()):
         def __init__(self):
             super().__init__()
 
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
-                global _MacrosDataManager
+                global _MacrosPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
-                _MacrosDataManager = (
-                    _ExternalDependencyManager()
+                _MacrosPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.macros_data_manager",
-                            member="MacrosDataManager",
+                            path="qlogicae_cor.v3.library.macros_plugin_data_manager",
+                            member="MacrosPluginDataManager",
                             is_member_callable=True,
                         )
                 )
 
             self.base_construct({
-                "data_manager": _MacrosDataManager,
+                "data_manager": _MacrosPluginDataManager,
                 "required_plugins_before_on_setup": {
                     "qlogicae_cor_v3_text_encoding"
                 },

@@ -2,12 +2,10 @@ __all__ = (
     "WorkspaceCommandManager",
 )
 
-_ExternalDependencyManager = None
+_ImportManager = None
 _WorkspaceCommandManager = None
 
 _KwargsManager = None
-_WorkflowManager = None
-_WorkflowDataManager = None
 _FilesystemTreeManager = None
 _FilesystemNavigationDataManager = None
 _FileEntityFilesystemTreeSetupOptions = None
@@ -32,43 +30,24 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from qlogicae_cor.v3.library.external_dependency_manager import (
-                    ExternalDependencyManager,
+            if not _ImportManager:
+                from qlogicae_cor.v3.library.import_manager import (
+                    ImportManager,
                 )
 
                 global _KwargsManager
-                global _WorkflowDataManager
                 global _FilesystemTreeManager
                 global _FilesystemNavigationDataManager
                 global _FileEntityFilesystemTreeSetupOptions
                 global _FolderEntityFilesystemTreeSetupOptions
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
-                )
-                _WorkflowManager = (
-                    _ExternalDependencyManager()
-                        .read_singleton()
-                        .import_module(
-                            path="qlogicae_cor.v3.library.workflow_manager",
-                            member="WorkflowManager",
-                            is_member_callable=True,
-                        )
-                )
-                _WorkflowDataManager = (
-                    _ExternalDependencyManager()
-                        .read_singleton()
-                        .import_module(
-                            path="qlogicae_cor.v3.library.workflow_data_manager",
-                            member="WorkflowDataManager",
-                            is_member_callable=True,
-                        )
+                _ImportManager = (
+                    ImportManager()
                 )
                 _FilesystemNavigationDataManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.filesystem_navigation_data_manager",
@@ -77,7 +56,7 @@ def _allocate():
                         )
                 )
                 _FilesystemTreeManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.filesystem_tree_manager",
@@ -86,7 +65,7 @@ def _allocate():
                         )
                 )
                 _FileEntityFilesystemTreeSetupOptions = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.file_entity_filesystem_tree_setup_options",
@@ -95,7 +74,7 @@ def _allocate():
                         )
                 )
                 _FolderEntityFilesystemTreeSetupOptions = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.folder_entity_filesystem_tree_setup_options",
@@ -104,7 +83,7 @@ def _allocate():
                         )
                 )
                 _KwargsManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.kwargs_manager",

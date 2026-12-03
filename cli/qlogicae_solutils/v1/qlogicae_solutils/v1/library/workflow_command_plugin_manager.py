@@ -4,46 +4,46 @@ __all__ = (
 
 _WorkflowCommandPluginManager = None
 
-_WorkflowCommandDataManager = None
-_ExternalDependencyManager = None
+_WorkflowCommandPluginDataManager = None
+_ImportManager = None
 
 
 def _allocate():
     global _allocate
     global _WorkflowCommandPluginManager
 
-    from qlogicae_cor.v3.library.base_plugin_manager import BasePluginManager
+    from qlogicae_cor.v3.library.abstract_plugin_manager import AbstractPluginManager
 
-    class __WorkflowCommandPluginManager(BasePluginManager()):
+    class __WorkflowCommandPluginManager(AbstractPluginManager()):
         def __init__(self):
             super().__init__()
 
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from qlogicae_cor.v3.library.external_dependency_manager import (
-                    ExternalDependencyManager,
+            if not _ImportManager:
+                from qlogicae_cor.v3.library.import_manager import (
+                    ImportManager,
                 )
-                global _WorkflowCommandDataManager
+                global _WorkflowCommandPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
-                _WorkflowCommandDataManager = (
-                    _ExternalDependencyManager()
+                _WorkflowCommandPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_solutils.v1.library.workflow_command_data_manager",
-                            member="WorkflowCommandDataManager",
+                            path="qlogicae_solutils.v1.library.workflow_command_plugin_data_manager",
+                            member="WorkflowCommandPluginDataManager",
                             is_member_callable=True,
                         )
                 )
 
             self.base_construct({
-                "data_manager": _WorkflowCommandDataManager
+                "data_manager": _WorkflowCommandPluginDataManager
             })
 
             return True

@@ -3,47 +3,47 @@ __all__ = (
 )
 
 _WorkflowPluginManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _WorkflowManager = None
-_WorkflowDataManager = None
+_WorkflowPluginDataManager = None
 
 
 def _allocate():
     global _allocate
     global _WorkflowPluginManager
 
-    from .base_plugin_manager import BasePluginManager
+    from .abstract_plugin_manager import AbstractPluginManager
 
-    class __WorkflowPluginManager(BasePluginManager()):
+    class __WorkflowPluginManager(AbstractPluginManager()):
         def __init__(self):
             super().__init__()
 
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _WorkflowManager
-                global _WorkflowDataManager
+                global _WorkflowPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
-                _WorkflowDataManager = (
-                    _ExternalDependencyManager()
+                _WorkflowPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.workflow_data_manager",
-                            member="WorkflowDataManager",
+                            path="qlogicae_cor.v3.library.workflow_plugin_data_manager",
+                            member="WorkflowPluginDataManager",
                             is_member_callable=True,
                         )
                 )
                 _WorkflowManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.workflow_manager",
@@ -53,7 +53,7 @@ def _allocate():
                 )
 
             self.base_construct({
-                "data_manager": _WorkflowDataManager,
+                "data_manager": _WorkflowPluginDataManager,
                 "required_plugins_before_on_setup": {
                     "qlogicae_cor_v3_text_encoding",
                     "qlogicae_cor_v3_filesystem_navigation",

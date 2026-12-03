@@ -3,7 +3,7 @@ __all__ = (
 )
 
 _PythonModuleManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _sys = None
 _pathlib = None
@@ -23,31 +23,31 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _sys
                 global _pathlib
                 global _importlib_util
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
 
                 _sys = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="sys",
                     )
                 )
                 _pathlib = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="pathlib",
                     )
                 )
                 _importlib_util = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="importlib.util",
                     )
                 )

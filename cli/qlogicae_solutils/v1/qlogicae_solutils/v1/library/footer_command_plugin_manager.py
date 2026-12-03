@@ -4,46 +4,46 @@ __all__ = (
 
 _FooterCommandPluginManager = None
 
-_FooterCommandDataManager = None
-_ExternalDependencyManager = None
+_FooterCommandPluginDataManager = None
+_ImportManager = None
 
 
 def _allocate():
     global _allocate
     global _FooterCommandPluginManager
 
-    from qlogicae_cor.v3.library.base_plugin_manager import BasePluginManager
+    from qlogicae_cor.v3.library.abstract_plugin_manager import AbstractPluginManager
 
-    class __FooterCommandPluginManager(BasePluginManager()):
+    class __FooterCommandPluginManager(AbstractPluginManager()):
         def __init__(self):
             super().__init__()
 
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from qlogicae_cor.v3.library.external_dependency_manager import (
-                    ExternalDependencyManager,
+            if not _ImportManager:
+                from qlogicae_cor.v3.library.import_manager import (
+                    ImportManager,
                 )
-                global _FooterCommandDataManager
+                global _FooterCommandPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
-                _FooterCommandDataManager = (
-                    _ExternalDependencyManager()
+                _FooterCommandPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_solutils.v1.library.footer_command_data_manager",
-                            member="FooterCommandDataManager",
+                            path="qlogicae_solutils.v1.library.footer_command_plugin_data_manager",
+                            member="FooterCommandPluginDataManager",
                             is_member_callable=True,
                         )
                 )
 
             self.base_construct({
-                "data_manager": _FooterCommandDataManager
+                "data_manager": _FooterCommandPluginDataManager
             })
 
             return True

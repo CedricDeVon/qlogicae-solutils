@@ -3,46 +3,46 @@ __all__ = (
 )
 
 _TimeZonePluginManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
-_TimeZoneDataManager = None
+_TimeZonePluginDataManager = None
 
 
 def _allocate():
     global _allocate
     global _TimeZonePluginManager
 
-    from .base_plugin_manager import BasePluginManager
+    from .abstract_plugin_manager import AbstractPluginManager
 
-    class __TimeZonePluginManager(BasePluginManager()):
+    class __TimeZonePluginManager(AbstractPluginManager()):
         def __init__(self):
             super().__init__()
 
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
-                global _TimeZoneDataManager
+                global _TimeZonePluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
-                _TimeZoneDataManager = (
-                    _ExternalDependencyManager()
+                _TimeZonePluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.time_zone_data_manager",
-                            member="TimeZoneDataManager",
+                            path="qlogicae_cor.v3.library.time_zone_plugin_data_manager",
+                            member="TimeZonePluginDataManager",
                             is_member_callable=True,
                         )
                 )
 
             self.base_construct({
-                "data_manager": _TimeZoneDataManager
+                "data_manager": _TimeZonePluginDataManager
             })
 
             return True

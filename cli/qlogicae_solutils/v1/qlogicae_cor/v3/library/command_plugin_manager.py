@@ -3,38 +3,38 @@ __all__ = (
 )
 
 _CommandPluginManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _CommandManager = None
-_CommandDataManager = None
+_CommandPluginDataManager = None
 
 
 def _allocate():
     global _allocate
     global _CommandPluginManager
 
-    from .base_plugin_manager import BasePluginManager
+    from .abstract_plugin_manager import AbstractPluginManager
 
-    class __CommandPluginManager(BasePluginManager()):
+    class __CommandPluginManager(AbstractPluginManager()):
         def __init__(self):
             super().__init__()
 
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
-            global _CommandDataManager
+            global _ImportManager
+            global _CommandPluginDataManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _CommandManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
                 _CommandManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.command_manager",
@@ -42,25 +42,25 @@ def _allocate():
                             is_member_callable=True,
                         )
                 )
-                _CommandDataManager = (
-                    _ExternalDependencyManager()
+                _CommandPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.command_data_manager",
-                            member="CommandDataManager",
+                            path="qlogicae_cor.v3.library.command_plugin_data_manager",
+                            member="CommandPluginDataManager",
                             is_member_callable=True,
                         )
                 )
 
             self.base_construct({
-                "data_manager": _CommandDataManager
+                "data_manager": _CommandPluginDataManager
             })
 
             return True
 
         def on_setup_plugin(self):
-            command_data_manager = (
-                _CommandDataManager()
+            command_plugin_data_manager = (
+                _CommandPluginDataManager()
                     .read_singleton()
             )
             command_manager = (
@@ -72,7 +72,7 @@ def _allocate():
             result = (
                 command_manager
                     .setup(
-                        command_data_manager.read_all_data()
+                        command_plugin_data_manager.read_all_data()
 
                     ) and result
             )
@@ -80,8 +80,8 @@ def _allocate():
             return result
 
         def on_run_plugin(self):
-            command_data_manager = (
-                _CommandDataManager()
+            command_plugin_data_manager = (
+                _CommandPluginDataManager()
                     .read_singleton()
             )
             command_manager = (
@@ -93,7 +93,7 @@ def _allocate():
             result = (
                 command_manager
                     .run(
-                        command_data_manager.read_all_data()
+                        command_plugin_data_manager.read_all_data()
                     ) and result
             )
 

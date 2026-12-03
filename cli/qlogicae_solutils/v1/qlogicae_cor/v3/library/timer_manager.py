@@ -3,7 +3,7 @@ __all__ = (
 )
 
 _TimeManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _TimeUnit = None
 _TimerManager = None
@@ -35,27 +35,27 @@ def _allocate():
             return self._stop_timestamp
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _TimeUnit
                 global _TimeManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
 
                 _TimeManager = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.time_manager",
                         member="TimeManager",
                         is_member_callable=True,
                     )
                 )
                 _TimeUnit = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.time_unit",
                         member="TimeUnit",
                         is_member_callable=True,

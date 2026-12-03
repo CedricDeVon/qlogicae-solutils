@@ -3,12 +3,12 @@ __all__ = (
 )
 
 _ScriptProcessManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _shlex = None
 _subprocess = None
-_TextEncodingDataManager = None
-_ScriptProcessDataManager = None
+_TextEncodingPluginDataManager = None
+_ScriptProcessPluginDataManager = None
 
 
 def _allocate():
@@ -24,40 +24,40 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _shlex
                 global _subprocess
-                global _TextEncodingDataManager
-                global _ScriptProcessDataManager
+                global _TextEncodingPluginDataManager
+                global _ScriptProcessPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
                 _shlex = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="shlex",
                     )
                 )
                 _subprocess = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="subprocess",
                     )
                 )
-                _TextEncodingDataManager = (
-                    _ExternalDependencyManager().read_singleton().import_module(
-                        path="qlogicae_cor.v3.library.text_encoding_data_manager",
-                        member="TextEncodingDataManager",
+                _TextEncodingPluginDataManager = (
+                    _ImportManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.text_encoding_plugin_data_manager",
+                        member="TextEncodingPluginDataManager",
                         is_member_callable=True,
                     )
                 )
-                _ScriptProcessDataManager = (
-                    _ExternalDependencyManager().read_singleton().import_module(
-                        path="qlogicae_cor.v3.library.script_process_data_manager",
-                        member="ScriptProcessDataManager",
+                _ScriptProcessPluginDataManager = (
+                    _ImportManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.script_process_plugin_data_manager",
+                        member="ScriptProcessPluginDataManager",
                         is_member_callable=True,
                     )
                 )
@@ -68,12 +68,12 @@ def _allocate():
             if not isinstance(kwargs, (dict)):
                 raise TypeError("")
 
-            script_process_data_manager = (
-                _ScriptProcessDataManager()
+            script_process_plugin_data_manager = (
+                _ScriptProcessPluginDataManager()
                     .read_singleton()
             )
-            text_encoding_data_manager = (
-                _TextEncodingDataManager()
+            text_encoding_plugin_data_manager = (
+                _TextEncodingPluginDataManager()
                     .read_singleton()
             )
 
@@ -82,13 +82,13 @@ def _allocate():
 
             if "process_type" not in kwargs:
                 kwargs["process_type"] = (
-                    script_process_data_manager
+                    script_process_plugin_data_manager
                         .read_selected_script_process_type()
                 )
 
             if "encoding_type" not in kwargs:
                 kwargs["encoding_type"] = (
-                    text_encoding_data_manager
+                    text_encoding_plugin_data_manager
                         .read_selected_encoding_type()
                 )
 
@@ -105,7 +105,7 @@ def _allocate():
                 raise TypeError("")
 
             valid_script_process_types = (
-                script_process_data_manager
+                script_process_plugin_data_manager
                     .read_valid_script_process_types()
             )
             if kwargs.get("process_type") not in valid_script_process_types:
@@ -201,19 +201,19 @@ def _allocate():
             if not command:
                 raise ValueError("")
 
-            script_process_data_manager = (
-                _ScriptProcessDataManager()
+            script_process_plugin_data_manager = (
+                _ScriptProcessPluginDataManager()
                     .read_singleton()
             )
 
             if not process_type:
                 process_type = (
-                    script_process_data_manager
+                    script_process_plugin_data_manager
                         .read_script_process_type()
                 )
 
             valid_script_process_types = (
-                script_process_data_manager
+                script_process_plugin_data_manager
                     .read_valid_script_process_types()
             )
 
@@ -222,7 +222,7 @@ def _allocate():
 
             if not encoding:
                 encoding = (
-                    _TextEncodingDataManager()
+                    _TextEncodingPluginDataManager()
                         .read_singleton()
                         .read_selected_encoding_type()
                 )

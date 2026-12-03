@@ -3,7 +3,7 @@ __all__ = (
 )
 
 _TimeManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _time = None
 _datetime = None
@@ -114,40 +114,40 @@ def _allocate():
             ) // 1000 + 1
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .external_dependency_manager import ImportManager
 
                 global _time
                 global _datetime
                 global _TimeUnit
                 global _TimeZoneManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
 
                 _time = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="time",
                     )
                 )
                 _datetime = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="datetime",
                     )
                 )
                 _TimeUnit = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.time_unit",
                         member="TimeUnit",
                         is_member_callable=True,
                     )
                 )
                 _TimeZoneManager = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.time_zone_manager",
                         member="TimeZoneManager",
                         is_member_callable=True,

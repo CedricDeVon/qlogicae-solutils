@@ -3,46 +3,46 @@ __all__ = (
 )
 
 _FilesystemCompressionPluginManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
-_FilesystemCompressionDataManager = None
+_FilesystemCompressionPluginDataManager = None
 
 
 def _allocate():
     global _allocate
     global _FilesystemCompressionPluginManager
 
-    from .base_plugin_manager import BasePluginManager
+    from .abstract_plugin_manager import AbstractPluginManager
 
-    class __FilesystemCompressionPluginManager(BasePluginManager()):
+    class __FilesystemCompressionPluginManager(AbstractPluginManager()):
         def __init__(self):
             super().__init__()
 
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
-                global _FilesystemCompressionDataManager
+                global _FilesystemCompressionPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
-                _FilesystemCompressionDataManager = (
-                    _ExternalDependencyManager()
+                _FilesystemCompressionPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.filesystem_compression_data_manager",
-                            member="FilesystemCompressionDataManager",
+                            path="qlogicae_cor.v3.library.filesystem_compression_plugin_data_manager",
+                            member="FilesystemCompressionPluginDataManager",
                             is_member_callable=True,
                         )
                 )
 
             self.base_construct({
-                "data_manager": _FilesystemCompressionDataManager
+                "data_manager": _FilesystemCompressionPluginDataManager
             })
 
             return True

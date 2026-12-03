@@ -4,46 +4,46 @@ __all__ = (
 
 _AboutCommandPluginManager = None
 
-_AboutCommandDataManager = None
-_ExternalDependencyManager = None
+_AboutCommandPluginDataManager = None
+_ImportManager = None
 
 
 def _allocate():
     global _allocate
     global _AboutCommandPluginManager
 
-    from qlogicae_cor.v3.library.base_plugin_manager import BasePluginManager
+    from qlogicae_cor.v3.library.abstract_plugin_manager import AbstractPluginManager
 
-    class __AboutCommandPluginManager(BasePluginManager()):
+    class __AboutCommandPluginManager(AbstractPluginManager()):
         def __init__(self):
             super().__init__()
 
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from qlogicae_cor.v3.library.external_dependency_manager import (
-                    ExternalDependencyManager,
+            if not _ImportManager:
+                from qlogicae_cor.v3.library.import_manager import (
+                    ImportManager,
                 )
-                global _AboutCommandDataManager
+                global _AboutCommandPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
-                _AboutCommandDataManager = (
-                    _ExternalDependencyManager()
+                _AboutCommandPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_solutils.v1.library.about_command_data_manager",
-                            member="AboutCommandDataManager",
+                            path="qlogicae_solutils.v1.library.about_command_plugin_data_manager",
+                            member="AboutCommandPluginDataManager",
                             is_member_callable=True,
                         )
                 )
 
             self.base_construct({
-                "data_manager": _AboutCommandDataManager
+                "data_manager": _AboutCommandPluginDataManager
             })
 
             return True

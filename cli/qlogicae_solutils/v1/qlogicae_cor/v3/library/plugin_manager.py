@@ -3,11 +3,11 @@ __all__ = (
 )
 
 _PluginManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _pathlib = None
 _PluginDataManager = None
-_FilesystemNavigationDataManager = None
+_FilesystemNavigationPluginDataManager = None
 
 
 def _allocate():
@@ -74,25 +74,25 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _pathlib
                 global _PluginDataManager
-                global _FilesystemNavigationDataManager
+                global _FilesystemNavigationPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
                 _pathlib = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="pathlib",
                     )
                 )
                 _PluginDataManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.plugin_data_manager",
@@ -100,10 +100,10 @@ def _allocate():
                             is_member_callable=True,
                         )
                 )
-                _FilesystemNavigationDataManager = (
-                    _ExternalDependencyManager().read_singleton().import_module(
-                        path="qlogicae_cor.v3.library.filesystem_navigation_data_manager",
-                        member="FilesystemNavigationDataManager",
+                _FilesystemNavigationPluginDataManager = (
+                    _ImportManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.filesystem_navigation_plugin_data_manager",
+                        member="FilesystemNavigationPluginDataManager",
                         is_member_callable=True,
                     )
                 )
@@ -215,13 +215,13 @@ def _allocate():
             if not isinstance(kwargs, (dict)):
                 raise TypeError("")
 
-            filesystem_navigation_data_manager = (
-                _FilesystemNavigationDataManager()
+            filesystem_navigation_plugin_data_manager = (
+                _FilesystemNavigationPluginDataManager()
                     .read_singleton()
             )
             entry_executing_script_filesystem_path = (
                 _pathlib().Path(
-                    filesystem_navigation_data_manager
+                    filesystem_navigation_plugin_data_manager
                         .read_entry_executing_script_filesystem_path()
                 )
             )
@@ -504,7 +504,7 @@ def _allocate():
                 return tuple()
 
             external_dependency_manager = (
-                _ExternalDependencyManager()
+                _ImportManager()
                     .read_singleton()
             )
 

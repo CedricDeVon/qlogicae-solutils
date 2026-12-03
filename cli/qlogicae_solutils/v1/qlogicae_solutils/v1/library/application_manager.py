@@ -3,7 +3,7 @@ __all__ = (
 )
 
 _ApplicationManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _PluginManager = None
 _CommandManager = None
@@ -24,28 +24,28 @@ def _allocate():
             "file_reference": __file__
         })
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from qlogicae_cor.v3.library.external_dependency_manager import (
-                    ExternalDependencyManager,
+            if not _ImportManager:
+                from qlogicae_cor.v3.library.import_manager import (
+                    ImportManager,
                 )
 
                 global _PluginManager
                 global _CommandManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
                 _PluginManager = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.plugin_manager",
                         member="PluginManager",
                         is_member_callable=True,
                     )
                 )
                 _CommandManager = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.command_manager",
                         member="CommandManager",
                         is_member_callable=True,
@@ -66,16 +66,15 @@ def _allocate():
                 _CommandManager()
                     .read_singleton()
             )
-
             result = plugin_manager.run({
-                "internal_target_filesystem_paths": (
-                    "qlogicae_solutils/v1/plugin",
-                ),
-                "external_target_filesystem_paths": (
-                    "qlogicae/solutils/v1/private/plugin",
-                    "qlogicae/solutils/v1/public/plugin",
-                ),
-                "internal_object_import_data": (
+"internal_target_filesystem_paths": (
+    "qlogicae_solutils/v1/plugin",
+),
+"external_target_filesystem_paths": (
+    "qlogicae/solutils/v1/private/plugin",
+    "qlogicae/solutils/v1/public/plugin",
+),
+"internal_object_import_data": (
 {
     "path": "qlogicae_cor.v3.library.text_encoding_plugin_manager",
     "member": "TextEncodingPluginManager",
@@ -105,10 +104,6 @@ def _allocate():
     "member": "TimeZonePluginManager",
 },
 {
-    "path": "qlogicae_cor.v3.library.console_display_plugin_manager",
-    "member": "ConsoleDisplayPluginManager",
-},
-{
     "path": "qlogicae_cor.v3.library.command_plugin_manager",
     "member": "CommandPluginManager",
 },
@@ -123,14 +118,6 @@ def _allocate():
 {
     "path": "qlogicae_cor.v3.library.filesystem_plugin_manager",
     "member": "FilesystemPluginManager",
-},
-{
-    "path": "qlogicae_cor.v3.library.file_log_plugin_manager",
-    "member": "FileLogPluginManager",
-},
-{
-    "path": "qlogicae_cor.v3.library.debug_plugin_manager",
-    "member": "DebugPluginManager",
 },
 {
     "path": "qlogicae_cor.v3.library.workflow_plugin_manager",
@@ -153,14 +140,14 @@ def _allocate():
     "member": "AboutCommandPluginManager",
 },
 {
-    "path": "qlogicae_solutils.v1.library.debug_command_plugin_manager",
-    "member": "DebugCommandPluginManager",
+    "path": "qlogicae_solutils.v1.library.database_command_plugin_manager",
+    "member": "DatabaseCommandPluginManager",
 },
 {
     "path": "qlogicae_solutils.v1.library.footer_command_plugin_manager",
     "member": "FooterCommandPluginManager",
 },
-                ),
+),
             })
 
             return (

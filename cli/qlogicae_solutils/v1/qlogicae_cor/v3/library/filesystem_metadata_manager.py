@@ -3,7 +3,7 @@ __all__ = (
 )
 
 _FilesystemMetadataManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _re = None
 _json = None
@@ -11,7 +11,7 @@ _stat = None
 _pathlib = None
 _datetime = None
 _FilesystemMetadata = None
-_FilesystemMetadataDataManager = None
+_FilesystemMetadataPluginDataManager = None
 
 
 def _allocate():
@@ -27,10 +27,10 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _re
                 global _json
@@ -38,50 +38,50 @@ def _allocate():
                 global _pathlib
                 global _datetime
                 global _FilesystemMetadata
-                global _FilesystemMetadataDataManager
+                global _FilesystemMetadataPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
 
                 _datetime = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="datetime",
                     )
                 )
                 _json = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="json",
                     )
                 )
                 _re = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="re",
                     )
                 )
                 _stat = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="stat",
                     )
                 )
                 _pathlib = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="pathlib",
                     )
                 )
                 _FilesystemMetadata = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.filesystem_metadata",
                         member="FilesystemMetadata",
                         is_member_callable=True
                     )
                 )
-                _FilesystemMetadataDataManager = (
-                    _ExternalDependencyManager()
+                _FilesystemMetadataPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.filesystem_metadata_data_manager",
-                            member="FilesystemMetadataDataManager",
+                            path="qlogicae_cor.v3.library.filesystem_metadata_plugin_data_manager",
+                            member="FilesystemMetadataPluginDataManager",
                             is_member_callable=True,
                         )
                 )
@@ -126,12 +126,12 @@ def _allocate():
                 properties = (properties,)
 
             if properties:
-                filesystem_metadata_data_manager = (
-                    _FilesystemMetadataDataManager()
+                filesystem_metadata_plugin_data_manager = (
+                    _FilesystemMetadataPluginDataManager()
                         .read_singleton()
                 )
                 property_names = (
-                    filesystem_metadata_data_manager
+                    filesystem_metadata_plugin_data_manager
                         .read_property_names()
                 )
 

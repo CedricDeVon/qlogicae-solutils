@@ -3,7 +3,7 @@ __all__ = (
 )
 
 _TimeZoneEnumManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _datetime = None
 _TimeZone = None
@@ -23,33 +23,33 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _datetime
                 global _TimeZone
                 global _EnumConversionValue
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
 
                 _datetime = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="datetime",
                     )
                 )
                 _EnumConversionValue = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.enum_conversion_value",
                         member="EnumConversionValue",
                         is_member_callable=True,
                     )
                 )
                 _TimeZone = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.time_zone",
                         member="TimeZone",
                         is_member_callable=True,

@@ -1,19 +1,19 @@
 _ApplicationManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 def main():
     global _ApplicationManager
-    global _ExternalDependencyManager
+    global _ImportManager
 
-    from qlogicae_cor.v3.library.external_dependency_manager import (
-        ExternalDependencyManager,
+    from qlogicae_cor.v3.library.import_manager import (
+        ImportManager,
     )
 
-    _ExternalDependencyManager = (
-        ExternalDependencyManager()
+    _ImportManager = (
+        ImportManager()
     )
     _ApplicationManager = (
-        _ExternalDependencyManager()
+        _ImportManager()
             .read_singleton()
             .import_module(
                 path="qlogicae_solutils.v1.library.application_manager",

@@ -2,7 +2,7 @@ __all__ = (
     "FilesystemCompressionManager",
 )
 
-_ExternalDependencyManager = None
+_ImportManager = None
 _FilesystemCompressionManager = None
 
 _os = None
@@ -10,7 +10,7 @@ _re = None
 _zipfile = None
 _pathlib = None
 _tempfile = None
-_FilesystemCompressionDataManager = None
+_FilesystemCompressionPluginDataManager = None
 
 def _allocate():
     global _allocate
@@ -25,53 +25,53 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _os
                 global _re
                 global _zipfile
                 global _pathlib
                 global _tempfile
-                global _FilesystemCompressionDataManager
+                global _FilesystemCompressionPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
 
                 _os = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="os",
                     )
                 )
                 _re = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="re",
                     )
                 )
                 _tempfile = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="tempfile",
                     )
                 )
                 _zipfile = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="zipfile",
                     )
                 )
                 _pathlib = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="pathlib",
                     )
                 )
-                _FilesystemCompressionDataManager = (
-                    _ExternalDependencyManager()
+                _FilesystemCompressionPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.filesystem_compression_data_manager",
-                            member="FilesystemCompressionDataManager",
+                            path="qlogicae_cor.v3.library.filesystem_compression_plugin_data_manager",
+                            member="FilesystemCompressionPluginDataManager",
                             is_member_callable=True,
                         )
                 )
@@ -179,7 +179,7 @@ def _allocate():
                 return False
 
             filesystem_compression_data_manager = (
-                _FilesystemCompressionDataManager()
+                _FilesystemCompressionPluginDataManager()
                     .read_singleton()
             )
 

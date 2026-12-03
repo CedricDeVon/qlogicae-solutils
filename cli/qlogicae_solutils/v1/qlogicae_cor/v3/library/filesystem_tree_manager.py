@@ -3,7 +3,7 @@ __all__ = (
 )
 
 _FilesystemTreeManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _pathlib = None
 _FileEntityFilesystemTreeSetupOptions = None
@@ -23,33 +23,33 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _pathlib
                 global _FileEntityFilesystemTreeSetupOptions
                 global _FolderEntityFilesystemTreeSetupOptions
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
 
                 _pathlib = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="pathlib",
                     )
                 )
                 _FileEntityFilesystemTreeSetupOptions = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.file_entity_filesystem_tree_setup_options",
                         member="FileEntityFilesystemTreeSetupOptions",
                         is_member_callable=True,
                     )
                 )
                 _FolderEntityFilesystemTreeSetupOptions = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.folder_entity_filesystem_tree_setup_options",
                         member="FolderEntityFilesystemTreeSetupOptions",
                         is_member_callable=True,

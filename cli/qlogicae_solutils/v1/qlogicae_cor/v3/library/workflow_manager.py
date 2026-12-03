@@ -3,12 +3,12 @@ __all__ = (
 )
 
 _WorkflowManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _KwargsManager = None
-_CommandDataManager = None
-_HardwareDataManager = None
-_WorkflowDataManager = None
+_CommandPluginDataManager = None
+_HardwarePluginDataManager = None
+_WorkflowPluginDataManager = None
 _ScriptProcessManager = None
 _ScriptProcessDelayManager = None
 _FilesystemNavigationManager = None
@@ -26,33 +26,33 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _KwargsManager
-                global _CommandDataManager
-                global _HardwareDataManager
-                global _WorkflowDataManager
+                global _CommandPluginDataManager
+                global _HardwarePluginDataManager
+                global _WorkflowPluginDataManager
                 global _ScriptProcessManager
                 global _ScriptProcessDelayManager
                 global _FilesystemNavigationManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
-                _HardwareDataManager = (
-                    _ExternalDependencyManager()
+                _HardwarePluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.hardware_data_manager",
-                            member="HardwareDataManager",
+                            path="qlogicae_cor.v3.library.hardware_plugin_data_manager",
+                            member="HardwarePluginDataManager",
                             is_member_callable=True,
                         )
                 )
                 _ScriptProcessManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.script_process_manager",
@@ -61,7 +61,7 @@ def _allocate():
                         )
                 )
                 _ScriptProcessDelayManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.script_process_delay_manager",
@@ -69,26 +69,26 @@ def _allocate():
                             is_member_callable=True,
                         )
                 )
-                _WorkflowDataManager = (
-                    _ExternalDependencyManager()
+                _WorkflowPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.workflow_data_manager",
-                            member="WorkflowDataManager",
+                            path="qlogicae_cor.v3.library.workflow_plugin_data_manager",
+                            member="WorkflowPluginDataManager",
                             is_member_callable=True,
                         )
                 )
-                _CommandDataManager = (
-                    _ExternalDependencyManager()
+                _CommandPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.command_data_manager",
-                            member="CommandDataManager",
+                            path="qlogicae_cor.v3.library.command_plugin_data_manager",
+                            member="CommandPluginDataManager",
                             is_member_callable=True,
                         )
                 )
                 _FilesystemNavigationManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.filesystem_navigation_manager",
@@ -113,8 +113,8 @@ def _allocate():
             if not workflow_selections:
                 return True
 
-            workflow_data_manager = (
-                _WorkflowDataManager()
+            workflow_plugin_data_manager = (
+                _WorkflowPluginDataManager()
                     .read_singleton()
             )
 
@@ -126,12 +126,12 @@ def _allocate():
             )
             if not root_data:
                 root_data = (
-                    workflow_data_manager
+                    workflow_plugin_data_manager
                         .read_all_data()
                 )
 
             root_data_workflow_selection = (
-                workflow_data_manager
+                workflow_plugin_data_manager
                     .read_property(
                         root_data,
                         "selection"
@@ -140,8 +140,8 @@ def _allocate():
             if not root_data_workflow_selection:
                 return True
 
-            command_data_manager = (
-                _CommandDataManager()
+            command_plugin_data_manager = (
+                _CommandPluginDataManager()
                     .read_singleton()
             )
 
@@ -151,7 +151,7 @@ def _allocate():
             )
 
             functions = (
-                command_data_manager
+                command_plugin_data_manager
                     .read_functions()
             )
 
@@ -175,7 +175,7 @@ def _allocate():
                     return True
 
                 workflow_selection_is_enabled = (
-                    workflow_data_manager
+                    workflow_plugin_data_manager
                         .read_property(
                             workflow_selection,
                             "is_enabled"
@@ -185,14 +185,14 @@ def _allocate():
                     return True
 
                 workflow_selection_platforms_included = (
-                    workflow_data_manager
+                    workflow_plugin_data_manager
                         .read_property(
                             workflow_selection,
                             "platforms_included"
                         )
                 )
                 workflow_selection_platforms_excluded = (
-                    workflow_data_manager
+                    workflow_plugin_data_manager
                         .read_property(
                             workflow_selection,
                             "platforms_excluded"
@@ -202,12 +202,12 @@ def _allocate():
                     workflow_selection_platforms_included or
                     workflow_selection_platforms_excluded
                 ):
-                    hardware_data_manager = (
-                        _HardwareDataManager()
+                    hardware_plugin_data_manager = (
+                        _HardwarePluginDataManager()
                             .read_singleton()
                     )
                     current_platform = (
-                        hardware_data_manager.read_platform()
+                        hardware_plugin_data_manager.read_platform()
                     )
 
                     if (
@@ -223,7 +223,7 @@ def _allocate():
                         return True
 
                 workflow_selection_jobs = (
-                    workflow_data_manager
+                    workflow_plugin_data_manager
                         .read_property(
                             workflow_selection,
                             "jobs"
@@ -233,7 +233,7 @@ def _allocate():
                     return True
 
                 workflow_selection_filesystem_path = (
-                    workflow_data_manager
+                    workflow_plugin_data_manager
                         .read_property(
                             workflow_selection,
                             "filesystem_path"
@@ -244,7 +244,7 @@ def _allocate():
                 )
 
                 workflow_selection_is_failure_optional = (
-                    workflow_data_manager
+                    workflow_plugin_data_manager
                         .read_property(
                             workflow_selection,
                             "is_failure_optional"
@@ -252,7 +252,7 @@ def _allocate():
                 )
 
                 workflow_selection_delay = (
-                    workflow_data_manager
+                    workflow_plugin_data_manager
                         .read_property(
                             workflow_selection,
                             "delay"
@@ -274,7 +274,7 @@ def _allocate():
                         raise ValueError("")
 
                     workflow_selection_job_is_enabled = (
-                        workflow_data_manager
+                        workflow_plugin_data_manager
                             .read_property(
                                 workflow_selection_job,
                                 "is_enabled"
@@ -284,14 +284,14 @@ def _allocate():
                         continue
 
                     workflow_selection_job_platforms_included = (
-                        workflow_data_manager
+                        workflow_plugin_data_manager
                             .read_property(
                                 workflow_selection_job,
                                 "platforms_included"
                             )
                     )
                     workflow_selection_job_platforms_excluded = (
-                        workflow_data_manager
+                        workflow_plugin_data_manager
                             .read_property(
                                 workflow_selection_job,
                                 "platforms_excluded"
@@ -301,12 +301,12 @@ def _allocate():
                         workflow_selection_job_platforms_included or
                         workflow_selection_job_platforms_excluded
                     ):
-                        hardware_data_manager = (
-                            _HardwareDataManager()
+                        hardware_plugin_data_manager = (
+                            _HardwarePluginDataManager()
                                 .read_singleton()
                         )
                         current_platform (
-                            hardware_data_manager.read_platform()
+                            hardware_plugin_data_manager.read_platform()
                         )
 
                         if (
@@ -326,7 +326,7 @@ def _allocate():
                             continue
 
                     workflow_selection_job_run = (
-                        workflow_data_manager
+                        workflow_plugin_data_manager
                             .read_property(
                                 workflow_selection_job,
                                 "run"
@@ -340,14 +340,14 @@ def _allocate():
                     )
 
                     workflow_selection_job_is_failure_optional = (
-                        workflow_data_manager
+                        workflow_plugin_data_manager
                             .read_property(
                                 workflow_selection_job,
                                 "is_failure_optional"
                             )
                     )
                     workflow_selection_job_delay = (
-                        workflow_data_manager
+                        workflow_plugin_data_manager
                             .read_property(
                                 workflow_selection_job,
                                 "delay"
@@ -373,21 +373,21 @@ def _allocate():
                         callable(workflow_selection_job_run)
                     ):
                         workflow_selection_job_run_arguments = (
-                            workflow_data_manager
+                            workflow_plugin_data_manager
                                 .read_property(
                                     workflow_selection_job,
                                     "arguments"
                                 )
                         )
                         workflow_selection_job_run_arguments_args = (
-                            workflow_data_manager
+                            workflow_plugin_data_manager
                                 .read_property(
                                     workflow_selection_job_run_arguments,
                                     "args"
                                 )
                         )
                         workflow_selection_job_run_arguments_kwargs = (
-                            workflow_data_manager
+                            workflow_plugin_data_manager
                                 .read_property(
                                     workflow_selection_job_run_arguments,
                                     "kwargs"
@@ -423,42 +423,42 @@ def _allocate():
                                 .read_singleton()
                         )
                         workflow_selection_job_process_type = (
-                            workflow_data_manager
+                            workflow_plugin_data_manager
                                 .read_property(
                                     workflow_selection_job,
                                     "process_type"
                                 )
                         )
                         workflow_selection_job_encoding_type = (
-                            workflow_data_manager
+                            workflow_plugin_data_manager
                                 .read_property(
                                     workflow_selection_job,
                                     "encoding_type"
                                 )
                         )
                         workflow_selection_job_is_output_visible = (
-                            workflow_data_manager
+                            workflow_plugin_data_manager
                                 .read_property(
                                     workflow_selection_job,
                                     "is_output_visible"
                                 )
                         )
                         workflow_selection_job_is_output_capturable = (
-                            workflow_data_manager
+                            workflow_plugin_data_manager
                                 .read_property(
                                     workflow_selection_job,
                                     "is_output_capturable"
                                 )
                         )
                         workflow_selection_job_successful_return_codes = (
-                            workflow_data_manager
+                            workflow_plugin_data_manager
                                 .read_property(
                                     workflow_selection_job,
                                     "successful_return_codes"
                                 )
                         )
                         workflow_selection_job_unsuccessful_return_codes = (
-                            workflow_data_manager
+                            workflow_plugin_data_manager
                                 .read_property(
                                     workflow_selection_job,
                                     "unsuccessful_return_codes"

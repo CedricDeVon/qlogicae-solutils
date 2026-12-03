@@ -3,7 +3,7 @@ __all__ = (
 )
 
 _FilesystemTemplateManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 
 def _allocate():
@@ -19,13 +19,13 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
 
             return True

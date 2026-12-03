@@ -3,7 +3,7 @@ __all__ = (
 )
 
 _PluginDataManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _ObjectMergeManager = None
 _PythonModuleManager = None
@@ -42,21 +42,21 @@ def _allocate():
             self._plugin_items = value
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _ObjectMergeManager
                 global _PythonModuleManager
                 global _ValueCacheStorageManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
 
                 _ObjectMergeManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.object_merge_manager",
@@ -65,7 +65,7 @@ def _allocate():
                         )
                 )
                 _PythonModuleManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.python_module_manager",
@@ -74,7 +74,7 @@ def _allocate():
                         )
                 )
                 _ValueCacheStorageManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.value_cache_storage_manager",

@@ -5,44 +5,44 @@ __all__ = (
 _DotenvPluginManager = None
 
 _DotenvManager = None
-_DotenvDataManager = None
-_ExternalDependencyManager = None
+_DotenvPluginDataManager = None
+_ImportManager = None
 
 
 def _allocate():
     global _allocate
     global _DotenvPluginManager
 
-    from .base_plugin_manager import BasePluginManager
+    from .abstract_plugin_manager import AbstractPluginManager
 
-    class __DotenvPluginManager(BasePluginManager()):
+    class __DotenvPluginManager(AbstractPluginManager()):
         def __init__(self):
             super().__init__()
 
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
-            global _DotenvDataManager
+            global _ImportManager
+            global _DotenvPluginDataManager
             global _DotenvManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
-                _DotenvDataManager = (
-                    _ExternalDependencyManager()
+                _DotenvPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.dotenv_data_manager",
-                            member="DotenvDataManager",
+                            path="qlogicae_cor.v3.library.dotenv_plugin_data_manager",
+                            member="DotenvPluginDataManager",
                             is_member_callable=True,
                         )
                 )
                 _DotenvManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.dotenv_manager",
@@ -52,7 +52,7 @@ def _allocate():
                 )
 
             self.base_construct({
-                "data_manager": _DotenvDataManager
+                "data_manager": _DotenvPluginDataManager
             })
 
             return True

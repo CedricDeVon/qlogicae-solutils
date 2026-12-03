@@ -4,7 +4,7 @@ __all__ = (
 )
 
 _ValueCacheStorageManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _json = None
 
@@ -27,17 +27,17 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _json
 
-                _ExternalDependencyManager = ExternalDependencyManager()
+                _ImportManager = ImportManager()
 
                 _json = (
-                    _ExternalDependencyManager().read_singleton()
+                    _ImportManager().read_singleton()
                         .import_module(path="json")
                 )
 
@@ -384,7 +384,7 @@ def _allocate():
             )
 
             if not found:
-                return False
+                return True
 
             print(
                 _json().dumps(

@@ -4,46 +4,46 @@ __all__ = (
 
 _WorkspaceCommandPluginManager = None
 
-_WorkspaceCommandDataManager = None
-_ExternalDependencyManager = None
+_WorkspaceCommandPluginDataManager = None
+_ImportManager = None
 
 
 def _allocate():
     global _allocate
     global _WorkspaceCommandPluginManager
 
-    from qlogicae_cor.v3.library.base_plugin_manager import BasePluginManager
+    from qlogicae_cor.v3.library.abstract_plugin_manager import AbstractPluginManager
 
-    class __WorkspaceCommandPluginManager(BasePluginManager()):
+    class __WorkspaceCommandPluginManager(AbstractPluginManager()):
         def __init__(self):
             super().__init__()
 
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from qlogicae_cor.v3.library.external_dependency_manager import (
-                    ExternalDependencyManager,
+            if not _ImportManager:
+                from qlogicae_cor.v3.library.import_manager import (
+                    ImportManager,
                 )
-                global _WorkspaceCommandDataManager
+                global _WorkspaceCommandPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
-                _WorkspaceCommandDataManager = (
-                    _ExternalDependencyManager()
+                _WorkspaceCommandPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_solutils.v1.library.workspace_command_data_manager",
-                            member="WorkspaceCommandDataManager",
+                            path="qlogicae_solutils.v1.library.workspace_command_plugin_data_manager",
+                            member="WorkspaceCommandPluginDataManager",
                             is_member_callable=True,
                         )
                 )
 
             self.base_construct({
-                "data_manager": _WorkspaceCommandDataManager
+                "data_manager": _WorkspaceCommandPluginDataManager
             })
 
             return True

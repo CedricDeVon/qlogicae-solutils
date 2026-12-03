@@ -4,44 +4,44 @@ __all__ = (
 
 _FilesystemNavigationPluginManager = None
 
-_FilesystemNavigationDataManager = None
-_ExternalDependencyManager = None
+_FilesystemNavigationPluginDataManager = None
+_ImportManager = None
 
 
 def _allocate():
     global _allocate
     global _FilesystemNavigationPluginManager
 
-    from .base_plugin_manager import BasePluginManager
+    from .abstract_plugin_manager import AbstractPluginManager
 
-    class __FilesystemNavigationPluginManager(BasePluginManager()):
+    class __FilesystemNavigationPluginManager(AbstractPluginManager()):
         def __init__(self):
             super().__init__()
 
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
-            global _FilesystemNavigationDataManager
+            global _ImportManager
+            global _FilesystemNavigationPluginDataManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
-                _FilesystemNavigationDataManager = (
-                    _ExternalDependencyManager()
+                _FilesystemNavigationPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.filesystem_navigation_data_manager",
-                            member="FilesystemNavigationDataManager",
+                            path="qlogicae_cor.v3.library.filesystem_navigation_plugin_data_manager",
+                            member="FilesystemNavigationPluginDataManager",
                             is_member_callable=True,
                         )
                 )
 
             self.base_construct({
-                "data_manager": _FilesystemNavigationDataManager
+                "data_manager": _FilesystemNavigationPluginDataManager
             })
 
             return True

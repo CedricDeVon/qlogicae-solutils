@@ -2,12 +2,12 @@ __all__ = (
     "WorkflowCommandManager",
 )
 
-_ExternalDependencyManager = None
+_ImportManager = None
 _WorkflowCommandManager = None
 
 _KwargsManager = None
 _WorkflowManager = None
-_WorkflowDataManager = None
+_WorkflowPluginDataManager = None
 
 
 def _allocate():
@@ -24,22 +24,22 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from qlogicae_cor.v3.library.external_dependency_manager import (
-                    ExternalDependencyManager,
+            if not _ImportManager:
+                from qlogicae_cor.v3.library.import_manager import (
+                    ImportManager,
                 )
 
                 global _KwargsManager
                 global _WorkflowManager
-                global _WorkflowDataManager
+                global _WorkflowPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
                 _WorkflowManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.workflow_manager",
@@ -47,17 +47,17 @@ def _allocate():
                             is_member_callable=True,
                         )
                 )
-                _WorkflowDataManager = (
-                    _ExternalDependencyManager()
+                _WorkflowPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.workflow_data_manager",
-                            member="WorkflowDataManager",
+                            path="qlogicae_cor.v3.library.workflow_plugin_data_manager",
+                            member="WorkflowPluginDataManager",
                             is_member_callable=True,
                         )
                 )
                 _KwargsManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.kwargs_manager",
@@ -75,13 +75,13 @@ def _allocate():
             if not isinstance(arguments, (dict, object)) or not arguments:
                 raise TypeError("")
 
-            workflow_data_manager = (
-                _WorkflowDataManager()
+            workflow_plugin_data_manager = (
+                _WorkflowPluginDataManager()
                     .read_singleton()
             )
 
             selections = (
-                workflow_data_manager
+                workflow_plugin_data_manager
                     .read_selection()
             )
             if not selections:

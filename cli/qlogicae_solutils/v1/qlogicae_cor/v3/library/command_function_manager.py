@@ -3,9 +3,9 @@ __all__ = (
 )
 
 _CommandFunctionManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
-_CommandDataManager = None
+_CommandPluginDataManager = None
 
 
 def _allocate():
@@ -19,21 +19,21 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
-            global _CommandDataManager
+            global _ImportManager
+            global _CommandPluginDataManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
-                _CommandDataManager = (
-                    _ExternalDependencyManager()
+                _CommandPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.command_data_manager",
-                            member="CommandDataManager",
+                            path="qlogicae_cor.v3.library.command_plugin_data_manager",
+                            member="CommandPluginDataManager",
                             is_member_callable=True,
                         )
                 )
@@ -44,13 +44,13 @@ def _allocate():
             if not isinstance(target, (str)) or not target:
                 raise TypeError("")
 
-            command_data_manager = (
-                _CommandDataManager()
+            command_plugin_data_manager = (
+                _CommandPluginDataManager()
                     .read_singleton()
             )
 
             collection = (
-                command_data_manager
+                command_plugin_data_manager
                     .read_one_data(
                         ("functions",)
                     )
@@ -61,13 +61,13 @@ def _allocate():
             )
 
         def read_all_functions(self):
-            command_data_manager = (
-                _CommandDataManager()
+            command_plugin_data_manager = (
+                _CommandPluginDataManager()
                     .read_singleton()
             )
 
             return (
-                command_data_manager
+                command_plugin_data_manager
                     .read_one_data(
                         ("functions",)
                     )
@@ -77,13 +77,13 @@ def _allocate():
             if not isinstance(target, (str)) or not target:
                 raise TypeError("")
 
-            command_data_manager = (
-                _CommandDataManager()
+            command_plugin_data_manager = (
+                _CommandPluginDataManager()
                     .read_singleton()
             )
 
             command = (
-                command_data_manager
+                command_plugin_data_manager
                     .read_one_data(
                         ("functions", target,)
                     )
@@ -100,12 +100,12 @@ def _allocate():
             if not callable(callable) or not callable:
                 raise TypeError("")
 
-            command_data_manager = (
-                _CommandDataManager()
+            command_plugin_data_manager = (
+                _CommandPluginDataManager()
                     .read_singleton()
             )
 
-            command_data_manager.write_one_data(
+            command_plugin_data_manager.write_one_data(
                 ("functions", target),
                 target
             )
@@ -116,12 +116,12 @@ def _allocate():
             if not isinstance(target, (str)) or not target:
                 raise TypeError("")
 
-            command_data_manager = (
-                _CommandDataManager()
+            command_plugin_data_manager = (
+                _CommandPluginDataManager()
                     .read_singleton()
             )
 
-            command_data_manager.remove_one_data(
+            command_plugin_data_manager.remove_one_data(
                 ("functions", target),
             )
 
@@ -137,13 +137,13 @@ def _allocate():
             if not isinstance(kwargs, (dict)):
                 raise TypeError("")
 
-            command_data_manager = (
-                _CommandDataManager()
+            command_plugin_data_manager = (
+                _CommandPluginDataManager()
                     .read_singleton()
             )
 
             command = (
-                command_data_manager
+                command_plugin_data_manager
                     .read_one_data(
                         ("functions", target,)
                     )
@@ -162,12 +162,12 @@ def _allocate():
             return result
 
         def setup_functions(self):
-            command_data_manager = (
-                _CommandDataManager()
+            command_plugin_data_manager = (
+                _CommandPluginDataManager()
                     .read_singleton()
             )
             commands = (
-                command_data_manager.read_one_data(
+                command_plugin_data_manager.read_one_data(
                     ("parser_options", "commands",)
                 )
             )
@@ -205,7 +205,7 @@ def _allocate():
                         for subcommand in reversed(subcommands)
                     )
 
-            command_data_manager.write_one_data(
+            command_plugin_data_manager.write_one_data(
                 ("functions", ),
                 result
             )

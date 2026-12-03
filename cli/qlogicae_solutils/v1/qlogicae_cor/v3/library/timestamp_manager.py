@@ -3,7 +3,7 @@ __all__ = (
 )
 
 _TimestampManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _time = None
 _datetime = None
@@ -11,8 +11,8 @@ _TimeUnit = None
 _Timestamp = None
 _TimeZoneEnumManager = None
 _EnumConversionValue = None
-_TimeZoneDataManager = None
-_TimestampDataManager = None
+_TimeZonePluginDataManager = None
+_TimestampPluginDataManager = None
 
 def _allocate():
     global _allocate
@@ -27,10 +27,10 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _time
                 global _datetime
@@ -38,60 +38,60 @@ def _allocate():
                 global _Timestamp
                 global _TimeZoneEnumManager
                 global _EnumConversionValue
-                global _TimeZoneDataManager
-                global _TimestampDataManager
+                global _TimeZonePluginDataManager
+                global _TimestampPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
 
                 _time = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="time"
                     )
                 )
                 _datetime = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="datetime",
                     )
                 )
                 _TimeUnit = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.time_unit",
                         member="TimeUnit",
                         is_member_callable=True,
                     )
                 )
                 _TimeZoneEnumManager = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.time_zone_enum_manager",
                         member="TimeZoneEnumManager",
                         is_member_callable=True,
                     )
                 )
                 _EnumConversionValue = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.enum_conversion_value",
                         member="EnumConversionValue",
                         is_member_callable=True,
                     )
                 )
-                _TimeZoneDataManager = (
-                    _ExternalDependencyManager().read_singleton().import_module(
-                        path="qlogicae_cor.v3.library.time_zone_data_manager",
-                        member="TimeZoneDataManager",
+                _TimeZonePluginDataManager = (
+                    _ImportManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.time_zone_plugin_data_manager",
+                        member="TimeZonePluginDataManager",
                         is_member_callable=True,
                     )
                 )
-                _TimestampDataManager = (
-                    _ExternalDependencyManager().read_singleton().import_module(
-                        path="qlogicae_cor.v3.library.timestamp_data_manager",
-                        member="TimestampDataManager",
+                _TimestampPluginDataManager = (
+                    _ImportManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.timestamp_plugin_data_manager",
+                        member="TimestampPluginDataManager",
                         is_member_callable=True,
                     )
                 )
                 _Timestamp = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.timestamp",
                         member="Timestamp",
                         is_member_callable=True,
@@ -121,7 +121,7 @@ def _allocate():
             timestamp_nanoseconds = _time().time_ns()
 
             time_zone_type_string = (
-                _TimeZoneDataManager()
+                _TimeZonePluginDataManager()
                     .read_singleton()
                     .read_selected_time_zone_type()
             )
@@ -140,7 +140,7 @@ def _allocate():
             )
 
             timestamp_data_manager = (
-                _TimestampDataManager()
+                _TimestampPluginDataManager()
                     .read_singleton()
             )
 

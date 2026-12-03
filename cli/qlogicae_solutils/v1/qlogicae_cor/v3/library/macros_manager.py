@@ -6,9 +6,9 @@ _re = None
 _pathlib = None
 _MacrosManager = None
 _collections_abc = None
-_MacrosDataManager = None
-_TextEncodingDataManager = None
-_ExternalDependencyManager = None
+_MacrosPluginDataManager = None
+_TextEncodingPluginDataManager = None
+_ImportManager = None
 
 
 def _allocate():
@@ -24,47 +24,47 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _re
                 global _pathlib
                 global _collections_abc
-                global _MacrosDataManager
-                global _TextEncodingDataManager
+                global _MacrosPluginDataManager
+                global _TextEncodingPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
 
                 _re = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="re"
                     )
                 )
                 _pathlib = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="pathlib"
                     )
                 )
                 _collections_abc = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="collections.abc"
                     )
                 )
-                _MacrosDataManager = (
-                    _ExternalDependencyManager().read_singleton().import_module(
-                        path="qlogicae_cor.v3.library.macros_data_manager",
-                        member="MacrosDataManager",
+                _MacrosPluginDataManager = (
+                    _ImportManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.macros_plugin_data_manager",
+                        member="MacrosPluginDataManager",
                         is_member_callable=True
                     )
                 )
-                _TextEncodingDataManager = (
-                    _ExternalDependencyManager().read_singleton().import_module(
-                        path="qlogicae_cor.v3.library.text_encoding_data_manager",
-                        member="TextEncodingDataManager",
+                _TextEncodingPluginDataManager = (
+                    _ImportManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.text_encoding_plugin_data_manager",
+                        member="TextEncodingPluginDataManager",
                         is_member_callable=True
                     )
                 )
@@ -78,17 +78,17 @@ def _allocate():
             return value
 
         def resolve_many(self, values):
-            macros_data_manager = (
-                _MacrosDataManager()
+            macros_plugin_data_manager = (
+                _MacrosPluginDataManager()
                     .read_singleton()
             )
 
             selected_identifier_pattern = (
-                macros_data_manager
+                macros_plugin_data_manager
                     .read_selected_identifier_pattern()
             )
             selected_macros_pattern = (
-                macros_data_manager
+                macros_plugin_data_manager
                     .read_selected_macros_pattern()
             )
 
@@ -203,12 +203,12 @@ def _allocate():
             frames = [
                 (key, False),
             ]
-            macros_data_manager = (
-                _MacrosDataManager()
+            macros_plugin_data_manager = (
+                _MacrosPluginDataManager()
                     .read_singleton()
             )
             selected_macros_pattern = (
-                macros_data_manager
+                macros_plugin_data_manager
                     .read_selected_macros_pattern()
             )
 
@@ -290,12 +290,12 @@ def _allocate():
 
         def parse_one(self, value, resolved):
             if isinstance(value, str):
-                macros_data_manager = (
-                    _MacrosDataManager()
+                macros_plugin_data_manager = (
+                    _MacrosPluginDataManager()
                         .read_singleton()
                 )
                 selected_macros_pattern = (
-                    macros_data_manager
+                    macros_plugin_data_manager
                         .read_selected_macros_pattern()
                 )
 
@@ -361,8 +361,8 @@ def _allocate():
         ):
             root = _pathlib().Path(filesystem_path)
 
-            text_encoding_data_manager = (
-                _TextEncodingDataManager()
+            text_encoding_plugin_data_manager = (
+                _TextEncodingPluginDataManager()
                     .read_singleton()
             )
 
@@ -377,7 +377,7 @@ def _allocate():
                     try:
                         file_data = current_path.read_text(
                             encoding=(
-                                text_encoding_data_manager
+                                text_encoding_plugin_data_manager
                                     .read_selected_encoding_type()()
                             ),
                         )
@@ -396,7 +396,7 @@ def _allocate():
                             current_path.write_text(
                                 parsed_file_data,
                                 encoding=(
-                                    text_encoding_data_manager
+                                    text_encoding_plugin_data_manager
                                         .read_selected_encoding_type()()
                                 ),
                             )

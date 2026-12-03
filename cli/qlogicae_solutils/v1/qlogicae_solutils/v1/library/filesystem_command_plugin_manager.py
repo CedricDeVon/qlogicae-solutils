@@ -4,46 +4,46 @@ __all__ = (
 
 _FilesystemCommandPluginManager = None
 
-_FilesystemCommandDataManager = None
-_ExternalDependencyManager = None
+_FilesystemCommandPluginDataManager = None
+_ImportManager = None
 
 
 def _allocate():
     global _allocate
     global _FilesystemCommandPluginManager
 
-    from qlogicae_cor.v3.library.base_plugin_manager import BasePluginManager
+    from qlogicae_cor.v3.library.abstract_plugin_manager import AbstractPluginManager
 
-    class __FilesystemCommandPluginManager(BasePluginManager()):
+    class __FilesystemCommandPluginManager(AbstractPluginManager()):
         def __init__(self):
             super().__init__()
 
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from qlogicae_cor.v3.library.external_dependency_manager import (
-                    ExternalDependencyManager,
+            if not _ImportManager:
+                from qlogicae_cor.v3.library.import_manager import (
+                    ImportManager,
                 )
-                global _FilesystemCommandDataManager
+                global _FilesystemCommandPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
-                _FilesystemCommandDataManager = (
-                    _ExternalDependencyManager()
+                _FilesystemCommandPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_solutils.v1.library.filesystem_command_data_manager",
-                            member="FilesystemCommandDataManager",
+                            path="qlogicae_solutils.v1.library.filesystem_command_plugin_data_manager",
+                            member="FilesystemCommandPluginDataManager",
                             is_member_callable=True,
                         )
                 )
 
             self.base_construct({
-                "data_manager": _FilesystemCommandDataManager
+                "data_manager": _FilesystemCommandPluginDataManager
             })
 
             return True

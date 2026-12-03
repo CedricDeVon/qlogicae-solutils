@@ -2,8 +2,8 @@ __all__ = (
     "FileIoManager",
 )
 
-_TextEncodingDataManager = None
-_ExternalDependencyManager = None
+_TextEncodingPluginDataManager = None
+_ImportManager = None
 
 _pathlib = None
 _FileIoManager = None
@@ -22,26 +22,26 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _pathlib
-                global _TextEncodingDataManager
+                global _TextEncodingPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
                 _pathlib = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="pathlib",
                     )
                 )
-                _TextEncodingDataManager = (
-                    _ExternalDependencyManager().read_singleton().import_module(
-                        path="qlogicae_cor.v3.library.text_encoding_data_manager",
-                        member="TextEncodingDataManager",
+                _TextEncodingPluginDataManager = (
+                    _ImportManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.text_encoding_plugin_data_manager",
+                        member="TextEncodingPluginDataManager",
                         is_member_callable=True,
                     )
                 )
@@ -53,7 +53,7 @@ def _allocate():
 
             if not encoding:
                 encoding = (
-                    _TextEncodingDataManager()
+                    _TextEncodingPluginDataManager()
                         .read_singleton()
                         .read_selected_encoding_type()
                 )
@@ -74,7 +74,7 @@ def _allocate():
 
             if not encoding:
                 encoding = (
-                    _TextEncodingDataManager()
+                    _TextEncodingPluginDataManager()
                         .read_singleton()
                         .read_selected_encoding_type()
                 )

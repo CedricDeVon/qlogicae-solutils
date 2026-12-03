@@ -3,7 +3,7 @@ __all__ = (
 )
 
 _AsynchronousManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _asyncio = None
 _threading = None
@@ -46,43 +46,43 @@ def _allocate():
             return self._process_executor
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .external_dependency_manager import ImportManager
 
                 global _asyncio
                 global _threading
                 global _functools
                 global _concurrent_futures
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
 
                 _asyncio = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="asyncio",
                         )
                 )
                 _threading = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="threading",
                         )
                 )
                 _functools = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="functools",
                         )
                 )
                 _concurrent_futures = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="concurrent.futures",

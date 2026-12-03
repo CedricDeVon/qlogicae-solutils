@@ -3,7 +3,7 @@ __all__ = (
 )
 
 _ScriptProcessDelayManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _time = None
 
@@ -21,18 +21,18 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
                 global _time
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
                 _time = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="time",
                     )
                 )

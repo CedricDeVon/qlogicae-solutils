@@ -3,46 +3,46 @@ __all__ = (
 )
 
 _FilesystemMetadataPluginManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
-_FilesystemMetadataDataManager = None
+_FilesystemMetadataPluginDataManager = None
 
 
 def _allocate():
     global _allocate
     global _FilesystemMetadataPluginManager
 
-    from .base_plugin_manager import BasePluginManager
+    from .abstract_plugin_manager import AbstractPluginManager
 
-    class __FilesystemMetadataPluginManager(BasePluginManager()):
+    class __FilesystemMetadataPluginManager(AbstractPluginManager()):
         def __init__(self):
             super().__init__()
 
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
-                global _FilesystemMetadataDataManager
+                global _FilesystemMetadataPluginDataManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager()
                 )
-                _FilesystemMetadataDataManager = (
-                    _ExternalDependencyManager()
+                _FilesystemMetadataPluginDataManager = (
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.filesystem_metadata_data_manager",
-                            member="FilesystemMetadataDataManager",
+                            path="qlogicae_cor.v3.library.filesystem_metadata_plugin_data_manager",
+                            member="FilesystemMetadataPluginDataManager",
                             is_member_callable=True,
                         )
                 )
 
             self.base_construct({
-                "data_manager": _FilesystemMetadataDataManager
+                "data_manager": _FilesystemMetadataPluginDataManager
             })
 
             return True
