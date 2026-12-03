@@ -260,8 +260,7 @@ def _allocate():
             target_filesystem_paths,
             target_regex_patterns,
         ):
-            if not target_filesystem_paths:
-                raise ValueError("")
+            self.throw_if_empty(target_filesystem_paths)
 
             if isinstance(target_filesystem_paths, str):
                 target_filesystem_paths = (target_filesystem_paths,)
@@ -314,8 +313,7 @@ def _allocate():
             target_filesystem_paths,
             target_regex_patterns,
         ):
-            if not target_filesystem_paths:
-                raise ValueError("")
+            self.throw_if_empty(target_filesystem_paths)
 
             if isinstance(target_filesystem_paths, str):
                 target_filesystem_paths = (target_filesystem_paths,)

@@ -26,7 +26,7 @@ def _allocate():
         def __init__(self):
             self.construct()
 
-        def construct(self):
+        def construct(self):            
             global _ImportManager
 
             if not _ImportManager:

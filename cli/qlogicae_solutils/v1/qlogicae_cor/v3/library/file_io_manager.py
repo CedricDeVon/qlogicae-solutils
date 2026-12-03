@@ -49,6 +49,8 @@ def _allocate():
             return True
 
         def read_file(self, file_path, encoding=None):
+            self.throw_if_invalid_instance(file_path, (str, _pathlib().Path))
+
             path = _pathlib().Path(file_path)
 
             if not encoding:
@@ -65,6 +67,8 @@ def _allocate():
                 return file.read() or ""
 
         def write_file(self, file_path, data, encoding=None):
+            self.throw_if_invalid_instance(file_path, (str, _pathlib().Path))
+            
             path = _pathlib().Path(file_path)
 
             path.parent.mkdir(

@@ -107,8 +107,8 @@ def _allocate():
             "file_reference": __file__
         })
         def run_workspace_show_templates_command(self, arguments):
-            if not isinstance(arguments, (dict, object)) or not arguments:
-                raise TypeError("")
+            self.throw_if_invalid_instance(arguments, (dict, object))
+            self.throw_if_undefined(arguments)
 
             for key, _value in self._template_targets.items():
                 if not key:
@@ -122,8 +122,8 @@ def _allocate():
             "file_reference": __file__
         })
         def run_workspace_setup_template_command(self, arguments):
-            if not isinstance(arguments, (dict, object)) or not arguments:
-                raise TypeError("")
+            self.throw_if_invalid_instance(arguments, (dict, object))
+            self.throw_if_undefined(arguments)
 
             result = True
             targets = (

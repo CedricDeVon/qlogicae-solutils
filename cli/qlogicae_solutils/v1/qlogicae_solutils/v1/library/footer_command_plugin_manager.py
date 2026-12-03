@@ -58,3 +58,5 @@ def FooterCommandPluginManager():
         _allocate()
 
     return _FooterCommandPluginManager
+
+

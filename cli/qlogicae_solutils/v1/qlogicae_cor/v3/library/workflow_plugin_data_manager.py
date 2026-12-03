@@ -66,13 +66,18 @@ def _allocate():
             )
 
         def read_selection(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("selection",),
                 ) or {}
             )
+            self.throw_if_invalid_instance(value, (dict))
+
+            return value
 
         def write_selection(self, value):
+            self.throw_if_invalid_instance(value, (dict))
+
             return (
                 self.write_one_data(
                     ("selection",),
@@ -81,11 +86,8 @@ def _allocate():
             )
 
         def read_property(self, data, property_name):
-            if not isinstance(data, (dict)):
-                raise ValueError("")
-
-            if not isinstance(property_name, (str)):
-                raise ValueError("")
+            self.throw_if_invalid_instance(data, (dict))
+            self.throw_if_invalid_instance(property_name, (str))
 
             match property_name:
                 case "workflow":

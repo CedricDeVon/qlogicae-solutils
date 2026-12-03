@@ -74,12 +74,14 @@ def _allocate():
                     except Exception as exception:
                         if (
                             internal_package_configuration_manager
-                                .read_is_application_entry_method_try_catch_throw_enabled()
+                                .read_is_try_catch_throw_enabled()
                         ):
                             raise exception
 
                         else:
-                            print(exception)
+                            internal_package_configuration_manager.display_on_throw_output(
+                                exception
+                            )
 
                         return 1
                     

@@ -47,3 +47,6 @@ def FooterCommandPluginDataManager():
         _allocate()
 
     return _FooterCommandPluginDataManager
+
+
+

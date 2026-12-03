@@ -20,9 +20,6 @@ def _allocate():
         def __init__(self):
             self.construct()
 
-        @DecoratorManager().read_singleton().application_entry_wrapper({
-            "file_reference": __file__
-        })
         def construct(self):
             global _ImportManager
 

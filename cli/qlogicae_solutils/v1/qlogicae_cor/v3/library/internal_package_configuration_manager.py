@@ -2,6 +2,7 @@ __all__ = (
     "InternalPackageConfigurationManager",
 )
 
+_json = None
 _pathlib = None
 _InternalPackageConfigurationManager = None
 
@@ -13,7 +14,8 @@ def _allocate():
 
     class __InternalPackageConfigurationManager(AbstractManager()):
         __slots__ = (
-            "_properties",
+            "_data",
+            "_valid_throw_output_types",
             "_target_filesystem_path",
         )
 
@@ -26,35 +28,42 @@ def _allocate():
             global _pathlib
 
             self._target_filesystem_path = ""
-            self._properties = {}
+            self._data = {}
 
-            if not _pathlib:
-                global _json
+            if _pathlib:
+                return True
 
-                import json
-                import pathlib
+            global _json
 
-                _json = (
-                    json
-                )
-                _pathlib = (
-                    pathlib
-                )
+            import json
+            import pathlib
 
-                self._target_filesystem_path = (
-                    _pathlib.Path(__file__).parent.parent /
-                    "configuration" /
-                    "root.json"
-                )
-                self._properties = (
-                    self.read_file_data()
-                )
+            _json = (
+                json
+            )
+            _pathlib = (
+                pathlib
+            )
 
+            self._valid_throw_output_types = {
+                "exception",
+                "simplified",
+            }
+            self._target_filesystem_path = (
+                _pathlib.Path(__file__).parent.parent /
+                "configuration" /
+                "root.json"
+            )
+            self._data = (
+                self.read_file_data()
+            )
+            
             return True
 
         def read_file_data(self):
-            if not isinstance(self._target_filesystem_path, (str, _pathlib.Path)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(
+                self._target_filesystem_path, (str, _pathlib.Path)
+            )
 
             data = {}
             with self._target_filesystem_path.open(
@@ -68,11 +77,10 @@ def _allocate():
             return data
 
         def write_file_data(self, data):
-            if not isinstance(self._target_filesystem_path, (str, _pathlib.Path)):
-                raise TypeError("")
-
-            if not isinstance(data, (dict)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(
+                self._target_filesystem_path, (str, _pathlib.Path)
+            )
+            self.throw_if_invalid_instance(data, (dict))
 
             with self._target_filesystem_path.open(
                     mode="w",
@@ -89,11 +97,10 @@ def _allocate():
             return True
 
         def write_file_data_property(self, key, value):
-            if not isinstance(self._target_filesystem_path, (str, _pathlib.Path)):
-                raise TypeError("")
-
-            if not isinstance(key, (str)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(
+                self._target_filesystem_path, (str, _pathlib.Path)
+            )
+            self.throw_if_invalid_instance(key, (str))
 
             data = (
                 self.read_file_data()
@@ -107,50 +114,117 @@ def _allocate():
             return True
 
         @property
-        def properties(self):
-            return self._properties
+        def data(self):
+            return self._data
 
-        @properties.setter
-        def properties(self, value):
-            if not isinstance(value, (dict)):
-                raise TypeError("")
+        @data.setter
+        def data(self, value):
+            self.throw_if_invalid_instance(value, (dict))
 
-            self._properties = value
+            self._data = value
 
         def read_is_import_pre_allocated(self):
-            return (
-                self._properties
-                    .get("is_import_pre_allocated", False)
+            value = (
+                self._data
+                    .get("is_import_pre_allocated")
             )
+            self.throw_if_invalid_instance(value, (bool))
+
+            return value
 
         def read_is_debug_enabled(self):
-            return (
-                self._properties
-                    .get("is_debug_enabled", False)
+            value = (
+                self._data
+                    .get("is_debug_enabled")
             )
+            self.throw_if_invalid_instance(value, (bool))
+
+            return value
 
         def read_is_debug_console_log_enabled(self):
-            return (
-                self._properties
-                    .get("is_debug_enabled", False) or
-                self._properties
-                    .get("is_debug_console_log_enabled", False)
+            value = (
+                self._data
+                    .get("is_debug_enabled") or
+                self._data
+                    .get("is_debug_console_log_enabled")
             )
+            self.throw_if_invalid_instance(value, (bool))
+
+            return value
 
         def read_is_debug_file_log_enabled(self):
-            return (
-                self._properties
-                    .get("is_debug_enabled", False) or
-                self._properties
-                    .get("is_debug_file_log_enabled", False)
+            value = (
+                self._data
+                    .get("is_debug_enabled") or
+                self._data
+                    .get("is_debug_file_log_enabled")
+            )
+            self.throw_if_invalid_instance(value, (bool))
+
+            return value
+
+        def read_is_try_catch_wrap_enabled(self):
+            value = (
+                self._data
+                    .get("is_try_catch_wrap_enabled")
+            )
+            self.throw_if_invalid_instance(value, (bool))
+
+            return value
+
+        def read_is_try_catch_throw_enabled(self):
+            value = (
+                self._data
+                    .get("is_try_catch_throw_enabled")
+            )
+            self.throw_if_invalid_instance(value, (bool))
+
+            return value
+
+        def read_try_catch_on_throw_output_type(self):
+            value = (
+                self._data
+                    .get("try_catch_on_throw_output_type", "exception")                    
+            )
+            self.throw_if_not_item(
+                value,
+                self._valid_throw_output_types
+            )            
+
+            return value
+
+        def display_on_throw_output(self, exception_object):
+            self.throw_if_invalid_instance(
+                exception_object, (Exception)
             )
 
-        def read_is_application_entry_method_try_catch_throw_enabled(self):
-            return (
-                self._properties
-                    .get("is_application_entry_method_try_catch_throw_enabled", True)
+            value = (
+                self.read_try_catch_on_throw_output_type()
             )
 
+            match value:
+                case "exception":
+                    print(exception_object)
+                    return True
+
+                case "simplified":
+                    print(
+                        f"Something went wrong. "
+                        "To enabled full troubleshooting capabilities, "
+                        "please inspect "
+                        f"'{self._target_filesystem_path}', "
+                        f"and set 'is_debug_enabled' to 'true'. "
+                        f"Re-execute the previous failed command."
+                    )
+                    return True
+
+                case _:
+                    raise AttributeError(
+                        "'try_catch_on_throw_output_type' "
+                        f"property must either be: {self._valid_throw_output_types}"
+                    )
+
+            return True            
 
     _InternalPackageConfigurationManager = __InternalPackageConfigurationManager
     _allocate = lambda: None

@@ -60,8 +60,8 @@ def _allocate():
             "file_reference": __file__
         })
         def run_database_view_value_cache_command(self, arguments):
-            if not isinstance(arguments, (dict, object)) or not arguments:
-                raise TypeError("")
+            self.throw_if_invalid_instance(arguments, (dict, object))
+            self.throw_if_undefined(arguments)
 
             kwargs_manager = (
                 _KwargsManager()

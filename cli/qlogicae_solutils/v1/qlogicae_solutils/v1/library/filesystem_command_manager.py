@@ -99,8 +99,8 @@ def _allocate():
             "file_reference": __file__
         })
         def run_filesystem_create_folders_command(self, arguments):
-            if not isinstance(arguments, (dict, object)) or not arguments:
-                raise TypeError("")
+            self.throw_if_invalid_instance(arguments, (dict, object))
+            self.throw_if_undefined(arguments)
 
             kwargs_manager = (
                 _KwargsManager()
@@ -131,8 +131,8 @@ def _allocate():
             "file_reference": __file__
         })
         def run_filesystem_create_files_command(self, arguments):
-            if not isinstance(arguments, (dict, object)) or not arguments:
-                raise TypeError("")
+            self.throw_if_invalid_instance(arguments, (dict, object))
+            self.throw_if_undefined(arguments)
 
             kwargs_manager = (
                 _KwargsManager()
@@ -167,8 +167,8 @@ def _allocate():
             "file_reference": __file__
         })
         def run_filesystem_remove_command(self, arguments):
-            if not isinstance(arguments, (dict, object)) or not arguments:
-                raise TypeError("")
+            self.throw_if_invalid_instance(arguments, (dict, object))
+            self.throw_if_undefined(arguments)
 
             kwargs_manager = (
                 _KwargsManager()
@@ -204,8 +204,8 @@ def _allocate():
             "file_reference": __file__
         })
         def run_filesystem_move_command(self, arguments):
-            if not isinstance(arguments, (dict, object)) or not arguments:
-                raise TypeError("")
+            self.throw_if_invalid_instance(arguments, (dict, object))
+            self.throw_if_undefined(arguments)
 
             kwargs_manager = (
                 _KwargsManager()
@@ -240,8 +240,8 @@ def _allocate():
             "file_reference": __file__
         })
         def run_filesystem_copy_command(self, arguments):
-            if not isinstance(arguments, (dict, object)) or not arguments:
-                raise TypeError("")
+            self.throw_if_invalid_instance(arguments, (dict, object))
+            self.throw_if_undefined(arguments)
 
             kwargs_manager = (
                 _KwargsManager()
@@ -276,8 +276,8 @@ def _allocate():
             "file_reference": __file__
         })
         def run_filesystem_compress_command(self, arguments):
-            if not isinstance(arguments, (dict, object)) or not arguments:
-                raise TypeError("")
+            self.throw_if_invalid_instance(arguments, (dict, object))
+            self.throw_if_undefined(arguments)
 
             kwargs_manager = (
                 _KwargsManager()
@@ -319,8 +319,8 @@ def _allocate():
             "file_reference": __file__
         })
         def run_filesystem_extract_command(self, arguments):
-            if not isinstance(arguments, (dict, object)) or not arguments:
-                raise TypeError("")
+            self.throw_if_invalid_instance(arguments, (dict, object))
+            self.throw_if_undefined(arguments)
 
             kwargs_manager = (
                 _KwargsManager()

@@ -31,8 +31,7 @@ def _allocate():
 
         @main_root_key_path.setter
         def main_root_key_path(self, value):
-            if not isinstance(value, (tuple, list)):
-                raise ValueError("")
+            self.throw_if_invalid_instance(value, (tuple, list))
 
             self._main_root_key_path = value
 
@@ -42,8 +41,7 @@ def _allocate():
 
         @sub_root_key_path.setter
         def sub_root_key_path(self, value):
-            if not isinstance(value, (tuple, list)):
-                raise ValueError("")
+            self.throw_if_invalid_instance(value, (tuple, list))
 
             self._sub_root_key_path = value
 
@@ -53,8 +51,7 @@ def _allocate():
             )
 
         def base_construct(self, kwargs):
-            if not isinstance(kwargs, (dict)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(kwargs, (dict))
 
             global _ImportManager
 
@@ -92,8 +89,7 @@ def _allocate():
             return True
 
         def base_setup_plugin_data(self, kwargs):
-            if not isinstance(kwargs, (dict)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(kwargs, (dict))
 
             plugin_data_manager = (
                 _PluginDataManager()
@@ -138,8 +134,7 @@ def _allocate():
             self,
             key_path,
         ):
-            if not isinstance(key_path, (tuple, list)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(key_path, (tuple, list))
 
             data = (
                 _PluginDataManager()
@@ -177,8 +172,7 @@ def _allocate():
             key_path,
             value,
         ):
-            if not isinstance(key_path, (tuple, list)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(key_path, (tuple, list))
 
             result = True
             result = (
@@ -199,8 +193,7 @@ def _allocate():
             self,
             key_path,
         ):
-            if not isinstance(key_path, (tuple, list)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(key_path, (tuple, list))
 
             result = True
             result = (

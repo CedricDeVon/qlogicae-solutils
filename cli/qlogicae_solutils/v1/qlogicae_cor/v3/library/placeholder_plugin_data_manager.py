@@ -31,41 +31,53 @@ def _allocate():
             )
 
         def read_none(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("none",),
                 ) or "None"
             )
+            self.throw_if_invalid_instance(value, (str))
+            return value
 
         def read_not_a_number(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("not_a_number",),
                 ) or "NaN"
             )
+            self.throw_if_invalid_instance(value, (str))
+            return value
 
         def read_redacted(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("redacted",),
                 ) or "REDACTED"
             )
+            self.throw_if_invalid_instance(value, (str))
+            return value
 
         def read_expunged(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("expunged",),
                 ) or "EXPUNGED"
             )
+            self.throw_if_invalid_instance(value, (str))
+            return value
 
         def read_censored(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("censored",),
                 ) or "CENSORED"
             )
+            self.throw_if_invalid_instance(value, (str))
+            return value
 
         def write_none(self, value):
+            self.throw_if_invalid_instance(value, (str))
+            
             return (
                 self.write_one_data(
                     ("none",),
@@ -74,6 +86,8 @@ def _allocate():
             )
 
         def write_not_a_number(self, value):
+            self.throw_if_invalid_instance(value, (str))
+            
             return (
                 self.write_one_data(
                     ("not_a_number",),
@@ -82,6 +96,8 @@ def _allocate():
             )
 
         def write_redacted(self, value):
+            self.throw_if_invalid_instance(value, (str))
+            
             return (
                 self.write_one_data(
                     ("redacted",),
@@ -90,6 +106,8 @@ def _allocate():
             )
 
         def write_expunged(self, value):
+            self.throw_if_invalid_instance(value, (str))
+            
             return (
                 self.write_one_data(
                     ("expunged",),
@@ -98,6 +116,8 @@ def _allocate():
             )
 
         def write_censored(self, value):
+            self.throw_if_invalid_instance(value, (str))
+            
             return (
                 self.write_one_data(
                     ("censored",),

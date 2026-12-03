@@ -29,13 +29,18 @@ def _allocate():
             )
 
         def read_selected_encoding_type(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("options", "selected_encoding_type",)
                 ) or "utf-8"
             )
+            self.throw_if_invalid_instance(value, (str))
+
+            return value
 
         def write_selected_encoding_type(self, value):
+            self.throw_if_invalid_instance(value, (str))
+            
             return (
                 self.write_one_data(
                     ("options", "selected_encoding_type",),

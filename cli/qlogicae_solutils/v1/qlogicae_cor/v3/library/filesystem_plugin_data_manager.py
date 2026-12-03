@@ -68,7 +68,7 @@ def _allocate():
             )
 
         def read_default_remove_excluded_filesystem_paths(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("options", "default_remove_excluded_filesystem_paths",),
                 ) or (
@@ -76,6 +76,9 @@ def _allocate():
                         _pathlib().Path.cwd()
                 ))))
             )
+            self.throw_if_invalid_instance(value, (str, _pathlib().Path))
+
+            return value
 
 
     _FilesystemPluginDataManager = __FilesystemPluginDataManager

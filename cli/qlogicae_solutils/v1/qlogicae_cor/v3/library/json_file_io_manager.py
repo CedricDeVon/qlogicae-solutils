@@ -66,8 +66,7 @@ def _allocate():
             return True
 
         def read_file(self, file_path, encoding=None):
-            if not isinstance(file_path, (str, _pathlib().Path)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(file_path, (str, _pathlib().Path))
 
             path = _pathlib().Path(file_path)
 
@@ -95,8 +94,7 @@ def _allocate():
             return output_data
 
         def write_file(self, file_path, data, encoding=None):
-            if not isinstance(file_path, (str, _pathlib().Path)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(file_path, (str, _pathlib().Path))
 
             path = _pathlib().Path(file_path)
 
@@ -158,3 +156,15 @@ def JsonFileIoManager():
 
 
 # JsonFileIoManager()
+
+
+
+
+
+
+
+
+
+
+
+

@@ -63,16 +63,12 @@ def _allocate():
             parent_path,
             entities,
         ):
-            if not isinstance(parent_path, (str, _pathlib().Path)):
-                raise ValueError("")
-
-            if not isinstance(entities, (tuple, list)):
-                raise ValueError("")
+            self.throw_if_invalid_instance(parent_path, (str, _pathlib().Path))
+            self.throw_if_invalid_instance(entities, (tuple, list))
 
             path = _pathlib().Path(parent_path)
 
-            if not path.exists():
-                raise ValueError("")
+            self.throw_if_invalid(not path.exists(), f"path '{path}' does not exist")
 
             path.mkdir(
                 parents=True,
@@ -119,16 +115,12 @@ def _allocate():
             parent_path,
             options,
         ):
-            if not isinstance(parent_path, (str, _pathlib().Path)):
-                raise ValueError("")
-
-            if not isinstance(options, (_FolderEntityFilesystemTreeSetupOptions())):
-                raise ValueError("")
-
+            self.throw_if_invalid_instance(parent_path, (str, _pathlib().Path))
+            self.throw_if_invalid_instance(options, (_FolderEntityFilesystemTreeSetupOptions()))
+            
             path = _pathlib().Path(parent_path)
 
-            if not path.exists():
-                raise ValueError("")
+            self.throw_if_invalid(not path.exists(), f"path '{path}' does not exist")
 
             path.mkdir(
                 parents=True,

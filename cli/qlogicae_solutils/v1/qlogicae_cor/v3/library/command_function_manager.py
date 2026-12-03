@@ -40,9 +40,9 @@ def _allocate():
 
             return True
 
-        def is_function_found(self, target):
-            if not isinstance(target, (str)) or not target:
-                raise TypeError("")
+        def is_function_found(self, target):            
+            self.throw_if_invalid_instance(target, (str))
+            self.throw_if_undefined(target)
 
             command_plugin_data_manager = (
                 _CommandPluginDataManager()
@@ -74,8 +74,8 @@ def _allocate():
             )
 
         def read_one_function(self, target):
-            if not isinstance(target, (str)) or not target:
-                raise TypeError("")
+            self.throw_if_invalid_instance(target, (str))
+            self.throw_if_undefined(target)
 
             command_plugin_data_manager = (
                 _CommandPluginDataManager()
@@ -88,17 +88,14 @@ def _allocate():
                         ("functions", target,)
                     )
             )
-            if not callable(command):
-                raise TypeError("")
+            self.throw_if_invalid_callable(command)
 
             return command
 
-        def write_one_function(self, target, callable):
-            if not isinstance(target, (str)) or not target:
-                raise TypeError("")
-
-            if not callable(callable) or not callable:
-                raise TypeError("")
+        def write_one_function(self, target, callback):
+            self.throw_if_invalid_instance(target, (str))
+            self.throw_if_undefined(target)
+            self.throw_if_invalid_callable(callback)
 
             command_plugin_data_manager = (
                 _CommandPluginDataManager()
@@ -113,8 +110,8 @@ def _allocate():
             return True
 
         def remove_one_function(self, target):
-            if not isinstance(target, (str)) or not target:
-                raise TypeError("")
+            self.throw_if_invalid_instance(target, (str))
+            self.throw_if_undefined(target)
 
             command_plugin_data_manager = (
                 _CommandPluginDataManager()
@@ -128,14 +125,8 @@ def _allocate():
             return True
 
         def run_one_function(self, target, *args, **kwargs):
-            if not isinstance(target, (str)) or not target:
-                raise TypeError("")
-
-            if not isinstance(args, (tuple, list)):
-                raise TypeError("")
-
-            if not isinstance(kwargs, (dict)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(target, (str))
+            self.throw_if_undefined(target)
 
             command_plugin_data_manager = (
                 _CommandPluginDataManager()
@@ -148,8 +139,7 @@ def _allocate():
                         ("functions", target,)
                     )
             )
-            if not callable(command):
-                raise TypeError("")
+            self.throw_if_invalid_callable(command)
 
             result = True
             result = (

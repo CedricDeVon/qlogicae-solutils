@@ -58,20 +58,28 @@ def _allocate():
             )
 
         def read_selected_identifier_pattern(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("options", "selected_identifier_pattern",)
                 ) or _re().compile(r"")
             )
+            self.throw_if_invalid_instance(value, (_re()))
+
+            return value
 
         def read_selected_macros_pattern(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("options", "selected_macros_pattern",)
                 ) or _re().compile(r"")
             )
+            self.throw_if_invalid_instance(value, (_re()))
+
+            return value
 
         def write_selected_identifier_pattern(self, value):
+            self.throw_if_invalid_instance(value, (_re()))
+
             return (
                 self.write_one_data(
                     ("options", "selected_identifier_pattern",),
@@ -80,6 +88,8 @@ def _allocate():
             )
 
         def write_selected_macros_pattern(self, value):
+            self.throw_if_invalid_instance(value, (_re()))
+            
             return (
                 self.write_one_data(
                     ("options", "selected_macros_pattern",),

@@ -99,9 +99,8 @@ def _allocate():
 
             return True
 
-        def run_workflow_selections(self, kwargs):
-            if not isinstance(kwargs, (dict)):
-                raise TypeError("")
+        def run_workflow_selections(self, kwargs):        
+            self.throw_if_invalid_instance(kwargs, (dict))
 
             workflow_selections = (
                 kwargs.get(
@@ -156,14 +155,17 @@ def _allocate():
             )
 
             def run_workflow_selection(workflow_selection_target):
-                if (
-                    not isinstance(workflow_selection_target, (str))
-                    or not workflow_selection_target
-                ):
-                    raise ValueError("")
-
-                if workflow_selection_target not in root_data_workflow_selection:
-                    raise ValueError("")
+                self.throw_if_invalid_instance(
+                    workflow_selection_target,
+                    (str)
+                )
+                self.throw_if_undefined(
+                    workflow_selection_target,
+                )
+                self.throw_if_not_collection_item(
+                    workflow_selection_target,
+                    root_data_workflow_selection
+                )
 
                 workflow_selection = (
                     root_data_workflow_selection.get(
@@ -270,8 +272,9 @@ def _allocate():
 
                 workflow_result = True
                 for workflow_selection_job in workflow_selection_jobs:
-                    if (not isinstance(workflow_selection_job, (dict))):
-                        raise ValueError("")
+                    self.throw_if_invalid_instance(
+                        workflow_selection_job, (dict)
+                    )
 
                     workflow_selection_job_is_enabled = (
                         workflow_plugin_data_manager
@@ -408,8 +411,9 @@ def _allocate():
                                     None
                                 ) or None
                             )
-                            if not callable(command) or not command:
-                                raise ValueError("")
+                            self.throw_if_invalid_callable(
+                                command
+                            )
 
                             workflow_result = (
                                 command(
@@ -507,11 +511,13 @@ def _allocate():
 
             result = True
             for workflow_selection_target in workflow_selections:
-                if (
-                    not isinstance(workflow_selection_target, (str))
-                    or not workflow_selection_target
-                ):
-                    raise ValueError(f"")
+                self.throw_if_invalid_instance(
+                    workflow_selection_target,
+                    (str)
+                )
+                self.throw_if_undefined(
+                    workflow_selection_target,
+                )
 
                 result = run_workflow_selection(
                     workflow_selection_target

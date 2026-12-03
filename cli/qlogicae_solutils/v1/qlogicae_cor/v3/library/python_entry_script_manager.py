@@ -16,16 +16,24 @@ def run_script(
     global _subprocess
 
     if (
-        not script_filesystem_path or
         not isinstance(script_filesystem_path, (object))
     ):
-        raise TypeError("")
+        raise TypeError("'script_filesystem_path' must be an object")
 
     if (
-        not isinstance(executable_filesystem_path, (tuple, list)) or
+        not script_filesystem_path
+    ):
+        raise ValueError("'script_filesystem_path' must be defined")
+
+    if (
+        not isinstance(executable_filesystem_path, (tuple, list))
+    ):
+        raise TypeError("'executable_filesystem_path' must be a tuple or list")
+
+    if (
         not executable_filesystem_path
     ):
-        raise TypeError("")
+        raise ValueError("'executable_filesystem_path' must be defined")
 
     if not _sys:
         import pathlib
@@ -73,5 +81,7 @@ def run_script(
 
     except (OSError, ValueError, RuntimeError):
         return 1
+
+
 
 

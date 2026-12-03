@@ -58,3 +58,6 @@ def WorkspaceCommandPluginManager():
         _allocate()
 
     return _WorkspaceCommandPluginManager
+
+
+

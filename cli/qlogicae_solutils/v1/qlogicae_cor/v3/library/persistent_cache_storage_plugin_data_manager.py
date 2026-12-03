@@ -72,39 +72,54 @@ def _allocate():
             )
 
         def read_root_properties(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("root",),
                 ) or {}
             )
+            self.throw_if_invalid_instance(value, (dict))
+
+            return value
 
         def read_root_database_path(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("root", "database_path",),
                 ) or "data.db"
             )
+            self.throw_if_invalid_instance(value, (str))
+
+            return value
 
         def read_root_create_missing(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("root", "create_missing",),
-                ) or True
+                )
             )
+            self.throw_if_invalid_instance(value, (bool))
+
+            return value
 
         def read_root_lifespan_in_seconds(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("root", "lifespan_in_seconds",),
                 ) or 0.0
             )
+            self.throw_if_invalid_instance(value, (int, float))
+
+            return value
 
         def read_root_file_mode(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("root", "file_mode",),
                 ) or 0o600
             )
+            self.throw_if_invalid_instance(value, (int))
+
+            return value
 
         def read_root_key_encoding(self):
             text_encoding_plugin_data_manager = (
@@ -112,7 +127,7 @@ def _allocate():
                     .read_singleton()
             )
 
-            return (
+            value = (
                 self.read_one_data(
                     ("root", "key_encoding",),
                 ) or (
@@ -120,29 +135,43 @@ def _allocate():
                         .read_selected_encoding_type()
                 )
             )
+            self.throw_if_invalid_instance(value, (str))
+
+            return value
 
         def read_root_auto_remove_expired(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("root", "auto_remove_expired",),
                 ) or True
             )
+            self.throw_if_invalid_instance(value, (bool))
+
+            return value
 
         def read_root_auto_remove_invalid(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("root", "auto_remove_invalid",),
                 ) or True
             )
+            self.throw_if_invalid_instance(value, (bool))
+
+            return value
 
         def read_root_sync_on_write(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("root", "sync_on_write",),
                 ) or False
             )
+            self.throw_if_invalid_instance(value, (bool))
+
+            return value
 
         def write_root_properties(self, value):
+            self.throw_if_invalid_instance(value, (dict))
+
             return (
                 self.write_one_data(
                     ("root",),
@@ -151,6 +180,8 @@ def _allocate():
             )
 
         def write_root_database_path(self, value):
+            self.throw_if_invalid_instance(value, (str))
+
             return (
                 self.write_one_data(
                     ("root", "database_path",),
@@ -159,6 +190,8 @@ def _allocate():
             )
 
         def write_root_create_missing(self, value):
+            self.throw_if_invalid_instance(value, (bool))
+
             return (
                 self.write_one_data(
                     ("root", "create_missing",),
@@ -167,6 +200,8 @@ def _allocate():
             )
 
         def write_root_lifespan_in_seconds(self, value):
+            self.throw_if_invalid_instance(value, (float, int))
+
             return (
                 self.write_one_data(
                     ("root", "lifespan_in_seconds",),
@@ -175,6 +210,8 @@ def _allocate():
             )
 
         def write_root_file_mode(self, value):
+            self.throw_if_invalid_instance(value, (int))
+
             return (
                 self.write_one_data(
                     ("root", "file_mode",),
@@ -183,6 +220,8 @@ def _allocate():
             )
 
         def write_root_key_encoding(self, value):
+            self.throw_if_invalid_instance(value, (str))
+
             return (
                 self.write_one_data(
                     ("root", "key_encoding",),
@@ -191,6 +230,8 @@ def _allocate():
             )
 
         def write_root_auto_remove_expired(self, value):
+            self.throw_if_invalid_instance(value, (bool))
+
             return (
                 self.write_one_data(
                     ("root", "auto_remove_expired",),
@@ -199,6 +240,8 @@ def _allocate():
             )
 
         def write_root_auto_remove_invalid(self, value):
+            self.throw_if_invalid_instance(value, (bool))
+
             return (
                 self.write_one_data(
                     ("root", "auto_remove_invalid",),
@@ -207,6 +250,8 @@ def _allocate():
             )
 
         def write_root_sync_on_write(self, value):
+            self.throw_if_invalid_instance(value, (bool))
+
             return (
                 self.write_one_data(
                     ("root", "sync_on_write",),

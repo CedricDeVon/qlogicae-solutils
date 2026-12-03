@@ -32,10 +32,92 @@ def _allocate():
             )
 
         def read_options(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("options"),
                 ) or {}
+            )
+            self.throw_if_invalid_instance(
+                value, (dict)
+            )
+
+            return value
+
+
+        def read_option(self, key):
+            self.throw_if_invalid_instance(
+                key, (str)
+            )
+
+            value = (
+                self.read_one_data(
+                    ("options", key,),
+                ) or ""
+            )
+            self.throw_if_invalid_instance(
+                value, (str)
+            )
+
+            return value
+
+        def read_valid_file_extensions(self):
+            value = (
+                self.read_one_data(
+                    ("options", "valid_file_extensions",),
+                ) or {".json",}
+            )
+            self.throw_if_invalid_instance(
+                value, (dict)
+            )
+
+            return value
+
+        def read_is_ascii_format_enabled(self):
+            value = (
+                self.read_one_data(
+                    ("options", "is_ascii_format_enabled",),
+                ) or False
+            )
+            self.throw_if_invalid_instance(
+                value, (bool)
+            )
+
+            return value
+
+        def read_indent_count(self):
+            value = (
+                self.read_one_data(
+                    ("options", "indent_count",),
+                ) or 4
+            )
+            self.throw_if_invalid_instance(
+                value, (int)
+            )
+
+            return value
+
+        def read_is_key_sortable(self):
+            value = (
+                self.read_one_data(
+                    ("options", "is_key_sortable",),
+                ) or False
+            )
+            self.throw_if_invalid_instance(
+                value, (bool)
+            )
+
+            return value
+
+        def write_option(self, key, value):
+            self.throw_if_invalid_instance(
+                key, (str)
+            )
+            
+            return (
+                self.write_one_data(
+                    ("options", key,),
+                    value
+                )
             )
 
         def write_options(self, value):
@@ -44,49 +126,6 @@ def _allocate():
                     ("options",),
                     value
                 )
-            )
-
-        def read_option(self, key):
-            return (
-                self.read_one_data(
-                    ("options", key,),
-                ) or ""
-            )
-
-        def write_option(self, key, value):
-            return (
-                self.write_one_data(
-                    ("options", key,),
-                    value
-                )
-            )
-
-        def read_valid_file_extensions(self):
-            return (
-                self.read_one_data(
-                    ("options", "valid_file_extensions",),
-                ) or {".json",}
-            )
-
-        def read_is_ascii_format_enabled(self):
-            return (
-                self.read_one_data(
-                    ("options", "is_ascii_format_enabled",),
-                ) or False
-            )
-
-        def read_indent_count(self):
-            return (
-                self.read_one_data(
-                    ("options", "indent_count",),
-                ) or 4
-            )
-
-        def read_is_key_sortable(self):
-            return (
-                self.read_one_data(
-                    ("options", "is_key_sortable",),
-                ) or False
             )
 
 

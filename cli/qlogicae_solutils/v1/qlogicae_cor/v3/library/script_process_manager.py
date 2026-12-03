@@ -65,8 +65,7 @@ def _allocate():
             return True
 
         def write_execute_script_kwargs(self, kwargs):
-            if not isinstance(kwargs, (dict)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(kwargs, (dict))
 
             script_process_plugin_data_manager = (
                 _ScriptProcessPluginDataManager()
@@ -98,33 +97,24 @@ def _allocate():
             if "is_output_capturable" not in kwargs:
                 kwargs["is_output_capturable"] = False
 
-            if not isinstance(kwargs.get("command"), (str)):
-                raise TypeError("")
-
-            if not isinstance(kwargs.get("process_type"), (str)):
-                raise TypeError("")
-
+            self.throw_if_invalid_instance(kwargs.get("command"), (str))
+            self.throw_if_invalid_instance(kwargs.get("process_type"), (str))
             valid_script_process_types = (
                 script_process_plugin_data_manager
                     .read_valid_script_process_types()
             )
-            if kwargs.get("process_type") not in valid_script_process_types:
-                raise TypeError("")
+            self.throw_if_not_collection_item(
+                kwargs.get("process_type"), valid_script_process_types,
+            )
 
-            if not isinstance(kwargs.get("encoding_type"), (str)):
-                raise TypeError("")
-
-            if not isinstance(kwargs.get("is_output_visible"), (bool)):
-                raise TypeError("")
-
-            if not isinstance(kwargs.get("is_output_capturable"), (bool)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(kwargs.get("encoding_type"), (str))
+            self.throw_if_invalid_instance(kwargs.get("is_output_visible"), (bool))
+            self.throw_if_invalid_instance(kwargs.get("is_output_capturable"), (bool))
 
             return kwargs
 
         def run_subprocess(self, kwargs):
-            if not isinstance(kwargs, (dict)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(kwargs, (dict))
 
             kwargs = self.write_execute_script_kwargs(kwargs)
 
@@ -163,8 +153,12 @@ def _allocate():
                     )
 
                 case _:
-                    raise ValueError(
-                        f"Unsupported process type: {process_type}"
+                    valid_script_process_types = (
+                        script_process_plugin_data_manager
+                            .read_valid_script_process_types()
+                    )
+                    self.throw_if_not_collection_item(
+                        process_type, valid_script_process_types,
                     )
 
             output_lines = [] if is_output_capturable else None
@@ -198,8 +192,9 @@ def _allocate():
             encoding=None,
 
         ):
-            if not command:
-                raise ValueError("")
+            self.throw_if_undefined(
+                command,
+            )
 
             script_process_plugin_data_manager = (
                 _ScriptProcessPluginDataManager()
@@ -217,8 +212,9 @@ def _allocate():
                     .read_valid_script_process_types()
             )
 
-            if process_type not in valid_script_process_types:
-                raise ValueError("")
+            self.throw_if_not_collection_item(
+                process_type, valid_script_process_types,
+            )
 
             if not encoding:
                 encoding = (
@@ -244,7 +240,13 @@ def _allocate():
                     )
 
                 case _:
-                    raise AttributeError("")
+                    valid_script_process_types = (
+                        script_process_plugin_data_manager
+                            .read_valid_script_process_types()
+                    )
+                    self.throw_if_not_collection_item(
+                        process_type, valid_script_process_types,
+                    )
 
             return process
 

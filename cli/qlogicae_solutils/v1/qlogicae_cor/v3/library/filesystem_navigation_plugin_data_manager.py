@@ -72,43 +72,57 @@ def _allocate():
             )
 
         def read_original_executing_filesystem_path(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("original_executing_filesystem_path",),
                 ) or _pathlib().Path.cwd().resolve()
             )
+            self.throw_if_invalid_instance(value, (str, _pathlib().Path))
+
+            return value
 
         def read_previous_executing_filesystem_path(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("previous_executing_filesystem_path",),
                 ) or ""
             )
+            self.throw_if_invalid_instance(value, (str, _pathlib().Path))
+
+            return value
 
         def read_current_executing_filesystem_path(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("current_executing_filesystem_path",),
                 ) or _pathlib().Path.cwd().resolve()
             )
+            self.throw_if_invalid_instance(value, (str, _pathlib().Path))
+
+            return value
 
         def read_original_executing_script_filesystem_path(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("original_executing_script_filesystem_path",),
                 ) or _pathlib().Path(__file__).parent.resolve()
             )
+            self.throw_if_invalid_instance(value, (str, _pathlib().Path))
+
+            return value
 
         def read_entry_executing_script_filesystem_path(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("entry_executing_script_filesystem_path",),
                 ) or _pathlib().Path(__file__).parent.parent.parent.parent.resolve()
             )
+            self.throw_if_invalid_instance(value, (str, _pathlib().Path))
+
+            return value
 
         def write_original_executing_filesystem_path(self, value):
-            if not isinstance(value, (str, _pathlib().Path,)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(value, (str, _pathlib().Path))
 
             return (
                 self.write_one_data(
@@ -118,8 +132,7 @@ def _allocate():
             )
 
         def write_previous_executing_filesystem_path(self, value):
-            if not isinstance(value, (str, _pathlib().Path,)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(value, (str, _pathlib().Path))
 
             return (
                 self.write_one_data(
@@ -129,8 +142,7 @@ def _allocate():
             )
 
         def write_current_executing_filesystem_path(self, value):
-            if not isinstance(value, (str, _pathlib().Path,)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(value, (str, _pathlib().Path))
 
             return (
                 self.write_one_data(
@@ -140,8 +152,7 @@ def _allocate():
             )
 
         def write_original_executing_script_filesystem_path(self, value):
-            if not isinstance(value, (str, _pathlib().Path,)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(value, (str, _pathlib().Path))
 
             return (
                 self.write_one_data(
@@ -151,8 +162,7 @@ def _allocate():
             )
 
         def write_entry_executing_script_filesystem_path(self, value):
-            if not isinstance(value, (str, _pathlib().Path,)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(value, (str, _pathlib().Path))
 
             return (
                 self.write_one_data(

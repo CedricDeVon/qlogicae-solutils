@@ -70,20 +70,28 @@ def _allocate():
             )
 
         def read_operating_system_type(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("options", "operating_system_type",),
                 ) or _platform().system()
             )
+            self.throw_if_invalid_instance(value, (str))
+
+            return value
 
         def read_instruction_architecture_type(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("options", "instruction_architecture_type",),
                 ) or _platform().machine()
             )
+            self.throw_if_invalid_instance(value, (str))
+
+            return value
 
         def write_operating_system_type(self, value):
+            self.throw_if_invalid_instance(value, (str))
+
             return (
                 self.write_one_data(
                     ("options", "operating_system_type",),
@@ -92,6 +100,8 @@ def _allocate():
             )
 
         def write_instruction_architecture_type(self, value):
+            self.throw_if_invalid_instance(value, (str))
+            
             return (
                 self.write_one_data(
                     ("options", "instruction_architecture_type",),

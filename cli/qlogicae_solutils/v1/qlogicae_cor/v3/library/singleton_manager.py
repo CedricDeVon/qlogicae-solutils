@@ -38,9 +38,11 @@ def _allocate():
             constructor,
             instance_count,
             index,
-        ):
-            if instance_count <= 0:
-                raise ValueError("")
+        ):            
+            self.throw_if_invalid(
+                instance_count <= 0,
+                f"'instance_count' must be lesser then or equal to '0'"
+            )
 
             instances = cls._singleton_arrays.get(constructor)
 
@@ -56,9 +58,6 @@ def _allocate():
 
         @classmethod
         def setup(cls, kwargs):
-            if not isinstance(kwargs, (dict)):
-                return True
-
             return True
 
         @classmethod

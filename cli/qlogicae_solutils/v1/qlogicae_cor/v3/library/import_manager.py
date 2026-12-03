@@ -59,26 +59,26 @@ def _allocate():
 
         def construct(self):
             global _ImportTarget
+            global _InternalPackageConfigurationManager
+
+            self._import_targets = {}
+            self._is_pre_allocated = False
 
             if not _ImportTarget:
                 from qlogicae_cor.v3.library.import_target import ImportTarget
-
-                global _InternalPackageConfigurationManager
 
                 _ImportTarget = (
                     ImportTarget()
                 )
 
-            self._import_targets = {}
-            self._is_pre_allocated = False
-
-            _InternalPackageConfigurationManager = (
-                self.import_module(
-                    path="qlogicae_cor.v3.library.internal_package_configuration_manager",
-                    member="InternalPackageConfigurationManager",
-                    is_member_callable=True,
+                _InternalPackageConfigurationManager = (
+                    self.import_module(
+                        path="qlogicae_cor.v3.library.internal_package_configuration_manager",
+                        member="InternalPackageConfigurationManager",
+                        is_member_callable=True,
+                    )
                 )
-            )
+
             self._is_pre_allocated = (
                 _InternalPackageConfigurationManager()
                     .read_singleton()
@@ -170,7 +170,7 @@ def _allocate():
 
             else:
                 import_target = (
-                    self._import_targets[target_key]
+                    self._import_targets.get(target_key)
                 )
 
             import_target_allocate = (
@@ -235,7 +235,7 @@ def _allocate():
 
             else:
                 import_target = (
-                    self._import_targets[target_key]
+                    self._import_targets.get(target_key)
                 )
 
             import_target_allocate = (

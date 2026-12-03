@@ -43,8 +43,8 @@ def _allocate():
             self,
             value,
         ):
-            if not isinstance(value, (int, float)) or value < 0:
-                raise ValueError("")
+            self.throw_if_invalid_instance(value, (int, float))
+            self.throw_if_invalid(value < 0, "'value' must be lesser than 0")
 
             time = (
                 _time()

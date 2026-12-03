@@ -26,8 +26,7 @@ def _allocate():
 
         @name.setter
         def name(self, value):
-            if not isinstance(value, (str)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(value, (str))
 
             self._name = value
 
@@ -37,8 +36,7 @@ def _allocate():
 
         @data_manager.setter
         def data_manager(self, value):
-            if not isinstance(value, (object)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(value, (object))
 
             self._data_manager = value
 
@@ -47,9 +45,8 @@ def _allocate():
             return self._is_plugin_requirement_check_enabled
 
         @is_plugin_requirement_check_enabled.setter
-        def is_plugin_requirement_check_enabled(self, value):
-            if not isinstance(value, (set)):
-                raise TypeError("")
+        def is_plugin_requirement_check_enabled(self, value):        
+            self.throw_if_invalid_instance(value, (set))
 
             self._is_plugin_requirement_check_enabled = value
 
@@ -59,8 +56,7 @@ def _allocate():
 
         @required_plugins_before_on_setup.setter
         def required_plugins_before_on_setup(self, value):
-            if not isinstance(value, (set)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(value, (set))
 
             self._required_plugins_before_on_setup = value
 
@@ -70,8 +66,7 @@ def _allocate():
 
         @required_plugins_before_on_run.setter
         def required_plugins_before_on_run(self, value):
-            if not isinstance(value, (set)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(value, (set))
 
             self._required_plugins_before_on_run = value
 
@@ -81,8 +76,7 @@ def _allocate():
 
         @required_plugins_before_on_shutdown.setter
         def required_plugins_before_on_shutdown(self, value):
-            if not isinstance(value, (set)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(value, (set))
 
             self._required_plugins_before_on_shutdown = value
 
@@ -90,8 +84,7 @@ def _allocate():
             super().__init__()
 
         def base_construct(self, kwargs):
-            if not isinstance(kwargs, (dict)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(kwargs, (dict))
 
             kwargs = (
                 self.write_base_construct_kwargs(
@@ -104,48 +97,42 @@ def _allocate():
                     "data_manager",
                 )
             )
-            if not isinstance(data_manager, (object)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(data_manager, (object))
 
             name = (
                 kwargs.get(
                     "name",
                 )
             )
-            if not isinstance(name, (str)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(name, (str))
 
             is_plugin_requirement_check_enabled = (
                 kwargs.get(
                     "is_plugin_requirement_check_enabled",
                 )
             )
-            if not isinstance(is_plugin_requirement_check_enabled, (bool)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(is_plugin_requirement_check_enabled, (bool))
 
             required_plugins_before_on_setup = (
                 kwargs.get(
                     "required_plugins_before_on_setup",
                 )
             )
-            if not isinstance(required_plugins_before_on_setup, (set)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(required_plugins_before_on_setup, (set))
 
             required_plugins_before_on_run = (
                 kwargs.get(
                     "required_plugins_before_on_run",
                 )
             )
-            if not isinstance(required_plugins_before_on_run, (set)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(required_plugins_before_on_run, (set))
 
             required_plugins_before_on_shutdown = (
                 kwargs.get(
                     "required_plugins_before_on_shutdown",
                 )
             )
-            if not isinstance(required_plugins_before_on_shutdown, (set)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(required_plugins_before_on_shutdown, (set))
 
             self._data_manager = (
                 data_manager

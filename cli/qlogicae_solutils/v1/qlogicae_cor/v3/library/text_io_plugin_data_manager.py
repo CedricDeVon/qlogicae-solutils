@@ -27,11 +27,14 @@ def _allocate():
             )
 
         def read_valid_file_extensions(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("valid_file_extensions",),
                 ) or {".txt",}
             )
+            self.self.throw_if_invalid_instance(value, (set))
+
+            return value
 
 
     _TextIoPluginDataManager = __TextIoPluginDataManager

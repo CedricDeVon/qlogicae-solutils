@@ -82,8 +82,7 @@ def _allocate():
             self,
             kwargs,
         ):
-            if not isinstance(kwargs, (dict)) or not kwargs:
-                raise TypeError("")
+            self.throw_if_invalid_instance(kwargs, (dict))
 
             input_filesystem_path = kwargs.get(
                 "input_filesystem_path",
@@ -118,11 +117,13 @@ def _allocate():
                         / member.filename
                     ).resolve()
 
-                    if (
-                        fs_destination_path not in target.parents
-                        and target != fs_destination_path
-                    ):
-                        raise TypeError("")
+                    self.throw_if_invalid(
+                        (
+                            fs_destination_path not in target.parents
+                            and target != fs_destination_path
+                        ),
+                        "invalid extract compression properties"
+                    )
 
                     if not is_overwrite_enabled and target.exists():
                         continue
@@ -135,8 +136,7 @@ def _allocate():
             return True
 
         def compress_paths(self, kwargs):
-            if not isinstance(kwargs, object) or not kwargs:
-                raise TypeError("")
+            self.throw_if_invalid_instance(kwargs, (dict))
 
             input_filesystem_paths = kwargs.get("input_filesystem_paths", ())
             output_filesystem_paths = kwargs.get("output_filesystem_paths", ())
@@ -149,15 +149,13 @@ def _allocate():
             is_zip_64_allowed = kwargs.get("is_zip_64_allowed", True)
             is_timestamp_strict = kwargs.get("is_timestamp_strict", True)
 
-            if not input_filesystem_paths:
-                raise TypeError("")
-
-            if not output_filesystem_paths:
-                raise TypeError("")
+            self.throw_if_undefined(input_filesystem_paths)
+            self.throw_if_undefined(output_filesystem_paths)
 
             def normalize(value):
                 if isinstance(value, (str, _pathlib().Path)):
                     return (value,)
+            
                 return tuple(value)
 
             input_filesystem_paths = normalize(input_filesystem_paths)
@@ -166,8 +164,11 @@ def _allocate():
             input_regex_patterns = normalize(input_regex_patterns)
             excluded_regex_patterns = normalize(excluded_regex_patterns)
 
-            if len(input_filesystem_paths) != len(output_filesystem_paths):
-                raise TypeError("")
+
+            self.throw_if_unequal_collection_count(
+                input_filesystem_paths,
+                output_filesystem_paths
+            )
 
             if not isinstance(file_type, str):
                 return False

@@ -48,20 +48,28 @@ def _allocate():
             )
 
         def read_functions(self):
-            return (
+            value =  (
                 self.read_one_data(
                     ("functions",)
                 ) or {}
             )
+            self.throw_if_invalid_instance(value, (dict))
+
+            return value
 
         def read_parser_options(self):
-            return (
+            value =  (
                 self.read_one_data(
                     ("parser_options",)
                 ) or {}
             )
+            self.throw_if_invalid_instance(value, (dict))
+
+            return value
 
         def write_functions(self, value):
+            self.throw_if_invalid_instance(value, (dict))
+
             return (
                 self.write_one_data(
                     ("functions",),
@@ -70,6 +78,8 @@ def _allocate():
             )
 
         def write_parser_options(self, value):
+            self.throw_if_invalid_instance(value, (dict))
+
             return (
                 self.write_one_data(
                     ("parser_options",),

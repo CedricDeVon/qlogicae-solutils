@@ -58,3 +58,6 @@ def WorkflowCommandPluginManager():
         _allocate()
 
     return _WorkflowCommandPluginManager
+
+
+

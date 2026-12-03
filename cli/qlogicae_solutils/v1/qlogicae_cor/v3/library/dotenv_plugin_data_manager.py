@@ -31,20 +31,30 @@ def _allocate():
             )
 
         def read_environment_variables(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("environment_variables",),
                 ) or {}
             )
+            self.throw_if_invalid_instance(value, (dict))
+
+            return value
 
         def read_environment_variable(self, variable_name):
-            return (
+            self.throw_if_invalid_instance(variable_name, (str))
+
+            value = (
                 self.read_one_data(
                     ("environment_variables", variable_name),
                 ) or None
             )
+            self.throw_if_invalid_instance(value, (str))
+
+            return value
 
         def write_environment_variables(self, value):
+            self.throw_if_invalid_instance(value, (str))
+
             return (
                 self.write_one_data(
                     ("environment_variables",),
@@ -53,6 +63,9 @@ def _allocate():
             )
 
         def write_environment_variable(self, key, value):
+            self.throw_if_invalid_instance(key, (str))
+            self.throw_if_invalid_instance(value, (str))
+
             return (
                 self.write_one_data(
                     ("environment_variables", key,),

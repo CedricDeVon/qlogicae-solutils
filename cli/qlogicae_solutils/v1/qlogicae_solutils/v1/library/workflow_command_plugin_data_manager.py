@@ -126,3 +126,6 @@ def WorkflowCommandPluginDataManager():
         _allocate()
 
     return _WorkflowCommandPluginDataManager
+
+
+

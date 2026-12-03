@@ -61,20 +61,40 @@ def _allocate():
             )
 
         def read_types(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("types",),
                 ) or {}
             )
+            self.throw_if_invalid_instance(
+                value, (dict)
+            )
+
+            return value
 
         def read_type(self, key):
-            return (
+            self.throw_if_invalid_instance(
+                key, (str)
+            )
+
+            value = (
                 self.read_one_data(
                     ("types", key,),
                 ) or None
             )
+            self.throw_if_invalid_instance(
+                value, (_zipfile())
+            )
+
+            return value
 
         def write_type(self, key, value):
+            self.throw_if_invalid_instance(
+                key, (str)
+            )
+            self.throw_if_invalid_instance(
+                value, (_zipfile())
+            )
             return (
                 self.write_one_data(
                     ("types", key,),

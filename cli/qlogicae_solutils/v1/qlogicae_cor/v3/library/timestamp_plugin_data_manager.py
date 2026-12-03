@@ -34,20 +34,30 @@ def _allocate():
             )
 
         def read_date_timestamp_format(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("options", "date_timestamp_format",),
                 ) or "%Y-%m-%dT%H:%M:%S"
             )
 
+            self.throw_if_invalid_instance(value, (str))
+
+            return value
+
         def read_filesystem_timestamp_format(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("options", "filesystem_timestamp_format",),
                 ) or "%Y-%m-%dT%H-%M-%S"
             )
 
+            self.throw_if_invalid_instance(value, (str))
+            
+            return value
+
         def write_date_timestamp_format(self, value):
+            self.throw_if_invalid_instance(value, (str))
+
             return (
                 self.write_one_data(
                     ("options", "date_timestamp_format",),
@@ -56,6 +66,8 @@ def _allocate():
             )
 
         def write_filesystem_timestamp_format(self, value):
+            self.throw_if_invalid_instance(value, (str))
+            
             return (
                 self.write_one_data(
                     ("options", "filesystem_timestamp_format",),

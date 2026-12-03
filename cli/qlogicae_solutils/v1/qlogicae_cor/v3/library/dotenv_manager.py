@@ -65,8 +65,7 @@ def _allocate():
             return True
 
         def setup(self, kwargs):
-            if not isinstance(kwargs, (dict)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(kwargs, (dict))
 
             dotenv_data_manager = (
                 _DotenvPluginDataManager()
@@ -86,8 +85,7 @@ def _allocate():
             )
             if target_filesystem_paths:
                 for target_filesystem_path in target_filesystem_paths:
-                    if not isinstance(target_filesystem_path, (str)):
-                        raise TypeError("")
+                    self.throw_if_invalid_instance(target_filesystem_path, (str))
 
                     values = self.read_raw_values_from_filesystem_path(
                         target_filesystem_path,
@@ -111,8 +109,7 @@ def _allocate():
             self,
             target_filesystem_path,
         ):
-            if not isinstance(target_filesystem_path, (str)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(target_filesystem_path, (str))
 
             text_encoding_plugin_data_manager = (
                 _TextEncodingPluginDataManager()
@@ -143,6 +140,8 @@ def _allocate():
             self,
             value
         ):
+            self.throw_if_invalid_instance(value, (tuple, list))
+
             idx = None
             for i, ch in enumerate(value):
                 if not i or not ch:
@@ -160,6 +159,8 @@ def _allocate():
             self,
             value
         ):
+            self.throw_if_invalid_instance(value, (str))
+
             result = []
             i = 0
             n = len(value)
@@ -180,20 +181,25 @@ def _allocate():
 
         def is_valid_key(
             self,
-            key
+            value
         ):
-            if not key:
-                return False
-            if not (key[0].isalpha() or key[0] == "_"):
+            self.throw_if_invalid_instance(value, (tuple, list))
+
+            if not value:
                 return False
 
-            return all(c.isalnum() or c == "_" for c in key)
+            if not (value[0].isalpha() or value[0] == "_"):
+                return False
+
+            return all(c.isalnum() or c == "_" for c in value)
 
 
         def parse(
             self,
             text
         ):
+            self.throw_if_invalid_instance(text, (str))
+
             values = {}
 
             normalized = text.replace("\r\n", "\n").replace("\r", "\n")

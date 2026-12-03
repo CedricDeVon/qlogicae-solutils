@@ -57,9 +57,8 @@ def _allocate():
             return True
 
         def navigate(self, filesystem_path):
-            if not isinstance(filesystem_path, (str, _pathlib().Path)):
-                raise TypeError("")
-
+            self.throw_if_invalid_instance(filesystem_path, (str, _pathlib().Path))
+               
             filesystem_navigation_plugin_data_manager = (
                 _FilesystemNavigationPluginDataManager()
                     .read_singleton()

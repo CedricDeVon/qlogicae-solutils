@@ -92,12 +92,10 @@ def _allocate():
                     .read_selected_macros_pattern()
             )
 
-            if not isinstance(values, _collections_abc().Mapping):
-                raise TypeError("")
+            self.throw_if_invalid_instance(values, (_collections_abc().Mapping))
 
             for key in values:
-                if not isinstance(key, str):
-                    raise TypeError("")
+                self.throw_if_invalid_instance(key, str)
 
                 if not selected_identifier_pattern.fullmatch(key):
                     raise ValueError(f"'{key}' is an invalid macro name")
@@ -182,20 +180,11 @@ def _allocate():
             cache,
             stack,
         ):
-            if not isinstance(key, str):
-                raise TypeError("'key' must be a string")
-
-            if not isinstance(values, _collections_abc().Mapping):
-                raise TypeError("'values' must be a mapping")
-
-            if not isinstance(cache, dict):
-                raise TypeError("'cache' must be a dictionary")
-
-            if not isinstance(stack, set):
-                raise TypeError("'stack' must be a set")
-
-            if key not in values:
-                raise KeyError(f"unknown macro '{key}'")
+            self.throw_if_invalid_instance(key, (str))
+            self.throw_if_invalid_instance(values, (_collections_abc().Mapping))
+            self.throw_if_invalid_instance(cache, (dict))
+            self.throw_if_invalid_instance(stack, (set))
+            self.throw_if_invalid(key not in values, f"unknown macro '{key}'")
 
             if key in cache:
                 return cache[key]
@@ -219,11 +208,14 @@ def _allocate():
                     continue
 
                 if not expanded:
-                    if current_key in stack:
-                        raise ValueError(f"'{current_key}' is a circular reference")
-
-                    if current_key not in values:
-                        raise ValueError(f"'{current_key}' is an unknown macros")
+                    self.throw_if_invalid(
+                        current_key in stack,
+                        f"'{current_key}' is a circular reference"
+                    )
+                    self.throw_if_invalid(
+                        current_key not in values,
+                        f"'{current_key}' is an unknown macros"
+                    )
 
                     value = values[current_key]
 
@@ -244,17 +236,16 @@ def _allocate():
                     ):
                         dependency = match.group(1)
 
-                        if dependency not in values:
-                            raise KeyError(
-                                f"'{current_key}' references unknown "
-                                f"'{dependency}' macros"
-                            )
-
-                        if dependency in stack:
-                            raise ValueError(
-                                f"'{current_key}' is a circular macro "
-                                f"reference to '{dependency}'"
-                            )
+                        self.throw_if_invalid(
+                            dependency not in values,
+                            f"'{current_key}' references unknown "
+                            f"'{dependency}' macros"
+                        )
+                        self.throw_if_invalid(
+                            dependency in stack,
+                            f"'{current_key}' is a circular macro "
+                            f"reference to '{dependency}'"
+                        )
 
                         if dependency not in cache:
                             if dependency not in dependencies:
@@ -270,6 +261,7 @@ def _allocate():
 
                     if not isinstance(value, str):
                         cache[current_key] = self._resolve_value(value)
+
                     else:
                         cache[current_key] = (
                             selected_macros_pattern.sub(
@@ -389,8 +381,7 @@ def _allocate():
                             workspace_macros,
                         )
 
-                        if not isinstance(parsed_file_data, str):
-                            raise TypeError("parsed file data must be a string")
+                        self.throw_if_invalid_instance(parsed_file_data, (str))
 
                         if parsed_file_data != file_data:
                             current_path.write_text(
@@ -406,9 +397,7 @@ def _allocate():
                         workspace_macros,
                     )
 
-                    if not isinstance(parsed_name, str):
-                        raise TypeError("parsed file name must be a string")
-
+                    self.throw_if_invalid_instance(parsed_name, (str))
 
                     if parsed_name != current_path.name:
                         current_path = current_path.rename(
@@ -423,9 +412,7 @@ def _allocate():
                         workspace_macros,
                     )
 
-                    if not isinstance(parsed_name, str):
-                        raise TypeError("parsed directory name must be a string")
-
+                    self.throw_if_invalid_instance(parsed_name, (str))
 
                     if parsed_name != current_path.name:
                         current_path.rename(

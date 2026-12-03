@@ -107,10 +107,8 @@ def _allocate():
 
         @database_path.setter
         def database_path(self, value):
-            if not isinstance(value, str):
-                raise TypeError(
-                    "'database_path' must be a string",
-                )
+            self.throw_if_invalid_instance(value, str)
+
             self._ensure_closed()
             (
                 _PersistentCacheStoragePluginDataManager()
@@ -128,10 +126,8 @@ def _allocate():
 
         @create_missing.setter
         def create_missing(self, value):
-            if not isinstance(value, bool):
-                raise TypeError(
-                    "'create_missing' must be a boolean",
-                )
+            self.throw_if_invalid_instance(value, bool)
+
             self._ensure_closed()
             (
                 _PersistentCacheStoragePluginDataManager()
@@ -149,19 +145,16 @@ def _allocate():
 
         @lifespan_in_seconds.setter
         def lifespan_in_seconds(self, value):
-            if not isinstance(value, (int, float)):
-                raise TypeError(
-                    "'lifespan_in_seconds' must be a number",
-                )
-            if value < 0:
-                raise ValueError(
-                    "'lifespan_in_seconds' must be >= 0",
-                )
+            self.throw_if_invalid_instance(value, (int, float))
+
+            self.throw_if_invalid(value < 0, "'lifespan_in_seconds' must be >= 0")
+
             (
                 _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
                     .write_root_lifespan_in_seconds(float(value))
             )
+
         @property
         def file_mode(self):
             return (
@@ -172,14 +165,13 @@ def _allocate():
 
         @file_mode.setter
         def file_mode(self, value):
-            if not isinstance(value, int):
-                raise TypeError(
-                    "'file_mode' must be an integer",
-                )
-            if value < 0 or value > 0o777:
-                raise ValueError(
-                    "'file_mode' must be between 0 and 0o777",
-                )
+            self.throw_if_invalid_instance(value, int)
+
+            self.throw_if_invalid(
+                value < 0 or value > 0o777,
+                "'file_mode' must be between 0 and 0o777"
+            )
+
             self._ensure_closed()
             (
                 _PersistentCacheStoragePluginDataManager()
@@ -197,12 +189,11 @@ def _allocate():
 
         @key_encoding.setter
         def key_encoding(self, value):
-            if not isinstance(value, str):
-                raise TypeError(
-                    "'key_encoding' must be a string",
-                )
+            self.throw_if_invalid_instance(value, str)
+
             try:
                 "".encode(value)
+
             except LookupError as exception:
                 raise ValueError(
                     f"unknown encoding: '{value}'",
@@ -223,18 +214,16 @@ def _allocate():
 
         @pickle_protocol.setter
         def pickle_protocol(self, value):
-            if not isinstance(value, int):
-                raise TypeError(
-                    "'pickle_protocol' must be an integer",
-                )
-            if not (
-                0
-                <= value
-                <= _pickle().HIGHEST_PROTOCOL
-            ):
-                raise ValueError(
-                    "'pickle_protocol' is outside the supported range",
-                )
+            self.throw_if_invalid_instance(value, int)
+            self.throw_if_invalid(
+                (not (
+                    0
+                    <= value
+                    <= _pickle().HIGHEST_PROTOCOL
+                )),
+                "'pickle_protocol' is outside the supported range",
+            )
+
             (
                 _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
@@ -251,10 +240,8 @@ def _allocate():
 
         @auto_remove_expired.setter
         def auto_remove_expired(self, value):
-            if not isinstance(value, bool):
-                raise TypeError(
-                    "'auto_remove_expired' must be a boolean",
-                )
+            self.throw_if_invalid_instance(value, bool)
+
             (
                 _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
@@ -271,10 +258,8 @@ def _allocate():
 
         @auto_remove_invalid.setter
         def auto_remove_invalid(self, value):
-            if not isinstance(value, bool):
-                raise TypeError(
-                    "'auto_remove_invalid' must be a boolean",
-                )
+            self.throw_if_invalid_instance(value, bool)
+
             (
                 _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
@@ -291,10 +276,8 @@ def _allocate():
 
         @sync_on_write.setter
         def sync_on_write(self, value):
-            if not isinstance(value, bool):
-                raise TypeError(
-                    "'sync_on_write' must be a boolean",
-                )
+            self.throw_if_invalid_instance(value, bool)
+
             (
                 _PersistentCacheStoragePluginDataManager()
                     .read_singleton()
@@ -302,18 +285,19 @@ def _allocate():
             )
 
         def _ensure_closed(self):
-            if self._database is not None:
-                raise RuntimeError(
-                    "database must be closed before changing "
-                    "database configuration",
-                )
+            self.throw_if_invalid(
+                self._database is not None,
+                "database must be closed before changing "
+                "database configuration",
+            )
 
         def _require_database(self):
             database = self._database
-            if database is None:
-                raise RuntimeError(
-                    "database is not open",
-                )
+            self.throw_if_invalid(
+                database is None,
+                "database is not open",
+            )
+            
             return database
 
         def open(self):
@@ -362,10 +346,8 @@ def _allocate():
                 database.sync()
 
         def _encode_key(self, key_path):
-            if not isinstance(key_path, str):
-                raise TypeError(
-                    "'key_path' must be a string",
-                )
+            self.throw_if_invalid_instance(key_path, (str))
+
             persistent_cache_storage_plugin_data_manager = (
                 _PersistentCacheStoragePluginDataManager().read_singleton()
             )

@@ -11,26 +11,26 @@ def _allocate():
     class __AbstractManager:
         __slots__ = ()
 
-        def __init__(self):
-            self.construct()
+        # def __init__(self):
+        #     self.construct()
 
-        def __enter__(self):
-            return self
+        # def __enter__(self):
+        #     return self
 
-        def __exit__(self, exc_type, exc_value, traceback):
-            self.shutdown()
+        # def __exit__(self, exc_type, exc_value, traceback):
+        #     self.shutdown()
 
-        def construct(self):
-            return True
+        # def construct(self):
+        #     return True
 
-        def setup(self, kwargs):
-            if not isinstance(kwargs, (dict)):
-                return True
+        # def shutdown(self):
+        #     return True
 
-            return True
+        # def setup(self, kwargs):
+        #     if not isinstance(kwargs, (dict)):
+        #         return True
 
-        def shutdown(self):
-            return True
+        #     return True
 
         @classmethod
         def read_singleton(cls):
@@ -50,6 +50,26 @@ def _allocate():
             return False
 
         @classmethod
+        def throw_if_empty(
+            cls,
+            value,
+        ):
+            if not value:
+                raise ValueError("collection must contain at least 1 item")
+
+            return False
+
+        @classmethod
+        def throw_if_empty_collection(
+            cls,
+            value,
+        ):
+            if not value:
+                raise ValueError("collection must contain at least 1 item")
+
+            return False
+
+        @classmethod
         def throw_if_invalid_instance(
             cls,
             value,
@@ -57,7 +77,46 @@ def _allocate():
         ):
             if not isinstance(value, types):
                 raise TypeError(
-                    f"'{types}' type(s) required"
+                    f"'{type(value)}' type does not match with '{types}'"
+                )
+
+            return False
+
+        @classmethod
+        def throw_if_unequal_collection_count(
+            cls,
+            collection_1,
+            collection_2,
+        ):
+            if len(collection_1) != len(collection_2):
+                raise ValueError(
+                    f"unequal length"
+                )
+
+            return False
+
+        @classmethod
+        def throw_if_not_item(
+            cls,
+            value,
+            types,
+        ):
+            if value not in types:
+                raise AttributeError(
+                    f"'{types}' options(s) required"
+                )
+
+            return False
+
+        @classmethod
+        def throw_if_not_collection_item(
+            cls,
+            value,
+            types,
+        ):
+            if value not in types:
+                raise AttributeError(
+                    f"'{types}' options(s) required"
                 )
 
             return False
@@ -81,7 +140,7 @@ def _allocate():
             message,
         ):
             if not condition:
-                raise Exception(
+                raise ValueError(
                     message
                 )
 

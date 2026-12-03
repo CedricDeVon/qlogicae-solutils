@@ -542,3 +542,6 @@ def FilesystemCommandPluginDataManager():
         _allocate()
 
     return _FilesystemCommandPluginDataManager
+
+
+

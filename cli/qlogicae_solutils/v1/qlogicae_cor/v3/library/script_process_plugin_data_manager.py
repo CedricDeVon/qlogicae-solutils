@@ -70,59 +70,47 @@ def _allocate():
             )
 
         def read_is_terminal_connection_enabled(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("options", "is_terminal_connection_enabled",),
                 ) or _sys.stdout.isatty()
             )
 
-        def write_is_terminal_connection_enabled(self, value):
-            return (
-                self.write_one_data(
-                    ("options", "is_terminal_connection_enabled",),
-                    value
-                )
-            )
+            self.throw_if_invalid_instance(value, (bool))
+            return value
 
         def read_is_output_clearable(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("options", "is_output_clearable",),
                 )
             )
 
-        def write_is_output_clearable(self, value):
-            return (
-                self.write_one_data(
-                    ("options", "is_output_clearable",),
-                    value,
-                )
-            )
+            self.throw_if_invalid_instance(value, (bool))
+            return value
 
         def read_is_output_hidden(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("options", "is_output_hidden",),
                 )
             )
 
-        def write_is_output_hidden(self, value):
-            return (
-                self.write_one_data(
-                    ("options", "is_output_hidden",),
-                    value,
-                )
-            )
+            self.throw_if_invalid_instance(value, (bool))
+            return value
 
         def read_selected_script_process_type(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("options", "selected_script_process_type",),
                 ) or "subprocess"
             )
 
+            self.throw_if_invalid_instance(value, (str))
+            return value
+
         def read_valid_script_process_types(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("valid_script_process_types",),
                 ) or {
@@ -130,8 +118,42 @@ def _allocate():
                     "subprocess",
                 }
             )
+            self.throw_if_invalid_instance(value, (set))
+            return value
+
+        def write_is_output_clearable(self, value):
+            self.throw_if_invalid_instance(value, (bool))
+
+            return (
+                self.write_one_data(
+                    ("options", "is_output_clearable",),
+                    value,
+                )
+            )
+
+        def write_is_terminal_connection_enabled(self, value):
+            self.throw_if_invalid_instance(value, (bool))
+
+            return (
+                self.write_one_data(
+                    ("options", "is_terminal_connection_enabled",),
+                    value
+                )
+            )
+
+        def write_is_output_hidden(self, value):
+            self.throw_if_invalid_instance(value, (bool))
+
+            return (
+                self.write_one_data(
+                    ("options", "is_output_hidden",),
+                    value,
+                )
+            )
 
         def write_selected_script_process_type(self, value):
+            self.throw_if_invalid_instance(value, (str))
+
             return (
                 self.write_one_data(
                     ("options", "selected_script_process_type",),

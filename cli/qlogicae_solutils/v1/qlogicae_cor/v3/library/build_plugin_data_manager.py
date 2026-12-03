@@ -35,13 +35,98 @@ def _allocate():
             )
 
         def read_properties(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("properties",),
                 ) or {}
             )
 
+            self.throw_if_invalid_instance(value, (dict))
+            return value
+
+        def read_property(self, key):
+            value = (
+                self.read_one_data(
+                    ("properties", key,),
+                ) or ""
+            )
+
+            self.throw_if_invalid_instance(value, (str))
+            return value
+
+        def read_company_name(self):
+            value = (
+                self.read_one_data(
+                    ("properties", "company_name",),
+                ) or "QLogicae"
+            )
+
+            self.throw_if_invalid_instance(value, (str))
+            return value
+
+        def read_project_name(self):
+            value = (
+                self.read_one_data(
+                    ("properties", "project_name",),
+                ) or "QLogicae Project"
+            )
+
+            self.throw_if_invalid_instance(value, (str))
+            return value
+
+        def read_project_description(self):
+            value = (
+                self.read_one_data(
+                    ("properties", "project_description",),
+                ) or "A QLogicae Project"
+            )
+
+            self.throw_if_invalid_instance(value, (str))
+            return value
+
+        def read_brand_base_name(self):
+            value = (
+                self.read_one_data(
+                    ("properties", "brand_base_name",),
+                ) or "qlogicae-project"
+            )
+
+            self.throw_if_invalid_instance(value, (str))
+            return value
+
+        def read_brand_source_name(self):
+            value = (
+                self.read_one_data(
+                    ("properties", "brand_source_name",),
+                ) or "qlogicae_project"
+            )
+
+            self.throw_if_invalid_instance(value, (str))
+            return value
+
+        def read_current_version_label(self):
+            value = (
+                self.read_one_data(
+                    ("properties", "current_version_label",),
+                ) or "v1.0.0"
+            )
+
+            self.throw_if_invalid_instance(value, (str))
+            return value
+
+        def read_current_active_major_version_label(self):
+            value = (
+                self.read_one_data(
+                    ("properties", "current_active_major_version_label",),
+                ) or "v1"
+            )
+
+            self.throw_if_invalid_instance(value, (str))
+            return value
+
         def write_properties(self, value):
+            self.throw_if_invalid_instance(value, (dict))
+
             return (
                 self.write_one_data(
                     ("properties",),
@@ -49,14 +134,10 @@ def _allocate():
                 )
             )
 
-        def read_property(self, key):
-            return (
-                self.read_one_data(
-                    ("properties", key,),
-                ) or ""
-            )
-
         def write_property(self, key, value):
+            self.throw_if_invalid_instance(key, (str))
+            self.throw_if_invalid_instance(value, (dict))
+
             return (
                 self.write_one_data(
                     ("properties", key,),
@@ -64,56 +145,9 @@ def _allocate():
                 )
             )
 
-        def read_company_name(self):
-            return (
-                self.read_one_data(
-                    ("properties", "company_name",),
-                ) or "QLogicae"
-            )
-
-        def read_project_name(self):
-            return (
-                self.read_one_data(
-                    ("properties", "project_name",),
-                ) or "QLogicae Project"
-            )
-
-        def read_project_description(self):
-            return (
-                self.read_one_data(
-                    ("properties", "project_description",),
-                ) or "A QLogicae Project"
-            )
-
-        def read_brand_base_name(self):
-            return (
-                self.read_one_data(
-                    ("properties", "brand_base_name",),
-                ) or "qlogicae-project"
-            )
-
-        def read_brand_source_name(self):
-            return (
-                self.read_one_data(
-                    ("properties", "brand_source_name",),
-                ) or "qlogicae_project"
-            )
-
-        def read_current_version_label(self):
-            return (
-                self.read_one_data(
-                    ("properties", "current_version_label",),
-                ) or "v1.0.0"
-            )
-
-        def read_current_active_major_version_label(self):
-            return (
-                self.read_one_data(
-                    ("properties", "current_active_major_version_label",),
-                ) or "v1"
-            )
-
         def write_company_name(self, value):
+            self.throw_if_invalid_instance(value, (str))
+
             return (
                 self.write_one_data(
                     ("properties", "company_name",),
@@ -122,6 +156,8 @@ def _allocate():
             )
 
         def write_project_name(self, value):
+            self.throw_if_invalid_instance(value, (str))
+
             return (
                 self.write_one_data(
                     ("properties", "project_name",),
@@ -130,6 +166,8 @@ def _allocate():
             )
 
         def write_project_description(self, value):
+            self.throw_if_invalid_instance(value, (str))
+
             return (
                 self.write_one_data(
                     ("properties", "project_description",),
@@ -138,6 +176,8 @@ def _allocate():
             )
 
         def write_brand_base_name(self, value):
+            self.throw_if_invalid_instance(value, (str))
+
             return (
                 self.write_one_data(
                     ("properties", "brand_base_name",),
@@ -146,6 +186,8 @@ def _allocate():
             )
 
         def write_brand_source_name(self, value):
+            self.throw_if_invalid_instance(value, (str))
+
             return (
                 self.write_one_data(
                     ("properties", "brand_source_name",),
@@ -154,6 +196,8 @@ def _allocate():
             )
 
         def write_current_version_label(self, value):
+            self.throw_if_invalid_instance(value, (str))
+
             return (
                 self.write_one_data(
                     ("properties", "current_version_label",),
@@ -162,6 +206,8 @@ def _allocate():
             )
 
         def write_current_active_major_version_label(self, value):
+            self.throw_if_invalid_instance(value, (str))
+
             return (
                 self.write_one_data(
                     ("properties", "current_active_major_version_label",),

@@ -58,3 +58,7 @@ def AboutCommandPluginManager():
         _allocate()
 
     return _AboutCommandPluginManager
+
+
+
+

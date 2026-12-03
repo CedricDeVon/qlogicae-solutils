@@ -58,3 +58,7 @@ def DatabaseCommandPluginManager():
         _allocate()
 
     return _DatabaseCommandPluginManager
+
+
+
+

@@ -43,11 +43,14 @@ def _allocate():
             )
 
         def read_properties(self):
-            return (
+            value = (
                 self.read_one_data(
                     ("properties",),
                 ) or {}
             )
+            self.throw_if_invalid_instance(value, (dict))
+
+            return value
 
 
     _FilesystemMetadataPluginDataManager = __FilesystemMetadataPluginDataManager

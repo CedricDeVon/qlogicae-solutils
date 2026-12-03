@@ -61,3 +61,5 @@ def MacrosPluginManager():
 
     return _MacrosPluginManager
 
+
+

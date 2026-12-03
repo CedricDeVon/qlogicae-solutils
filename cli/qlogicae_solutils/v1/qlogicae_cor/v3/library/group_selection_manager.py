@@ -19,11 +19,8 @@ def _allocate():
             target,
             data,
         ):
-            if not target:
-                raise TypeError("")
-
-            if not data:
-                raise TypeError("")
+            self.throw_if_undefined(target)
+            self.throw_if_undefined(data)
 
             resolved = []
             visited = set()

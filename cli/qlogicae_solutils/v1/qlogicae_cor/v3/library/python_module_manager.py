@@ -59,11 +59,8 @@ def _allocate():
             target_filesystem_paths,
             is_recursive=True,
         ):
-            if not isinstance(target_filesystem_paths, (tuple, list)):
-                raise TypeError("")
-
-            if not isinstance(is_recursive, (bool)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(target_filesystem_paths, (tuple, list))
+            self.throw_if_invalid_instance(is_recursive, (bool))
 
             if not target_filesystem_paths:
                 return tuple()
@@ -117,8 +114,10 @@ def _allocate():
                         file_path,
                     )
 
-                    if spec is None or spec.loader is None:
-                        raise ImportError("")
+                    self.throw_if_invalid(
+                        not (spec is None or spec.loader is None),
+                        "'spec' and 'spec.loader' must either be defined"
+                    )
 
                     module = _importlib_util().module_from_spec(spec)
 
