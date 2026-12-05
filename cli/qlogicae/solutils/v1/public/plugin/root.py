@@ -3,6 +3,11 @@ __all__ = (
     "export_plugin"
 )
 
+def now_time():
+    import datetime
+
+    return datetime.datetime.now()
+
 
 def local_method(*args, **kwargs):
     print(args)
@@ -25,10 +30,27 @@ def export_plugin():
             "layer": 2,
             "root_key_path": "qlogicae_cor_v3_workflow",
             "data": {
+                "macros": {
+                    "variable-d": now_time,
+                },
                 "selection": {
                     "main-workflow": {
+                        "macros": {},  
                         "jobs": [                        
                             {
+                                "macros": {
+                                    "variable-a": "a",
+                                    "variable-d": now_time,
+                                    "variable-c": "${{ variable-a }}-${{ variable-b }}",
+                                },
+                                "run": "sub-workflow",
+                            },
+                            {
+                                "macros": {
+                                    "variable-b": "b",
+                                    "variable-d": now_time,
+                                    "variable-c": "${{ variable-b }}-${{ variable-a }}",
+                                },
                                 "run": "sub-workflow",
                             },
                         ],
@@ -36,6 +58,12 @@ def export_plugin():
                     },
                     "sub-workflow": {
                         "jobs": [
+                            {
+                                "macros": {
+                                    "variable-c": "${{ variable-a }}-${{ variable-b }}-${{ variable-d }}",
+                                },
+                                "run": "echo '${{ variable-c }}'",
+                            },
                             {
                                 "run": "about-show-properties",
                                 "arguments": {
@@ -56,20 +84,20 @@ def export_plugin():
                                     },
                                 },
                             },
-                            {
-                                "run": "git status",
-                                "is_enabled": True,
-                                "platforms_included": set(),
-                                "platforms_excluded": set(),
-                                "is_failure_optional": False,
-                                "delay": 0,
-                                "process_type": "subprocess",
-                                "encoding_type": "utf-8",
-                                "is_output_visible": True,
-                                "is_output_capturable": False,
-                                "successful_return_codes": set(),
-                                "unsuccessful_return_codes": set(),
-                            },
+                            # {
+                            #     "run": "git status",
+                            #     "is_enabled": True,
+                            #     "platforms_included": set(),
+                            #     "platforms_excluded": set(),
+                            #     "is_failure_optional": False,
+                            #     "delay": 0,
+                            #     "process_type": "subprocess",
+                            #     "encoding_type": "utf-8",
+                            #     "is_output_visible": True,
+                            #     "is_output_capturable": False,
+                            #     "successful_return_codes": set(),
+                            #     "unsuccessful_return_codes": set(),
+                            # },
                         ],
                         "is_enabled": True,
                         "platforms_included": set(),

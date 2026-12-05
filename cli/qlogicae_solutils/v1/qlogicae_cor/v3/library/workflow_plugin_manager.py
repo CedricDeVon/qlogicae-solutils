@@ -56,6 +56,7 @@ def _allocate():
                 "data_manager": _WorkflowPluginDataManager,
                 "required_plugins_before_on_setup": {
                     "qlogicae_cor_v3_text_encoding",
+                    "qlogicae_cor_v3_macros",
                     "qlogicae_cor_v3_filesystem_navigation",
                     "qlogicae_cor_v3_script_process",
                     "qlogicae_cor_v3_command",

@@ -95,6 +95,10 @@ def _allocate():
                         data.get("workflowp_mana", {}) or {}
                     )
 
+                case "macros":
+                    return (
+                        data.get("macros", {}) or {}
+                    )
 
                 case "is_enabled":
                     return (

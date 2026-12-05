@@ -52,9 +52,30 @@ def _allocate():
                             "selected_macros_pattern": (
                                 _re().compile(r"\$\{\{\s*([A-Za-z0-9._-]+)\s*\}\}")
                             ),
-                        }
+                        },
+                        "collection": {},
                     }
                 })
+            )
+
+        def read_collection(self):
+            value = (
+                self.read_one_data(
+                    ("collection",)
+                ) or {}
+            )
+            # self.throw_if_invalid_instance(value, (dict),)
+
+            return value
+
+        def write_collection(self, value):
+            # self.throw_if_invalid_instance(value, (dict),)
+
+            return (
+                self.write_one_data(
+                    ("collection",),
+                    value
+                )
             )
 
         def read_selected_identifier_pattern(self):
@@ -63,7 +84,7 @@ def _allocate():
                     ("options", "selected_identifier_pattern",)
                 ) or _re().compile(r"")
             )
-            self.throw_if_invalid_instance(value, (_re()))
+            # self.throw_if_invalid_instance(value, (_re(),))
 
             return value
 
@@ -73,12 +94,12 @@ def _allocate():
                     ("options", "selected_macros_pattern",)
                 ) or _re().compile(r"")
             )
-            self.throw_if_invalid_instance(value, (_re()))
+            # self.throw_if_invalid_instance(value, (_re(),))
 
             return value
 
         def write_selected_identifier_pattern(self, value):
-            self.throw_if_invalid_instance(value, (_re()))
+            # self.throw_if_invalid_instance(value, (_re(),))
 
             return (
                 self.write_one_data(
@@ -88,7 +109,7 @@ def _allocate():
             )
 
         def write_selected_macros_pattern(self, value):
-            self.throw_if_invalid_instance(value, (_re()))
+            # self.throw_if_invalid_instance(value, (_re(),))
             
             return (
                 self.write_one_data(

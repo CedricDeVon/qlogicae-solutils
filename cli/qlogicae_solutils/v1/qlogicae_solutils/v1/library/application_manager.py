@@ -101,6 +101,10 @@ def _allocate():
     "member": "TimeZonePluginManager",
 },
 {
+    "path": "qlogicae_cor.v3.library.macros_plugin_manager",
+    "member": "MacrosPluginManager",
+},
+{
     "path": "qlogicae_cor.v3.library.command_plugin_manager",
     "member": "CommandPluginManager",
 },

@@ -5,7 +5,9 @@ __all__ = (
 _WorkflowManager = None
 _ImportManager = None
 
+_MacrosManager = None
 _KwargsManager = None
+_MacrosPluginDataManager = None
 _CommandPluginDataManager = None
 _HardwarePluginDataManager = None
 _WorkflowPluginDataManager = None
@@ -31,7 +33,9 @@ def _allocate():
             if not _ImportManager:
                 from .import_manager import ImportManager
 
+                global _MacrosManager
                 global _KwargsManager
+                global _MacrosPluginDataManager
                 global _CommandPluginDataManager
                 global _HardwarePluginDataManager
                 global _WorkflowPluginDataManager
@@ -41,6 +45,24 @@ def _allocate():
 
                 _ImportManager = (
                     ImportManager()
+                )
+                _MacrosManager = (
+                    _ImportManager()
+                        .read_singleton()
+                        .import_module(
+                            path="qlogicae_cor.v3.library.macros_manager",
+                            member="MacrosManager",
+                            is_member_callable=True,
+                        )
+                )
+                _MacrosPluginDataManager = (
+                    _ImportManager()
+                        .read_singleton()
+                        .import_module(
+                            path="qlogicae_cor.v3.library.macros_plugin_data_manager",
+                            member="MacrosPluginDataManager",
+                            is_member_callable=True,
+                        )
                 )
                 _HardwarePluginDataManager = (
                     _ImportManager()
@@ -139,6 +161,28 @@ def _allocate():
             if not root_data_workflow_selection:
                 return True
 
+            macros_manager = (
+                _MacrosManager()
+                    .read_singleton()
+            )
+
+            root_data_workflow_macros = (
+                workflow_plugin_data_manager
+                    .read_property(
+                        root_data,
+                        "macros"
+                    )
+            )
+            if root_data_workflow_macros:
+                macros_manager.resolve_values(
+                    root_data_workflow_macros
+                )
+
+            macros_plugin_data_manager = (
+                _MacrosPluginDataManager()
+                    .read_singleton()
+            )
+
             command_plugin_data_manager = (
                 _CommandPluginDataManager()
                     .read_singleton()
@@ -152,7 +196,7 @@ def _allocate():
             functions = (
                 command_plugin_data_manager
                     .read_functions()
-            )
+            )            
 
             def run_workflow_selection(workflow_selection_target):
                 self.throw_if_invalid_instance(
@@ -233,6 +277,18 @@ def _allocate():
                 )
                 if not workflow_selection_jobs:
                     return True
+
+                workflow_selection_macros = (
+                    workflow_plugin_data_manager
+                        .read_property(
+                            workflow_selection,
+                            "macros"
+                        )
+                )
+                if workflow_selection_macros:
+                    macros_manager.resolve_values(
+                        workflow_selection_macros
+                    )
 
                 workflow_selection_filesystem_path = (
                     workflow_plugin_data_manager
@@ -328,12 +384,26 @@ def _allocate():
                         ):
                             continue
 
-                    workflow_selection_job_run = (
+                    workflow_selection_job_macros = (
                         workflow_plugin_data_manager
                             .read_property(
                                 workflow_selection_job,
-                                "run"
+                                "macros"
                             )
+                    )
+                    if workflow_selection_job_macros:
+                        macros_manager.resolve_values(
+                            workflow_selection_job_macros
+                        )
+
+                    workflow_selection_job_run = (
+                        macros_manager.parse_value(
+                            workflow_plugin_data_manager
+                                .read_property(
+                                    workflow_selection_job,
+                                    "run"
+                                )
+                        )
                     )
                     if not workflow_selection_job_run:
                         continue
