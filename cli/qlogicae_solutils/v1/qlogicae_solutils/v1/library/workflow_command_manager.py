@@ -111,7 +111,7 @@ def _allocate():
                 kwargs_manager
                     .format_data(
                         arguments,
-                        { "targets": tuple() },
+                        { "targets": tuple(), "macros": tuple() },
                     )
             )
 

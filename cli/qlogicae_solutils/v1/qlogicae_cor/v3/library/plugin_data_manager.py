@@ -36,9 +36,8 @@ def _allocate():
 
         @plugin_items.setter
         def plugin_items(self, value):
-            if not isinstance(value, (tuple, list)):
-                raise TypeError("")
-
+            self.throw_if_invalid_instance(value, (tuple, list))
+            
             self._plugin_items = value
 
         def construct(self):
@@ -91,8 +90,7 @@ def _allocate():
             self,
             kwargs,
         ):
-            if not isinstance(kwargs, (dict)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(kwargs, (dict))
 
             if "target_filesystem_paths" not in kwargs:
                 kwargs["target_filesystem_paths"] = tuple()
@@ -119,50 +117,42 @@ def _allocate():
                 kwargs.get("target_filesystem_paths", tuple()) or tuple()
             )
 
-            if not isinstance(target_filesystem_paths, (tuple, list)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(target_filesystem_paths, (tuple, list))
 
             is_recursive = (
                 kwargs.get("is_recursive", True)
             )
-            if not isinstance(is_recursive, (bool)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(is_recursive, (bool))
 
             is_export_call_enabled = (
                 kwargs.get("is_export_call_enabled", True)
             )
-            if not isinstance(is_export_call_enabled, (bool)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(is_export_call_enabled, (bool))
 
             internal_objects = (
                 kwargs.get("internal_objects", tuple()) or tuple()
             )
-            if not isinstance(internal_objects, (tuple, list)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(internal_objects, (tuple, list))
 
             internal_modules = (
                 kwargs.get("internal_modules", tuple()) or tuple()
             )
-            if not isinstance(internal_modules, (tuple, list)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(internal_modules, (tuple, list))
 
             external_objects = (
                 kwargs.get("external_objects", tuple()) or tuple()
             )
-            if not isinstance(external_objects, (tuple, list)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(external_objects, (tuple, list))
 
             internal_data = (
                 kwargs.get("internal_data", tuple()) or tuple()
             )
-            if not isinstance(internal_data, (tuple, list)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(internal_data, (tuple, list))
 
             initial_data = (
                 kwargs.get("initial_data", {}) or {}
             )
-            if not isinstance(initial_data, (dict)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(initial_data, (dict))
 
             object_merge_manager = (
                 _ObjectMergeManager()
@@ -194,19 +184,17 @@ def _allocate():
             if is_export_call_enabled:
                 temporary_plugin_items = []
                 for plugin_item in plugin_items:
-                    if not isinstance(plugin_item, (object)):
-                        raise TypeError("")
+                    self.throw_if_invalid_instance(plugin_item, (object))
 
                     export_plugin_data_values = (
                         self.export_plugin(plugin_item)
                     )
                     if isinstance(export_plugin_data_values, (tuple, list)):
                         for export_plugin_data_value in export_plugin_data_values:
-                            if not isinstance(
+                            self.throw_if_invalid_instance(
                                 export_plugin_data_value,
                                 (dict)
-                            ):
-                                raise TypeError("")
+                            )
 
                             temporary_plugin_items.append(
                                 (plugin_item, export_plugin_data_value,)
@@ -248,12 +236,10 @@ def _allocate():
 
             if is_export_call_enabled:
                 for plugin_item in plugin_items:
-                    if not isinstance(plugin_item, (tuple, list)):
-                        raise TypeError("")
+                    self.throw_if_invalid_instance(plugin_item, (tuple, list))
 
                     plugin_item_export_data = plugin_item[1]
-                    if not isinstance(plugin_item_export_data, (dict)):
-                        raise TypeError("")
+                    self.throw_if_invalid_instance(plugin_item_export_data, (dict))
 
                     plugin_item_export_data_key_path = (
                         plugin_item_export_data.get(
@@ -302,8 +288,7 @@ def _allocate():
             self,
             root_key_path
         ):
-            if not isinstance(root_key_path, (str)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(root_key_path, (str))
 
             value_cache_storage_manager = (
                 _ValueCacheStorageManager()
@@ -326,11 +311,8 @@ def _allocate():
             root_key_path,
             key_path,
         ):
-            if not isinstance(root_key_path, (str)):
-                raise TypeError("")
-
-            if not isinstance(key_path, (tuple, list)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(root_key_path, (str))
+            self.throw_if_invalid_instance(key_path, (tuple, list))
 
             value_cache_storage_manager = (
                 _ValueCacheStorageManager()
@@ -353,8 +335,7 @@ def _allocate():
             root_key_path,
             value
         ):
-            if not isinstance(root_key_path, (str)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(root_key_path, (str))
 
             value_cache_storage_manager = (
                 _ValueCacheStorageManager()
@@ -380,11 +361,8 @@ def _allocate():
             key_path,
             value,
         ):
-            if not isinstance(root_key_path, (str)):
-                raise TypeError("")
-
-            if not isinstance(key_path, (tuple, list)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(root_key_path, (str))
+            self.throw_if_invalid_instance(key_path, (tuple, list))
 
             value_cache_storage_manager = (
                 _ValueCacheStorageManager()
@@ -409,11 +387,8 @@ def _allocate():
             root_key_path,
             key_path,
         ):
-            if not isinstance(root_key_path, (str)):
-                raise TypeError("")
-
-            if not isinstance(key_path, (tuple, list)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(root_key_path, (str))
+            self.throw_if_invalid_instance(key_path, (tuple, list))
 
             value_cache_storage_manager = (
                 _ValueCacheStorageManager()
@@ -436,8 +411,7 @@ def _allocate():
             self,
             root_key_path,
         ):
-            if not isinstance(root_key_path, (str)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(root_key_path, (str))
 
             value_cache_storage_manager = (
                 _ValueCacheStorageManager()
@@ -457,8 +431,7 @@ def _allocate():
             )
 
         def read_plugin_data_layer(self, plugin_item):
-            if not isinstance(plugin_item, (dict)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(plugin_item, (dict))
 
             return (
                 plugin_item.get(
@@ -468,8 +441,7 @@ def _allocate():
             )
 
         def setup_plugin_data_kwargs(self, kwargs):
-            if not isinstance(kwargs, (dict)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(kwargs, (dict))
 
             if "layer" not in kwargs:
                 kwargs["layer"] = 0
@@ -507,8 +479,7 @@ def _allocate():
             self,
             kwargs
         ):
-            if not isinstance(kwargs, (dict)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(kwargs, (dict))
 
             kwargs = (
                 self.setup_plugin_data_kwargs(

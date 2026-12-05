@@ -30,8 +30,7 @@ def _allocate():
 
         @is_registered_plugin_check_enabled.setter
         def is_registered_plugin_check_enabled(self, value):
-            if not isinstance(value, (bool)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(value, (bool))
 
             self._is_registered_plugin_check_enabled = value
 
@@ -41,8 +40,7 @@ def _allocate():
 
         @registered_plugins_on_setup.setter
         def registered_plugins_on_setup(self, value):
-            if not isinstance(value, (set)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(value, (set))
 
             self._registered_plugins_on_setup = value
 
@@ -52,8 +50,7 @@ def _allocate():
 
         @registered_plugins_on_run.setter
         def registered_plugins_on_run(self, value):
-            if not isinstance(value, (set)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(value, (set))
 
             self._registered_plugins_on_run = value
 
@@ -63,8 +60,7 @@ def _allocate():
 
         @registered_plugins_on_shutdown.setter
         def registered_plugins_on_shutdown(self, value):
-            if not isinstance(value, (set)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(value, (set))
 
             self._registered_plugins_on_shutdown = value
 
@@ -128,8 +124,7 @@ def _allocate():
             return self._registered_plugins_on_shutdown
 
         def run(self, kwargs):
-            if not isinstance(kwargs, (dict)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(kwargs, (dict))
 
             result = True
             result = (
@@ -143,8 +138,7 @@ def _allocate():
             is_registered_plugin_check_enabled = (
                 kwargs.get("is_registered_plugin_check_enabled", True)
             )
-            if not isinstance(is_registered_plugin_check_enabled, (bool)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(is_registered_plugin_check_enabled, (bool))
 
             self._is_registered_plugin_check_enabled = (
                 is_registered_plugin_check_enabled
@@ -153,20 +147,17 @@ def _allocate():
             is_setup_enabled = (
                 kwargs.get("is_setup_enabled", True)
             )
-            if not isinstance(is_setup_enabled, (bool)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(is_setup_enabled, (bool))
 
             is_run_enabled = (
                 kwargs.get("is_run_enabled", True)
             )
-            if not isinstance(is_run_enabled, (bool)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(is_run_enabled, (bool))
 
             is_shutdown_enabled = (
                 kwargs.get("is_shutdown_enabled", True)
             )
-            if not isinstance(is_shutdown_enabled, (bool)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(is_shutdown_enabled, (bool))
 
             if is_setup_enabled:
                 result = (
@@ -186,8 +177,7 @@ def _allocate():
             return result
 
         def export_plugins(self, kwargs):
-            if not isinstance(kwargs, (dict)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(kwargs, (dict))
 
             kwargs = (
                 self.write_export_plugin_kwargs(
@@ -212,8 +202,7 @@ def _allocate():
             return plugin_items
 
         def write_export_plugin_kwargs(self, kwargs):
-            if not isinstance(kwargs, (dict)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(kwargs, (dict))
 
             filesystem_navigation_plugin_data_manager = (
                 _FilesystemNavigationPluginDataManager()
@@ -290,12 +279,8 @@ def _allocate():
             callback,
             is_reversed=False,
         ):
-            if not callable(callback):
-                raise TypeError("")
-
-            if not isinstance(is_reversed, (bool)):
-                raise TypeError("")
-
+            self.throw_if_invalid_callable(callback)
+            self.throw_if_invalid_instance(is_reversed, (bool))
 
             plugin_data_manager = (
                 _PluginDataManager().read_singleton()
@@ -315,8 +300,7 @@ def _allocate():
             )
 
             for plugin_item in plugin_items:
-                if not plugin_item:
-                    raise TypeError("")
+                self.throw_if_undefined(plugin_item)
 
                 result = (
                     callback(
@@ -330,8 +314,7 @@ def _allocate():
             self,
             plugin_item,
         ):
-            if not plugin_item:
-                raise TypeError("")
+            self.throw_if_undefined(plugin_item)
 
             self.run_optional_registered_plugin_check(
                 plugin_item,
@@ -351,8 +334,7 @@ def _allocate():
             self,
             plugin_item,
         ):
-            if not plugin_item:
-                raise TypeError("")
+            self.throw_if_undefined(plugin_item)
 
             self.run_optional_registered_plugin_check(
                 plugin_item,
@@ -372,8 +354,7 @@ def _allocate():
             self,
             plugin_item,
         ):
-            if not plugin_item:
-                raise TypeError("")
+            self.throw_if_undefined(plugin_item)
 
             self.run_optional_registered_plugin_check(
                 plugin_item,
@@ -396,11 +377,8 @@ def _allocate():
             method_name_2,
             registered_plugins,
         ):
-            if (
-                not plugin_item or
-                not isinstance(method_name_2, (str))
-            ):
-                raise TypeError("")
+            self.throw_if_undefined(plugin_item)
+            self.throw_if_invalid_instance(method_name_2, (str))
 
             plugin_method_1 = (
                 getattr(
@@ -445,17 +423,15 @@ def _allocate():
                     plugin_method_3()
                 )
 
-                if (
-                    not required_plugins
+                self.throw_if_invalid(
+                    required_plugins
                         .issubset(
                             registered_plugins
-                        )
-                ):
-                    raise ValueError(
-                        f"plugin '{plugin_name}' requires "
-                        f"'{required_plugins}' plugin(s) before "
-                        f"'{check_name}()' execution"
-                    )
+                        ),
+                    f"plugin '{plugin_name}' requires "
+                    f"'{required_plugins}' plugin(s) before "
+                    f"'{check_name}()' execution"
+                )
 
                 if plugin_name:
                     registered_plugins.add(
@@ -469,11 +445,8 @@ def _allocate():
             plugin_item,
             method_name,
         ):
-            if not plugin_item:
-                raise TypeError("")
-
-            if not isinstance(method_name, (str)):
-                raise TypeError("")
+            self.throw_if_undefined(plugin_item)
+            self.throw_if_invalid_instance(method_name, (str))
 
             result = True
             plugin_method = (
@@ -485,8 +458,7 @@ def _allocate():
             )
 
             if plugin_method:
-                if not callable(plugin_method):
-                    raise TypeError("")
+                self.throw_if_invalid_callable(plugin_method)
 
                 result = (
                     plugin_method() and result
@@ -497,8 +469,7 @@ def _allocate():
             )
 
         def setup_plugin_objects(self, targets):
-            if not isinstance(targets, (tuple, list)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(targets, (tuple, list))
 
             if not targets:
                 return tuple()
@@ -510,8 +481,8 @@ def _allocate():
 
             plugin_batch = []
             for target in targets:
-                if not isinstance(target, (dict)) or not target:
-                    raise TypeError("")
+                self.throw_if_invalid_instance(target, (dict))
+                self.throw_if_undefined(target)
 
                 path = (
                     target.get(
@@ -519,8 +490,8 @@ def _allocate():
                         ""
                     ) or ""
                 )
-                if not isinstance(path, (str)) or not path:
-                    raise TypeError("")
+                self.throw_if_invalid_instance(path, (str))
+                self.throw_if_undefined(path)
 
                 member = (
                     target.get(
@@ -528,8 +499,8 @@ def _allocate():
                         ""
                     ) or ""
                 )
-                if not isinstance(member, (str)) or not member:
-                    raise TypeError("")
+                self.throw_if_invalid_instance(member, (str))
+                self.throw_if_undefined(member)
 
                 is_member_callable = (
                     target.get(
@@ -537,8 +508,7 @@ def _allocate():
                         True
                     )
                 )
-                if not isinstance(is_member_callable, (bool)):
-                    raise TypeError("")
+                self.throw_if_invalid_instance(is_member_callable, (bool))
 
                 plugin_manager = (
                     external_dependency_manager.import_module(

@@ -130,6 +130,13 @@ def _allocate():
                     ()
                 ) or ()
             )
+            
+            workflow_macros = (
+                kwargs.get(
+                    "macros",
+                    ()
+                ) or ()
+            )
 
             if not workflow_selections:
                 return True
@@ -165,6 +172,11 @@ def _allocate():
                 _MacrosManager()
                     .read_singleton()
             )
+
+            if workflow_macros:
+                macros_manager.resolve_values(
+                    workflow_macros
+                )
 
             root_data_workflow_macros = (
                 workflow_plugin_data_manager

@@ -61,12 +61,8 @@ def _allocate():
             if defaults is None:
                 defaults = {}
 
-            if not isinstance(values, dict):
-                raise ValueError("'values' must be a dictionary")
-
-            if not isinstance(defaults, dict):
-                raise ValueError("'defaults' must be a dictionary")
-
+            self.throw_if_invalid_instance(values, dict)
+            self.throw_if_invalid_instance(defaults, dict)
             self._values = values
             self._defaults = defaults
 
@@ -78,8 +74,7 @@ def _allocate():
 
         @values.setter
         def values(self, value):
-            if not isinstance(value, dict):
-                raise ValueError("'values' must be a dictionary")
+            self.throw_if_invalid_instance(value, dict)
 
             self._values = value
 
@@ -89,8 +84,7 @@ def _allocate():
 
         @defaults.setter
         def defaults(self, value):
-            if not isinstance(value, dict):
-                raise ValueError("'defaults' must be a dictionary")
+            self.throw_if_invalid_instance(value, dict)
 
             self._defaults = value
 
@@ -115,8 +109,8 @@ def _allocate():
             return typename
 
         def read_specified_cache(self, typename="values"):
-            if not isinstance(typename, (str)) or not typename:
-                raise TypeError("")
+            self.throw_if_invalid_instance(typename, (str))
+            self.throw_if_undefined(typename)
 
             typename = self._normalize_typename(typename)
 
@@ -126,11 +120,9 @@ def _allocate():
             return self._defaults
 
         def _get_item_from_cache(self, key_path, typename):
-            if not isinstance(key_path, (tuple, list)):
-                raise TypeError("")
-
-            if not isinstance(typename, (str)) or not typename:
-                raise TypeError("")
+            self.throw_if_invalid_instance(key_path, (tuple, list))
+            self.throw_if_invalid_instance(typename, (str))
+            self.throw_if_undefined(typename)
 
             cache = self.read_specified_cache(typename)
 
@@ -154,11 +146,9 @@ def _allocate():
             return True, cache
 
         def _get_item(self, key_path, typename="values"):
-            if not isinstance(key_path, (tuple, list)):
-                raise TypeError("")
-
-            if not isinstance(typename, (str)) or not typename:
-                raise TypeError("")
+            self.throw_if_invalid_instance(key_path, (tuple, list))
+            self.throw_if_invalid_instance(typename, (str))
+            self.throw_if_undefined(typename)
 
             key_path = self._normalize_keys(key_path)
             typename = self._normalize_typename(typename)
@@ -177,11 +167,9 @@ def _allocate():
             )
 
         def is_key_found(self, key_path, typename="values"):
-            if not isinstance(key_path, (tuple, list)):
-                raise TypeError("")
-
-            if not isinstance(typename, (str)) or not typename:
-                raise TypeError("")
+            self.throw_if_invalid_instance(key_path, (tuple, list))
+            self.throw_if_invalid_instance(typename, (str))
+            self.throw_if_undefined(typename)
 
             found, _ = self._get_item(
                 key_path,
@@ -191,11 +179,9 @@ def _allocate():
             return found
 
         def read_one_data(self, key_path, typename="values"):
-            if not isinstance(key_path, (tuple, list)):
-                raise TypeError("")
-
-            if not isinstance(typename, (str)) or not typename:
-                raise TypeError("")
+            self.throw_if_invalid_instance(key_path, (tuple, list))
+            self.throw_if_invalid_instance(typename, (str))
+            self.throw_if_undefined(typename)
 
             found, item = self._get_item(
                 key_path,
@@ -210,14 +196,10 @@ def _allocate():
             typename="values",
             create_missing=True,
         ):
-            if not isinstance(key_path, (tuple, list)):
-                raise TypeError("")
-
-            if not isinstance(typename, (str)) or not typename:
-                raise TypeError("")
-
-            if not isinstance(create_missing, (bool)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(key_path, (tuple, list))
+            self.throw_if_invalid_instance(typename, (str))
+            self.throw_if_undefined(typename)
+            self.throw_if_invalid_instance(create_missing, (bool))
 
             key_path = self._normalize_keys(key_path)
             typename = self._normalize_typename(typename)
@@ -263,14 +245,10 @@ def _allocate():
             typename="values",
             create_missing=True,
         ):
-            if not isinstance(key_path, (tuple, list)):
-                raise TypeError("")
-
-            if not isinstance(typename, (str)) or not typename:
-                raise TypeError("")
-
-            if not isinstance(create_missing, (bool)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(key_path, (tuple, list))
+            self.throw_if_invalid_instance(typename, (str))
+            self.throw_if_undefined(typename)
+            self.throw_if_invalid_instance(create_missing, (bool))
 
             typename = self._normalize_typename(typename)
 
@@ -311,21 +289,16 @@ def _allocate():
         def write_all_data(self, values=None):
             value = values or {}
 
-            if not isinstance(value, dict):
-                raise TypeError(
-                    "'values' must be a dictionary"
-                )
+            self.throw_if_invalid_instance(value, (dict))
 
             self._values = value
 
             return True
 
         def remove_one_data(self, key_path, typename="values"):
-            if not isinstance(key_path, (tuple, list)):
-                raise TypeError("")
-
-            if not isinstance(typename, (str)) or not typename:
-                raise TypeError("")
+            self.throw_if_invalid_instance(key_path, (tuple, list))
+            self.throw_if_invalid_instance(typename, (str))
+            self.throw_if_undefined(typename)
 
             typename = self._normalize_typename(typename)
 
@@ -362,8 +335,8 @@ def _allocate():
             return True
 
         def remove_all_data(self, typename="values"):
-            if not isinstance(typename, (str)) or not typename:
-                raise TypeError("")
+            self.throw_if_invalid_instance(typename, (str))
+            self.throw_if_undefined(typename)
 
             cache = self.read_specified_cache(typename)
 
@@ -372,11 +345,10 @@ def _allocate():
             return True
 
         def display_one_data(self, key_path, typename="values"):
-            if not isinstance(key_path, (tuple, list)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(key_path, (tuple, list))
 
-            if not isinstance(typename, (str)) or not typename:
-                raise TypeError("")
+            self.throw_if_invalid_instance(typename, (str))
+            self.throw_if_undefined(typename)
 
             found, item = self._get_item(
                 key_path,
@@ -399,8 +371,8 @@ def _allocate():
             return True
 
         def display_all_data(self, typename="values"):
-            if not isinstance(typename, (str)) or not typename:
-                raise TypeError("")
+            self.throw_if_invalid_instance(typename, (str))
+            self.throw_if_undefined(typename)
 
             cache = self.read_specified_cache(typename)
 

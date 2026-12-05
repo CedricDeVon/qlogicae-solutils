@@ -89,7 +89,21 @@ def _allocate():
                                         "type": str,
                                         "nargs": "+",
                                     }
-                                }
+                                },
+                                {
+                                    "args": (
+                                        "--macros",
+                                        "-m"
+                                    ),
+                                    "kwargs": {
+                                        "dest": "macros",
+                                        "help": "Workflow macros.",
+                                        "required": False,
+                                        "default": (),
+                                        "type": lambda value: value.split("=", 1),
+                                        "nargs": "+",
+                                    }
+                                },
                             ],
                         },
                     ],

@@ -185,8 +185,6 @@ def _allocate():
 
             return True
 
-
-
         def parse_value(self, value):
             if isinstance(value, str):
                 macros_plugin_data_manager = (
