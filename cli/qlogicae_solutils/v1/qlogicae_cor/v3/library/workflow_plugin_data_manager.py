@@ -103,22 +103,24 @@ def _allocate():
                 )
             )
 
-        def read_workflow_property(self, workflow_name, property_name, data):
+        def read_workflow_property(self, data, property_name, workflow_name="", job_name=""):
             self.throw_if_invalid_instance(workflow_name, (str))
+            self.throw_if_invalid_instance(job_name, (str))
             self.throw_if_invalid_instance(property_name, (str))
             self.throw_if_invalid_instance(data, (dict))
 
             match property_name:
-                case "workflow":
+                case "targets":
                     value = (
-                        data.get("workflowp_mana", {}) or {}
+                        data.get("targets", tuple()) or tuple()
                     )
 
                     self.throw_if_invalid_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
-                        (dict)
+                        (tuple, list),
+                        workflow_name,
+                        job_name,
                     )
                     return value
 
@@ -128,10 +130,53 @@ def _allocate():
                     )
 
                     self.throw_if_invalid_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
-                        (dict)
+                        (dict),
+                        workflow_name,
+                        job_name,
+                    )
+                    return value
+
+                case "raw_data":
+                    value = (
+                        data.get("raw_data", {}) or {}
+                    )
+
+                    self.throw_if_invalid_workflow_property(
+                        property_name,
+                        value,
+                        (dict),
+                        workflow_name,
+                        job_name,
+                    )
+                    return value
+
+                case "workflow":
+                    value = (
+                        data.get("workflow", {}) or {}
+                    )
+
+                    self.throw_if_invalid_workflow_property(
+                        property_name,
+                        value,
+                        (dict),
+                        workflow_name,
+                        job_name,
+                    )
+                    return value
+
+                case "name":
+                    value = (
+                        data.get("name", "") or ""
+                    )
+
+                    self.throw_if_invalid_workflow_property(
+                        property_name,
+                        value,
+                        (str),
+                        workflow_name,
+                        job_name,
                     )
                     return value
 
@@ -141,10 +186,11 @@ def _allocate():
                     )
 
                     self.throw_if_invalid_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
-                        (bool)
+                        (bool),
+                        workflow_name,
+                        job_name,
                     )
                     return value
 
@@ -154,10 +200,11 @@ def _allocate():
                     )
 
                     self.throw_if_invalid_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
-                        (bool)
+                        (bool),
+                        workflow_name,
+                        job_name,
                     )
                     return value
 
@@ -167,10 +214,11 @@ def _allocate():
                     )
 
                     self.throw_if_invalid_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
-                        (set)
+                        (set),
+                        workflow_name,
+                        job_name,
                     )
                     return value
 
@@ -180,10 +228,11 @@ def _allocate():
                     )
 
                     self.throw_if_invalid_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
-                        (set)
+                        (set),
+                        workflow_name,
+                        job_name,
                     )
                     return value
 
@@ -193,10 +242,11 @@ def _allocate():
                     )
 
                     self.throw_if_invalid_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
-                        (set)
+                        (set),
+                        workflow_name,
+                        job_name,
                     )
                     return value
 
@@ -206,10 +256,11 @@ def _allocate():
                     )
 
                     self.throw_if_invalid_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
-                        (set)
+                        (set),
+                        workflow_name,
+                        job_name,
                     )
                     return value
 
@@ -218,10 +269,11 @@ def _allocate():
                         data.get("process_type", "") or ""
                     )
                     self.throw_if_invalid_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
                         (str),
+                        workflow_name,
+                        job_name,
                     )
 
                     script_process_plugin_data_manager = (
@@ -239,10 +291,11 @@ def _allocate():
                         )                        
 
                     self.throw_if_not_collection_item_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
                         valid_script_process_types,
+                        workflow_name,
+                        job_name,
                     )
                     
                     return value
@@ -252,10 +305,11 @@ def _allocate():
                         data.get("encoding_type", "") or ""
                     )
                     self.throw_if_invalid_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
-                        (str)
+                        (str),
+                        workflow_name,
+                        job_name,
                     )
 
                     if not value:
@@ -276,10 +330,11 @@ def _allocate():
                     )
 
                     self.throw_if_invalid_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
-                        (bool)
+                        (bool),
+                        workflow_name,
+                        job_name,
                     )
                     return value
 
@@ -289,10 +344,11 @@ def _allocate():
                     )
 
                     self.throw_if_invalid_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
-                        (bool)
+                        (bool),
+                        workflow_name,
+                        job_name,
                     )
                     return value
 
@@ -302,10 +358,11 @@ def _allocate():
                     )
 
                     self.throw_if_invalid_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
-                        (float, int)
+                        (float, int),
+                        workflow_name,
+                        job_name,
                     )
                     return value
 
@@ -315,10 +372,11 @@ def _allocate():
                     )
 
                     self.throw_if_invalid_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
-                        (dict)
+                        (dict),
+                        workflow_name,
+                        job_name,
                     )
                     return value
 
@@ -330,10 +388,11 @@ def _allocate():
                         ) or ""
                     )
                     self.throw_if_invalid_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
-                        (_pathlib().Path, str)
+                        (_pathlib().Path, str),
+                        workflow_name,
+                        job_name,
                     )
                     
                     if not value:
@@ -354,10 +413,11 @@ def _allocate():
                     )
 
                     self.throw_if_invalid_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
-                        (tuple, list)
+                        (tuple, list),
+                        workflow_name,
+                        job_name,
                     )
                     return value
 
@@ -366,19 +426,28 @@ def _allocate():
                         data.get("run", "") or ""
                     )
 
+                    self.throw_if_undefined_workflow_property(
+                        property_name,
+                        value,
+                        workflow_name,
+                        job_name,
+                    )
+
                     if not callable(value):
                         self.throw_if_invalid_workflow_property(
-                            workflow_name,
                             property_name,
                             value,
-                            (str)
+                            (str),
+                            workflow_name,
+                            job_name,
                         )
 
                     else:
                         self.throw_if_invalid_callable_workflow_property(
-                            workflow_name,
                             property_name,
                             value,
+                            workflow_name,
+                            job_name,
                         )
 
                     return value
@@ -389,10 +458,11 @@ def _allocate():
                     )
 
                     self.throw_if_invalid_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
-                        (dict)
+                        (dict),
+                        workflow_name,
+                        job_name,
                     )
                     return value
 
@@ -402,10 +472,11 @@ def _allocate():
                     )
 
                     self.throw_if_invalid_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
-                        (tuple, list)
+                        (tuple, list),
+                        workflow_name,
+                        job_name,
                     )
                     return value
 
@@ -415,10 +486,11 @@ def _allocate():
                     )
 
                     self.throw_if_invalid_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
-                        (dict)
+                        (dict),
+                        workflow_name,
+                        job_name,
                     )
                     return value
 
@@ -428,10 +500,11 @@ def _allocate():
                     )
 
                     self.throw_if_invalid_workflow_property(
-                        workflow_name,
                         property_name,
                         value,
-                        (dict)
+                        (dict),
+                        workflow_name,
+                        job_name,
                     )
                     return value
 
@@ -442,9 +515,10 @@ def _allocate():
 
                     if value:
                         self.throw_if_invalid_callable_workflow_property(
-                            workflow_name,
                             property_name,
                             value,
+                            workflow_name,
+                            job_name,
                         )
 
                     return value
@@ -456,9 +530,10 @@ def _allocate():
 
                     if value:
                         self.throw_if_invalid_callable_workflow_property(
-                            workflow_name,
                             property_name,
                             value,
+                            workflow_name,
+                            job_name,
                         )
                         
                     return value
@@ -470,9 +545,10 @@ def _allocate():
 
                     if value:
                         self.throw_if_invalid_callable_workflow_property(
-                            workflow_name,
                             property_name,
                             value,
+                            workflow_name,
+                            job_name,
                         )
                         
                     return value
@@ -484,9 +560,10 @@ def _allocate():
 
                     if value:
                         self.throw_if_invalid_callable_workflow_property(
-                            workflow_name,
                             property_name,
                             value,
+                            workflow_name,
+                            job_name,
                         )
                         
                     return value
@@ -498,9 +575,10 @@ def _allocate():
 
                     if value:
                         self.throw_if_invalid_callable_workflow_property(
-                            workflow_name,
                             property_name,
                             value,
+                            workflow_name,
+                            job_name,
                         )
                         
                     return value
@@ -508,16 +586,38 @@ def _allocate():
                 case _:
                     raise AttributeError(
                         f"property '{property_name}', "
-                        f"within '${workflow_name}', "
+                        f"{f"of '{job_name}' job, " if job_name else ""}"
+                        f"{f"within '{workflow_name}' workflow, " if workflow_name else ""}"
                         f"does not exist"
                     )
 
+        def throw_if_undefined_workflow_property(
+            self,
+            property_name,
+            value,
+            workflow_name="",
+            job_name="",
+        ):
+            try:
+                self.throw_if_undefined(
+                    value,
+                )
+
+            except Exception as exception:
+                raise TypeError(
+                    f"value(s) of '{property_name}' property, "
+                    f"{f"of '{job_name}' job, " if job_name else ""}"
+                    f"{f"within '{workflow_name}' workflow, " if workflow_name else ""}"
+                    f"must not be undefined"
+                )
+
         def throw_if_invalid_workflow_property(
             self,
-            workflow_name,
             property_name,
             value,
             types,
+            workflow_name="",
+            job_name="",
         ):
             try:
                 self.throw_if_invalid_instance(
@@ -527,16 +627,18 @@ def _allocate():
 
             except Exception as exception:
                 raise TypeError(
-                    f"value(s) within '{property_name}' property, "
-                    f"within '{workflow_name}' workflow, "
+                    f"value(s) of '{property_name}' property, "
+                    f"{f"of '{job_name}' job, " if job_name else ""}"
+                    f"{f"within '{workflow_name}' workflow, " if workflow_name else ""}"
                     f"must match with '{types}' type(s)"
                 )
 
         def throw_if_invalid_callable_workflow_property(
             self,
-            workflow_name,
             property_name,
             value,
+            workflow_name="",
+            job_name="",
         ):
             try:
                 self.throw_if_invalid_callable(
@@ -545,17 +647,19 @@ def _allocate():
 
             except Exception as exception:
                 raise TypeError(
-                    f"value(s) within '{property_name}' property, "
-                    f"within '{workflow_name}' workflow, "
+                    f"value(s) of '{property_name}' property, "
+                    f"{f"of '{job_name}' job, " if job_name else ""}"
+                    f"{f"within '{workflow_name}' workflow, " if workflow_name else ""}"
                     f"must match with 'funcntion' type(s)"
                 )
 
         def throw_if_not_collection_item_workflow_property(
             self,
-            workflow_name,
             property_name,
             value,
             types,
+            workflow_name="",
+            job_name="",
         ):
             try:
                 self.throw_if_not_collection_item(
@@ -566,7 +670,8 @@ def _allocate():
             except Exception as exception:
                 raise AttributeError(
                     f"value(s) within '{property_name}' property, "
-                    f"within '{workflow_name}' workflow, "
+                    f"{f"of '{job_name}' job, " if job_name else ""}"
+                    f"{f"of '{workflow_name}' workflow, " if workflow_name else ""}"
                     f"must match with '{types}' option(s)"
                 )
 

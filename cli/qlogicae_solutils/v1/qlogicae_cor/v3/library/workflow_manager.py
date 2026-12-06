@@ -122,122 +122,515 @@ def _allocate():
             return True
 
         def run_workflow_selections(self, kwargs):        
-            self.throw_if_invalid_instance(kwargs, (dict))
+            def handle_pre_execution(kwargs, workflow_name="", job_name=""):
+                workflow_selection_delay = (
+                    workflow_plugin_data_manager
+                        .read_workflow_property(
+                            kwargs,
+                            "delay",
+                            workflow_name,
+                            job_name,
+                        )
+                )
+                if workflow_selection_delay:                    
+                    script_process_delay_manager.delay_process(
+                        workflow_selection_delay
+                    )
 
-            workflow_selections = (
-                kwargs.get(
-                    "targets",
-                    ()
-                ) or ()
-            )
-            self.throw_if_invalid_instance(
-                workflow_selections,
-                (tuple, list)
-            )
-            
-            workflow_macros = (
-                kwargs.get(
-                    "macros",
-                    ()
-                ) or ()
-            )
-            self.throw_if_invalid_instance(
-                workflow_macros,
-                (tuple, list)
-            )
+                callbacks = (
+                    workflow_plugin_data_manager
+                        .read_workflow_property(
+                            kwargs,
+                            "callbacks",
+                            workflow_name,
+                            job_name,
+                        )
+                )
+                callback = (
+                    workflow_plugin_data_manager
+                        .read_workflow_property(
+                            callbacks,
+                            "on_pre_run",
+                            workflow_name,
+                            job_name,
+                        )
+                )
 
-            if not workflow_selections:
+                if callback:
+                    callback()
+
                 return True
+
+            def handle_warnings(kwargs, workflow_name="", job_name=""):
+                callbacks = (
+                    workflow_plugin_data_manager
+                        .read_workflow_property(
+                            kwargs,
+                            "callbacks",
+                            workflow_name,
+                            job_name,
+                        )
+                )
+                callback = (
+                    workflow_plugin_data_manager
+                        .read_workflow_property(
+                            callbacks,
+                            "on_warning",
+                            workflow_name,
+                            job_name,
+                        )
+                )
+
+                if callback:
+                    callback()
+
+                return True
+
+            def handle_post_execution(kwargs, result, workflow_name="", job_name=""):        
+                callbacks = (
+                    workflow_plugin_data_manager
+                        .read_workflow_property(
+                            kwargs,
+                            "callbacks",
+                            workflow_name,
+                            job_name,
+                        )
+                )    
+                callback_on_success = (
+                    workflow_plugin_data_manager
+                        .read_workflow_property(
+                            callbacks,
+                            "on_success",
+                            workflow_name,
+                            job_name,
+                        )
+                )
+                callback_on_failure = (
+                    workflow_plugin_data_manager
+                        .read_workflow_property(
+                            callbacks,
+                            "on_failure",
+                            workflow_name,
+                            job_name,
+                        )
+                )
+                callback_on_post_run = (
+                    workflow_plugin_data_manager
+                        .read_workflow_property(
+                            callbacks,
+                            "on_post_run",
+                            workflow_name,
+                            job_name,
+                        )
+                )
+
+                if result:
+                    if callback_on_success:
+                        callback_on_success()
+                else:
+                    if callback_on_failure:
+                        callback_on_failure()
+
+                if callback_on_post_run:
+                    callback_on_post_run()
+
+                return True
+
+            def handle_platform_support_evaluation(
+                kwargs,                
+                workflow_name="",
+                job_name="",
+            ):
+                current_platform = (
+                    hardware_plugin_data_manager
+                        .read_platform()
+                )
+                included_platforms = (
+                    workflow_plugin_data_manager
+                        .read_workflow_property(
+                            kwargs,
+                            "platforms_included",
+                        )
+                )
+                excluded_platforms = (
+                    workflow_plugin_data_manager
+                        .read_workflow_property(
+                            kwargs,
+                            "platforms_excluded",
+                        )
+                )            
+
+                if (
+                    not included_platforms and
+                    not excluded_platforms
+                ):  
+                    return True
+
+                if (
+                    excluded_platforms and
+                    current_platform in excluded_platforms
+                ):              
+                    print(
+                        f"Warning: "
+                        f"operation skipped. "
+                        f"platform '{current_platform}' "
+                        f"{f"of '{job_name}' job, " if job_name else ""}"
+                        f"{f"within '{workflow_name}' workflow, " if workflow_name else ""}"
+                        f"is excluded together with '{excluded_platforms}'"
+                    )      
+                    handle_warnings(
+                        kwargs,
+                        workflow_name,
+                        job_name,
+                    )
+                    return False
+
+                if (
+                    included_platforms and
+                    current_platform not in included_platforms
+                ):
+                    print(
+                        f"Warning: "
+                        f"operation skipped. "
+                        f"platform '{current_platform}' "
+                        f"{f"of '{job_name}' job, " if job_name else ""}"
+                        f"{f"within '{workflow_name}' workflow, " if workflow_name else ""}"
+                        f"is not included in '{included_platforms}'"
+                    )    
+                    handle_warnings(
+                        kwargs,
+                        workflow_name,
+                        job_name,
+                    )
+                    return False   
+
+                return True
+
+            def handle_is_enabled_evaluation(
+                kwargs,
+                workflow_name="",
+                job_name="",
+            ):
+                is_enabled = (
+                    workflow_plugin_data_manager
+                        .read_workflow_property(
+                            kwargs,
+                            "is_enabled",
+                        )
+                )
+                if not is_enabled:
+                    print(
+                        f"Warning: "
+                        f"operation skipped. "
+                        "value within 'is_enabled' property "
+                        f"{f"of '{job_name}' job, " if job_name else ""}"
+                        f"{f"within '{workflow_name}' workflow, " if workflow_name else ""}"
+                        "is set to 'false'"
+                    )
+                    handle_warnings(
+                        kwargs,
+                        workflow_name,
+                        job_name,
+                    )
+                    return False
+                
+                return True
+
+            def handle_targets_kwargs(
+                kwargs,
+            ):
+                selections = (
+                    workflow_plugin_data_manager
+                        .read_workflow_property(
+                            kwargs,
+                            "targets",
+                        )
+                )
+                if not selections:
+                    print(
+                        f"Warning: "
+                        f"operation skipped. "
+                        "no workflows have been selected"
+                    )
+                
+                return selections
+
+            def handle_macros_kwargs(
+                kwargs,
+            ):
+                workflow_macros = (
+                    kwargs.get(
+                        "macros",
+                        ()
+                    ) or ()
+                )
+                self.throw_if_invalid_instance(
+                    workflow_macros,
+                    (tuple, list)
+                )
+
+                return workflow_macros
+
+            def handle_root_data(
+                kwargs,
+            ):
+                root_data = (
+                    workflow_plugin_data_manager
+                        .read_workflow_property(
+                            kwargs,
+                            "raw_data",
+                        )
+                )
+                if not root_data:
+                    root_data = (
+                        workflow_plugin_data_manager
+                            .read_all_data()
+                    )
+
+                return root_data
+
+            def handle_selection(
+                kwargs,
+            ):
+                selections = (
+                    workflow_plugin_data_manager
+                        .read_workflow_property(
+                            kwargs,
+                            "selection",
+                        )
+                )
+                if not selections:
+                    print(
+                        f"Warning: "
+                        f"operation skipped. "
+                        "no workflows have been found"
+                    )
+                    handle_warnings(
+                        kwargs,
+                    )
+
+                return selections
+
+            def handle_filesystem_path(
+                kwargs,
+            ):
+                filesystem_path = (
+                    workflow_plugin_data_manager
+                        .read_workflow_property(
+                            kwargs,
+                            "filesystem_path",
+                        )
+                )
+                if filesystem_path:
+                    filesystem_navigation_manager.navigate(
+                        filesystem_path
+                    )
+
+                return True
+
+            def handle_macros(
+                kwargs,
+            ):
+                macros = (
+                    workflow_plugin_data_manager
+                        .read_workflow_property(
+                            kwargs,
+                            "macros",
+                        )
+                )
+                if macros:
+                    macros_manager.resolve_values(
+                        macros
+                    )
+
+                return True
+
+            def handle_workflow_selection(
+                target,
+            ):
+                workflow_selection = (
+                    root_data_workflow_selection.get(
+                        target,
+                        {}
+                    ) or {}
+                )
+                if not workflow_selection:
+                    print(
+                        f"Warning: "
+                        f"operation skipped. "
+                        f"workflow '{target}' "
+                        "does not exist or has no job(s) to run"
+                    )
+                    handle_warnings(
+                        root_data_workflow_selection,
+                        target
+                    )
+                
+                return workflow_selection
+
+            def handle_workflow_selection_jobs(
+                kwargs,
+                workflow_name="",
+            ):
+                workflow_selection_jobs = (
+                    workflow_plugin_data_manager
+                        .read_workflow_property(
+                            kwargs,
+                            "jobs",
+                            workflow_name,
+                        )
+                )
+                if not workflow_selection_jobs:
+                    print(
+                        f"Warning: "
+                        f"operation skipped. "
+                        f"workflow '{workflow_name}' "
+                        "has no job(s) to run"
+                    )
+                    handle_warnings(
+                        kwargs,
+                        workflow_name
+                    )
+                
+                return workflow_selection_jobs
+
+            def handle_workflow_selection_job_name(
+                kwargs,
+                current_job_count,
+                workflow_name="",
+            ):
+                workflow_selection_job_name = (
+                    workflow_plugin_data_manager
+                        .read_workflow_property(
+                            kwargs,
+                            "name",
+                            workflow_name,
+                        )
+                )
+                if not workflow_selection_job_name:
+                    workflow_selection_job_name = (
+                        f"{workflow_name}-{current_job_count}"
+                    )
+
+                return workflow_selection_job_name
+
+            def handle_workflow_selection_job_run(
+                kwargs,
+                workflow_name="",
+                job_name="",
+            ):
+                workflow_selection_job_run = (
+                    macros_manager.parse_value(
+                        workflow_plugin_data_manager
+                            .read_workflow_property(
+                                kwargs,
+                                "run",
+                                workflow_name,
+                                job_name,
+                            )
+                    )
+                )
+
+                return workflow_selection_job_run
+
+            def handle_workflow_selection_target_evaluation(
+                kwargs
+            ):
+                self.throw_if_invalid_instance(
+                    kwargs,
+                    (str)
+                )
+                self.throw_if_undefined(
+                    kwargs,
+                )
+
+                return True
+
+
+            self.throw_if_invalid_instance(kwargs, (dict))
 
             workflow_plugin_data_manager = (
                 _WorkflowPluginDataManager()
                     .read_singleton()
             )
 
+            workflow_selections = (
+                handle_targets_kwargs(
+                    kwargs
+                )
+            )
+            if not workflow_selections:
+                return True
+            
             root_data = (
-                kwargs.get(
-                    "raw_data",
-                    {}
-                ) or {}
+                handle_root_data(
+                    kwargs
+                )
             )
-            self.throw_if_invalid_instance(
-                root_data,
-                (dict)
-            )
-
             if not root_data:
                 root_data = (
                     workflow_plugin_data_manager
                         .read_all_data()
                 )
 
-            root_data_workflow_selection = (
-                workflow_plugin_data_manager
-                    .read_workflow_property(
-                        "root",
-                        "selection",
-                        root_data,
-                    )
-            )
-            if not root_data_workflow_selection:
-                return True
-
             root_data_is_enabled = (
-                workflow_plugin_data_manager
-                    .read_workflow_property(
-                        "root",
-                        "is_enabled",
-                        root_data,
-                    )
+                handle_is_enabled_evaluation(
+                    root_data
+                )
             )
             if not root_data_is_enabled:
                 return True
 
+            root_data_workflow_selection = (
+                handle_selection(
+                    root_data
+                )                
+            )
+            if not root_data_workflow_selection:                
+                return True
+
+            hardware_plugin_data_manager = (
+                _HardwarePluginDataManager()
+                    .read_singleton()
+            )            
+
+            root_data_is_current_platform_supported = (
+                handle_platform_support_evaluation(
+                    root_data,
+                )
+            )
+            if not root_data_is_current_platform_supported:                                         
+                return True
+
+            filesystem_navigation_manager = (
+                _FilesystemNavigationManager()
+                    .read_singleton()
+            )         
+              
+            handle_filesystem_path(
+                root_data
+            )
+
+            workflow_macros = (
+                handle_macros_kwargs(
+                    kwargs
+                )
+            )
+
             macros_manager = (
                 _MacrosManager()
                     .read_singleton()
-            )
+            )            
 
             if workflow_macros:
                 macros_manager.resolve_values(
                     workflow_macros
                 )
 
-            root_data_workflow_macros = (
-                workflow_plugin_data_manager
-                    .read_workflow_property(
-                        "root",
-                        "macros",
-                        root_data,
-                    )
-            )
-            if root_data_workflow_macros:
-                macros_manager.resolve_values(
-                    root_data_workflow_macros
-                )
-
-            root_data_workflow_callbacks = (
-                workflow_plugin_data_manager
-                    .read_workflow_property(
-                        "root",
-                        "callbacks",
-                        root_data,
-                    )
+            handle_macros(
+                root_data
             )
 
-            root_data_workflow_is_failure_optional = (
-                workflow_plugin_data_manager
-                    .read_workflow_property(
-                        "root",
-                        "is_failure_optional",
-                        root_data,
-                    )
-            )
-
-            hardware_plugin_data_manager = (
-                _HardwarePluginDataManager()
-                    .read_singleton()
-            )
             macros_plugin_data_manager = (
                 _MacrosPluginDataManager()
                     .read_singleton()
@@ -248,287 +641,124 @@ def _allocate():
                     .read_singleton()
             )
 
-            filesystem_navigation_manager = (
-                _FilesystemNavigationManager()
+            script_process_delay_manager = (
+                _ScriptProcessDelayManager()
                     .read_singleton()
-            )            
+            )
+ 
             functions = (
                 command_plugin_data_manager
                     .read_functions()
             )
 
             def run_workflow_selection(workflow_selection_target):
-                self.throw_if_invalid_instance(
-                    workflow_selection_target,
-                    (str)
-                )
-                self.throw_if_undefined(
-                    workflow_selection_target,
-                )
-                self.throw_if_not_collection_item(
-                    workflow_selection_target,
-                    root_data_workflow_selection
+                handle_workflow_selection_target_evaluation(
+                    workflow_selection_target
                 )
 
                 workflow_selection = (
-                    root_data_workflow_selection.get(
-                        workflow_selection_target,
-                        {}
-                    ) or {}
+                    handle_workflow_selection(
+                        workflow_selection_target
+                    )
                 )
                 if not workflow_selection:
                     return True
 
                 workflow_selection_is_enabled = (
-                    workflow_plugin_data_manager
-                        .read_workflow_property(
-                            workflow_selection_target,
-                            "is_enabled",
-                            workflow_selection,
-                        )
+                    handle_is_enabled_evaluation(
+                        workflow_selection,
+                        workflow_selection_target,
+                    )
                 )
                 if not workflow_selection_is_enabled:
                     return True
 
-                workflow_selection_platforms_included = (
-                    workflow_plugin_data_manager
-                        .read_workflow_property(
-                            workflow_selection_target,
-                            "platforms_included",
-                            workflow_selection,
-                        )
-                )
-                workflow_selection_platforms_excluded = (
-                    workflow_plugin_data_manager
-                        .read_workflow_property(
-                            workflow_selection_target,
-                            "platforms_excluded",
-                            workflow_selection,
-                        )
-                )
-                if (
-                    workflow_selection_platforms_included or
-                    workflow_selection_platforms_excluded
-                ):
-                    current_platform = (
-                        hardware_plugin_data_manager.read_platform()
+                workflow_selection_is_current_platform_supported = (
+                    handle_platform_support_evaluation(
+                        workflow_selection,
+                        workflow_selection_target,
                     )
-
-                    if (
-                        workflow_selection_platforms_excluded and
-                        current_platform in workflow_selection_platforms_excluded
-                    ):
-                        return True
-
-                    if (
-                        workflow_selection_platforms_included and
-                        current_platform not in workflow_selection_platforms_included
-                    ):
-                        return True
+                )
+                if not workflow_selection_is_current_platform_supported:               
+                    return True
 
                 workflow_selection_jobs = (
-                    workflow_plugin_data_manager
-                        .read_workflow_property(
-                            workflow_selection_target,
-                            "jobs",
-                            workflow_selection,
-                        )
+                    handle_workflow_selection_jobs(
+                        workflow_selection,
+                        workflow_selection_target,
+                    )
                 )
                 if not workflow_selection_jobs:
                     return True
 
-                workflow_selection_macros = (
-                    workflow_plugin_data_manager
-                        .read_workflow_property(
-                            workflow_selection_target,
-                            "macros",
-                            workflow_selection,
-                        )
-                )
-                if workflow_selection_macros:
-                    macros_manager.resolve_values(
-                        workflow_selection_macros
-                    )
-
-                workflow_selection_filesystem_path = (
-                    workflow_plugin_data_manager
-                        .read_workflow_property(
-                            workflow_selection_target,
-                            "filesystem_path",
-                            workflow_selection,
-                        )
-                )
-                filesystem_navigation_manager.navigate(
-                    workflow_selection_filesystem_path
+                handle_macros(
+                    workflow_selection
                 )
 
-                workflow_selection_is_failure_optional = (
-                    workflow_plugin_data_manager
-                        .read_workflow_property(
-                            workflow_selection_target,
-                            "is_failure_optional",
-                            workflow_selection,
-                        )
+                handle_filesystem_path(
+                    workflow_selection
                 )
-
-                workflow_selection_callbacks = (
-                    workflow_plugin_data_manager
-                        .read_workflow_property(
-                            workflow_selection_target,
-                            "callbacks",
-                            workflow_selection,
-                        )
-                )
-
-                workflow_selection_delay = (
-                    workflow_plugin_data_manager
-                        .read_workflow_property(
-                            workflow_selection_target,
-                            "delay",
-                            workflow_selection,
-                        )
-                )
-                if workflow_selection_delay:
-                    script_process_delay_manager = (
-                        _ScriptProcessDelayManager()
-                            .read_singleton()
-                    )
-
-                    script_process_delay_manager.delay_process(
-                        workflow_selection_delay
-                    )
 
                 workflow_result = True
-                run_start_callbacks(
+                handle_pre_execution(
+                    workflow_selection,
                     workflow_selection_target,
-                    workflow_selection_callbacks
                 )
 
+                current_job_count = 1
                 for workflow_selection_job in workflow_selection_jobs:
                     self.throw_if_invalid_instance(
                         workflow_selection_job, (dict)
                     )
 
+                    workflow_selection_job_name = (
+                        handle_workflow_selection_job_name(
+                            workflow_selection_job,
+                            current_job_count,
+                            workflow_selection_target,
+                        )                        
+                    )
+
                     workflow_selection_job_is_enabled = (
-                        workflow_plugin_data_manager
-                            .read_workflow_property(
-                                workflow_selection_target,
-                                "is_enabled",
-                                workflow_selection_job,
-                            )
+                        handle_is_enabled_evaluation(
+                            workflow_selection_job,
+                            workflow_selection_target,
+                            workflow_selection_job_name,
+                        )
                     )
                     if not workflow_selection_job_is_enabled:
                         continue
 
-                    workflow_selection_job_platforms_included = (
-                        workflow_plugin_data_manager
-                            .read_workflow_property(
-                                workflow_selection_target,
-                                "platforms_included",
-                                workflow_selection_job,
-                            )
-                    )
-                    workflow_selection_job_platforms_excluded = (
-                        workflow_plugin_data_manager
-                            .read_workflow_property(
-                                workflow_selection_target,
-                                "platforms_excluded",
-                                workflow_selection_job,
-                            )
-                    )
-                    if (
-                        workflow_selection_job_platforms_included or
-                        workflow_selection_job_platforms_excluded
-                    ):
-                        current_platform (
-                            hardware_plugin_data_manager.read_platform()
-                        )
-
-                        if (
-                            workflow_selection_job_platforms_excluded and
-                            current_platform in (
-                                workflow_selection_job_platforms_excluded
-                            )
-                        ):
-                            continue
-
-                        if (
-                            workflow_selection_job_platforms_included and
-                            current_platform not in (
-                                workflow_selection_job_platforms_included
-                            )
-                        ):
-                            continue
-
-                    workflow_selection_job_macros = (
-                        workflow_plugin_data_manager
-                            .read_workflow_property(
-                                workflow_selection_target,
-                                "macros",
-                                workflow_selection_job,
-                            )
-                    )
-                    if workflow_selection_job_macros:
-                        macros_manager.resolve_values(
-                            workflow_selection_job_macros
-                        )
-
-                    workflow_selection_job_run = (
-                        macros_manager.parse_value(
-                            workflow_plugin_data_manager
-                                .read_workflow_property(
-                                    workflow_selection_target,
-                                    "run",
-                                    workflow_selection_job,
-                                )
+                    workflow_selection_job_is_current_platform_supported = (
+                        handle_platform_support_evaluation(
+                            workflow_selection_job,
+                            workflow_selection_target,
+                            workflow_selection_job_name,
                         )
                     )
-                    if not workflow_selection_job_run:
+                    if not workflow_selection_job_is_current_platform_supported:       
                         continue
 
-                    filesystem_navigation_manager.navigate(
-                        workflow_selection_filesystem_path
+                    handle_macros(
+                        workflow_selection_job
                     )
 
-                    workflow_selection_job_is_failure_optional = (
-                        workflow_plugin_data_manager
-                            .read_workflow_property(
-                                workflow_selection_target,
-                                "is_failure_optional",
-                                workflow_selection_job,
-                            )
+                    handle_filesystem_path(
+                        workflow_selection_job
                     )
 
-                    workflow_selection_job_callbacks = (
-                        workflow_plugin_data_manager
-                            .read_workflow_property(
-                                workflow_selection_target,
-                                "callbacks",
-                                workflow_selection_job,
-                            )
+                    workflow_selection_job_run = (
+                        handle_workflow_selection_job_run(
+                            workflow_selection_job,
+                            workflow_selection_target,
+                            workflow_selection_job_name,
+                        )                        
                     )
 
-                    workflow_selection_job_delay = (
-                        workflow_plugin_data_manager
-                            .read_workflow_property(
-                                workflow_selection_target,
-                                "delay",
-                                workflow_selection_job,
-                            )
-                    )
-                    if workflow_selection_job_delay:
-                        script_process_delay_manager = (
-                            _ScriptProcessDelayManager()
-                                .read_singleton()
-                        )
-
-                        script_process_delay_manager.delay_process(
-                            workflow_selection_job_delay
-                        )
-
-                    run_start_callbacks(
+                    handle_pre_execution(
+                        workflow_selection_job,
                         workflow_selection_target,
-                        workflow_selection_job_callbacks
+                        workflow_selection_job_name,
                     )
 
                     if workflow_selection_job_run in root_data_workflow_selection:
@@ -543,25 +773,28 @@ def _allocate():
                         workflow_selection_job_run_arguments = (
                             workflow_plugin_data_manager
                                 .read_workflow_property(
-                                    workflow_selection_target,
-                                    "arguments",
                                     workflow_selection_job,
+                                    "arguments",
+                                    workflow_selection_target,
+                                    workflow_selection_job_name,
                                 )
                         )
                         workflow_selection_job_run_arguments_args = (
                             workflow_plugin_data_manager
                                 .read_workflow_property(
-                                    workflow_selection_target,
-                                    "args",
                                     workflow_selection_job_run_arguments,
+                                    "args",
+                                    workflow_selection_target,
+                                    workflow_selection_job_name,
                                 )
                         )
                         workflow_selection_job_run_arguments_kwargs = (
                             workflow_plugin_data_manager
                                 .read_workflow_property(
-                                    workflow_selection_target,
-                                    "kwargs",
                                     workflow_selection_job_run_arguments,
+                                    "kwargs",
+                                    workflow_selection_target,
+                                    workflow_selection_job_name,
                                 )
                         )
 
@@ -572,6 +805,7 @@ def _allocate():
                                     **workflow_selection_job_run_arguments_kwargs
                                 ) and workflow_result
                             )
+
                         elif workflow_selection_job_run in functions:
                             command = (
                                 functions.get(
@@ -597,49 +831,55 @@ def _allocate():
                         workflow_selection_job_process_type = (
                             workflow_plugin_data_manager
                                 .read_workflow_property(
-                                    workflow_selection_target,
-                                    "process_type",
                                     workflow_selection_job,
+                                    "process_type",
+                                    workflow_selection_target,
+                                    workflow_selection_job_name,
                                 )
                         )
                         workflow_selection_job_encoding_type = (
                             workflow_plugin_data_manager
                                 .read_workflow_property(
-                                    workflow_selection_target,
-                                    "encoding_type",
                                     workflow_selection_job,
+                                    "encoding_type",
+                                    workflow_selection_target,
+                                    workflow_selection_job_name,
                                 )
                         )
                         workflow_selection_job_is_output_visible = (
                             workflow_plugin_data_manager
                                 .read_workflow_property(
-                                    workflow_selection_target,
-                                    "is_output_visible",
                                     workflow_selection_job,
+                                    "is_output_visible",
+                                    workflow_selection_target,
+                                    workflow_selection_job_name,
                                 )
                         )
                         workflow_selection_job_is_output_captured = (
                             workflow_plugin_data_manager
                                 .read_workflow_property(
-                                    workflow_selection_target,
-                                    "is_output_captured",
                                     workflow_selection_job,
+                                    "is_output_captured",
+                                    workflow_selection_target,
+                                    workflow_selection_job_name,
                                 )
                         )
                         workflow_selection_job_successful_return_codes = (
                             workflow_plugin_data_manager
                                 .read_workflow_property(
-                                    workflow_selection_target,
-                                    "successful_return_codes",
                                     workflow_selection_job,
+                                    "successful_return_codes",
+                                    workflow_selection_target,
+                                    workflow_selection_job_name,
                                 )
                         )
                         workflow_selection_job_unsuccessful_return_codes = (
                             workflow_plugin_data_manager
                                 .read_workflow_property(
-                                    workflow_selection_target,
-                                    "unsuccessful_return_codes",
                                     workflow_selection_job,
+                                    "unsuccessful_return_codes",
+                                    workflow_selection_target,
+                                    workflow_selection_job_name,
                                 )
                         )
 
@@ -663,149 +903,57 @@ def _allocate():
                             workflow_selection_job_successful_return_codes and
                             script_process_result_return_code not in
                                 workflow_selection_job_successful_return_codes
-                        ):
-                            workflow_result = False
-
-                        if (
+                        ) or (
                             workflow_selection_job_unsuccessful_return_codes and
                             script_process_result_return_code in
                                 workflow_selection_job_unsuccessful_return_codes
                         ):
                             workflow_result = False
 
-                    workflow_result = not (
-                        not workflow_selection_job_is_failure_optional and
-                        not workflow_result
-                    )
+                    current_job_count += 1         
 
-                    run_end_callbacks(
-                        workflow_selection_target,
-                        workflow_selection_job_callbacks,
+                    handle_post_execution(
+                        workflow_selection_job,
                         workflow_result,
+                        workflow_selection_target,
+                        workflow_selection_job_name,
                     )
 
                     if not workflow_result:
-                        return False                        
+                        return False         
 
-                workflow_result = not (
-                    not workflow_selection_is_failure_optional and
-                    not workflow_result
-                )
-
-                run_end_callbacks(
-                    workflow_selection_target,
-                    workflow_selection_callbacks,
+                handle_post_execution(
+                    workflow_selection,
                     workflow_result,
+                    workflow_selection_target,
                 )
 
                 return workflow_result
 
-            def run_start_callbacks(workflow_name, callbacks):
-                callback_on_pre_run = (
-                    workflow_plugin_data_manager
-                        .read_workflow_property(
-                            workflow_name,
-                            "on_pre_run",
-                            callbacks,
-                        )
-                )
 
-                if callback_on_pre_run:
-                    callback_on_pre_run()
-
-                return True
-
-            def run_end_callbacks(workflow_name, callbacks, result):            
-                callback_on_success = (
-                    workflow_plugin_data_manager
-                        .read_workflow_property(
-                            workflow_name,
-                            "on_success",
-                            callbacks,
-                        )
-                )
-                callback_on_failure = (
-                    workflow_plugin_data_manager
-                        .read_workflow_property(
-                            workflow_name,
-                            "on_failure",
-                            callbacks,
-                        )
-                )
-                callback_on_post_run = (
-                    workflow_plugin_data_manager
-                        .read_workflow_property(
-                            workflow_name,
-                            "on_post_run",
-                            callbacks,
-                        )
-                )
-
-                if result:
-                    if callback_on_success:
-                        callback_on_success()
-                else:
-                    if callback_on_failure:
-                        callback_on_failure()
-
-                if callback_on_post_run:
-                    callback_on_post_run()
-
-                return result
-
-
-            root_data_delay = (
-                workflow_plugin_data_manager
-                    .read_workflow_property(
-                        "root",
-                        "delay",
-                        root_data,
-                    )
-            )
-            if root_data_delay:
-                script_process_delay_manager = (
-                    _ScriptProcessDelayManager()
-                        .read_singleton()
-                )
-                script_process_delay_manager.delay_process(
-                    root_data_delay
-                )
-
-            run_start_callbacks(
-                "root",
-                root_data_workflow_callbacks
+            handle_pre_execution(
+                root_data
             )
 
             root_result = True
             for workflow_selection_target in workflow_selections:
-                self.throw_if_invalid_instance(
-                    workflow_selection_target,
-                    (str)
-                )
-                self.throw_if_undefined(
-                    workflow_selection_target,
+                handle_workflow_selection_target_evaluation(
+                    workflow_selection_target
                 )
 
                 root_result = run_workflow_selection(
                     workflow_selection_target
                 ) and root_result
 
-                root_result = not (
-                    not root_data_workflow_is_failure_optional and
-                    not root_result
-                )
-
                 if not root_result:
-                    run_end_callbacks(
-                        "root",
-                        root_data_workflow_callbacks,
+                    handle_post_execution(
+                        root_data,
                         root_result,
                     )
                     return False
 
-            run_end_callbacks(
-                "root",
-                root_data_workflow_callbacks,
+            handle_post_execution(
+                root_data,
                 root_result,
             )
 

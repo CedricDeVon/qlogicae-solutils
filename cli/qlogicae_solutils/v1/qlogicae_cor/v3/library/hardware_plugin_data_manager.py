@@ -62,7 +62,7 @@ def _allocate():
                 self.read_operating_system_type()
             )
             instruction_architecture_type = (
-                self.instruction_architecture_type()
+                self.read_instruction_architecture_type()
             )
 
             return (
