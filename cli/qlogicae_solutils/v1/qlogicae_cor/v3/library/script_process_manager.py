@@ -94,8 +94,8 @@ def _allocate():
             if "is_output_visible" not in kwargs:
                 kwargs["is_output_visible"] = True
 
-            if "is_output_capturable" not in kwargs:
-                kwargs["is_output_capturable"] = False
+            if "is_output_captured" not in kwargs:
+                kwargs["is_output_captured"] = False
 
             self.throw_if_invalid_instance(kwargs.get("command"), (str))
             self.throw_if_invalid_instance(kwargs.get("process_type"), (str))
@@ -109,7 +109,7 @@ def _allocate():
 
             self.throw_if_invalid_instance(kwargs.get("encoding_type"), (str))
             self.throw_if_invalid_instance(kwargs.get("is_output_visible"), (bool))
-            self.throw_if_invalid_instance(kwargs.get("is_output_capturable"), (bool))
+            self.throw_if_invalid_instance(kwargs.get("is_output_captured"), (bool))
 
             return kwargs
 
@@ -120,7 +120,7 @@ def _allocate():
 
             command = kwargs.get("command")
             is_output_visible = kwargs.get("is_output_visible")
-            is_output_capturable = kwargs.get("is_output_capturable")
+            is_output_captured = kwargs.get("is_output_captured")
             process_type = kwargs.get("process_type")
             encoding_type = kwargs.get("encoding_type")
 
@@ -161,14 +161,14 @@ def _allocate():
                         process_type, valid_script_process_types,
                     )
 
-            output_lines = [] if is_output_capturable else None
+            output_lines = [] if is_output_captured else None
             output_line_count = 0
 
             if process.stdout is not None:
                 for line in process.stdout:
                     output_line_count += 1
 
-                    if is_output_capturable:
+                    if is_output_captured:
                         output_lines.append(line)
 
                     if is_output_visible:
@@ -184,73 +184,6 @@ def _allocate():
                 "return_code": return_code,
                 "process": process
             }
-
-        def execute_command(
-            self,
-            command,
-            process_type=None,
-            encoding=None,
-
-        ):
-            self.throw_if_undefined(
-                command,
-            )
-
-            script_process_plugin_data_manager = (
-                _ScriptProcessPluginDataManager()
-                    .read_singleton()
-            )
-
-            if not process_type:
-                process_type = (
-                    script_process_plugin_data_manager
-                        .read_script_process_type()
-                )
-
-            valid_script_process_types = (
-                script_process_plugin_data_manager
-                    .read_valid_script_process_types()
-            )
-
-            self.throw_if_not_collection_item(
-                process_type, valid_script_process_types,
-            )
-
-            if not encoding:
-                encoding = (
-                    _TextEncodingPluginDataManager()
-                        .read_singleton()
-                        .read_selected_encoding_type()
-                )
-
-            match process_type.lower():
-                case "subprocess":
-                    process = _subprocess().run( # nosec B604
-                        _shlex().split(command),
-                        encoding=encoding,
-                        text=True,
-                    )
-
-                case "shell":
-                    process = _subprocess().run(  # nosec B604
-                        command,
-                        encoding=encoding,
-                        text=True,
-                        shell=True,
-                    )
-
-                case _:
-                    valid_script_process_types = (
-                        script_process_plugin_data_manager
-                            .read_valid_script_process_types()
-                    )
-                    self.throw_if_not_collection_item(
-                        process_type, valid_script_process_types,
-                    )
-
-            return process
-
-
 
 
     _ScriptProcessManager = __ScriptProcessManager

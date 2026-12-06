@@ -77,7 +77,7 @@ def _allocate():
         ):
             if not isinstance(value, types):
                 raise TypeError(
-                    f"'{type(value)}' type does not match with '{types}'"
+                    f"'{type(value)}' type must match with '{types}' type(s)"
                 )
 
             return False
