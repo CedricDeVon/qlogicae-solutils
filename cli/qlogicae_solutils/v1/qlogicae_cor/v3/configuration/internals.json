@@ -5,6 +5,27 @@
             "is_enabled": false,
             "count": 10
         },
+        "macros": [
+            {
+                "is_enabled": true,
+                "type": "value",
+                "name": "macros-value",
+                "value": "macros-value"
+            },
+            {
+                "is_enabled": true,
+                "type": "raw_timestamp",
+                "name": "raw_timestamp"
+            },
+            {
+                "is_enabled": true,
+                "type": "timestamp_date",
+                "name": "timestamp_date",
+                "timezone_type": "local",
+                "timezone_format": "%Y-%m-%dT%H-%M-%S",
+                "time_unit": "ns"
+            }
+        ],
         "properties": [            
             {
                 "type": "name",

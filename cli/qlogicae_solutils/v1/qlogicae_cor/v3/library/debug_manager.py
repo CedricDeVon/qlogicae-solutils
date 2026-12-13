@@ -23,13 +23,25 @@ def _allocate():
             "_valid_checkpoint_types",
             "_valid_checkpoint_log_formats",
             "_valid_checkpoint_log_property_types",
+            "_valid_macros_types",
             "_current_pagination_count",
+            "_macros",
         )
 
         def __init__(self):
             super().__init__()
 
             self.construct()
+
+        @property
+        def macros(self):
+            return self._macros
+
+        @macros.setter
+        def macros(self, value):
+            self.throw_if_invalid_instance(value, (dict))
+            
+            self._macros = value
 
         @property
         def current_pagination_count(self):
@@ -60,6 +72,16 @@ def _allocate():
             self.throw_if_invalid_instance(value, (dict))
             
             self._checkpoint_states = value
+
+        @property
+        def valid_macros_types(self):
+            return self._valid_macros_types
+
+        @valid_macros_types.setter
+        def valid_macros_types(self, value):
+            self.throw_if_invalid_instance(value, (set))
+            
+            self._valid_macros_types = value
 
         @property
         def valid_checkpoint_types(self):
@@ -164,6 +186,143 @@ def _allocate():
                 "text",
                 "json"
             }
+            self._valid_macros_types = {
+                "value",
+                "raw_timestamp",
+                "timestamp_date",
+            }
+            self._macros = {}
+
+            internals_configuration_manager = (
+                _InternalsConfigurationManager().read_singleton()
+            )
+            redundant_implementation_manager = (
+                _RedundantImplementationManager().read_singleton()
+            )
+
+            debug_macros = (
+                internals_configuration_manager
+                    .read_debug_macros()
+            )
+            for debug_macros_value in debug_macros:
+                if not debug_macros_value:
+                    continue
+
+                redundant_implementation_manager.throw_if_invalid_instance(
+                    debug_macros_value, (dict)
+                )
+
+                is_enabled = (
+                    debug_macros_value.get(
+                        "is_enabled", True
+                    )
+                )
+                if not is_enabled:
+                    continue
+
+                type_value = (
+                    debug_macros_value.get(
+                        "type", ""
+                    ) or ""
+                )
+                redundant_implementation_manager.throw_if_undefined(
+                    type_value
+                )
+                redundant_implementation_manager.throw_if_invalid_instance(
+                    type_value, (str)
+                )
+                redundant_implementation_manager.throw_if_not_collection_item(
+                    type_value, self._valid_macros_types
+                )
+
+                name = (
+                    debug_macros_value.get(
+                        "name", type_value
+                    ) or type_value
+                )
+                redundant_implementation_manager.throw_if_undefined(
+                    name
+                )
+                redundant_implementation_manager.throw_if_invalid_instance(
+                    name, (str)
+                )
+
+                value = ""
+                match type_value:
+                    case "value":
+                        value = (
+                            debug_macros_value.get(
+                                "value", ""
+                            ) or ""
+                        )
+                        redundant_implementation_manager.throw_if_undefined(
+                            value
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            value, (str)
+                        )
+
+                    case "raw_timestamp":
+                        value = (
+                            f"{_time.time_ns()}"
+                        )
+
+                    case "timestamp_date":
+                        timezone_type = (
+                            debug_macros_value.get(
+                                "timezone_type", "utc"
+                            ) or "utc"
+                        )
+                        redundant_implementation_manager.throw_if_undefined(
+                            timezone_type
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            timezone_type, (str)
+                        )
+                        timezone_format = (
+                            debug_macros_value.get(
+                                "timezone_format", "%Y-%m-%dT%H-%M-%S"
+                            ) or "%Y-%m-%dT%H-%M-%S"
+                        )
+                        redundant_implementation_manager.throw_if_undefined(
+                            timezone_format
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            timezone_format, (str)
+                        )
+                        time_unit = (
+                            debug_macros_value.get(
+                                "time_unit", "ns"
+                            ) or "ns"
+                        )
+                        redundant_implementation_manager.throw_if_undefined(
+                            time_unit
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            time_unit, (str)
+                        )
+
+                        value = (
+                            redundant_implementation_manager
+                                .generate_current_timestamp({
+                                    "timezone_format": timezone_format,
+                                    "timezone_type": timezone_type,
+                                    "time_unit": time_unit,
+                                })
+                        )
+
+                    case _:
+                        redundant_implementation_manager.throw_if_not_collection_item(
+                            type_value, self._valid_macros_types
+                        )
+
+                self._macros[name] = (
+                    value
+                )
+
+            print(
+                self._macros
+            )
 
             return True
 
@@ -338,6 +497,9 @@ def _allocate():
 
             checkpoint_log_data = {}
             for log_property in debug_properties:
+                if not log_property:
+                    continue
+
                 redundant_implementation_manager.throw_if_invalid_instance(
                     log_property, (dict)
                 )
@@ -618,6 +780,9 @@ def _allocate():
                 
                 current_logs = []
                 for console_format_data in console_formats:
+                    if not console_format_data:
+                        continue
+                        
                     redundant_implementation_manager.throw_if_invalid_instance(
                         console_format_data, (dict)
                     )

@@ -208,6 +208,21 @@ def _allocate():
 
             return value
 
+        def read_debug_macros(self):
+            value = (
+                ((self._data.get("debug", {}) or {}).get("macros", tuple()) or tuple())
+            )
+            redundant_implementation_manager = (
+                _RedundantImplementationManager()
+                    .read_singleton()
+            )
+            
+            redundant_implementation_manager.throw_if_invalid_instance(
+                value, (tuple, list)
+            )
+
+            return value
+
         def read_debug_console_is_enabled(self):
             value = (
                 (
