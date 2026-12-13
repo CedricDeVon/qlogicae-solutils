@@ -14,7 +14,6 @@ def _allocate():
     global _DatabaseCommandManager
 
     from qlogicae_cor.v3.library.abstract_manager import AbstractManager
-    from qlogicae_cor.v3.library.decorator_manager import DecoratorManager
 
     class __DatabaseCommandManager(AbstractManager()):
         def __init__(self):
@@ -22,6 +21,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -56,9 +56,7 @@ def _allocate():
                 )
             return True
 
-        @DecoratorManager().read_singleton().application_method_wrapper({
-            "file_reference": __file__
-        })
+        @AbstractManager().apply_method_decorator()
         def run_database_view_value_cache_command(self, arguments):
             self.throw_if_invalid_instance(arguments, (dict, object))
             self.throw_if_undefined(arguments)

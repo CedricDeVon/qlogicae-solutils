@@ -5,7 +5,7 @@ __all__ = (
 _ImportTarget = None
 _ImportManager = None
 
-_InternalPackageConfigurationManager = None
+_InternalsConfigurationManager = None
 
 
 def _allocate():
@@ -34,8 +34,7 @@ def _allocate():
 
         @is_pre_allocated.setter
         def is_pre_allocated(self, value):
-            if not isinstance(value, bool):
-                raise TypeError("")
+            self.throw_if_invalid_instance(value, (bool))
 
             self._is_pre_allocated = value
 
@@ -45,21 +44,17 @@ def _allocate():
 
         @import_targets.setter
         def import_targets(self, value):
-            if not isinstance(value, dict) or not value:
-                raise TypeError("")
+            self.throw_if_invalid_instance(value, (dict))
 
             for name, target in value.items():
-                if not isinstance(name, str) or not name:
-                    raise TypeError("")
-
-                if not isinstance(target, _ImportTarget):
-                    raise TypeError("")
+                self.throw_if_invalid_instance(name, (str))
+                self.throw_if_invalid_instance(target, (_ImportTarget))
 
             self._import_targets = value
 
         def construct(self):
             global _ImportTarget
-            global _InternalPackageConfigurationManager
+            global _InternalsConfigurationManager
 
             self._import_targets = {}
             self._is_pre_allocated = False
@@ -71,44 +66,40 @@ def _allocate():
                     ImportTarget()
                 )
 
-                _InternalPackageConfigurationManager = (
+                _InternalsConfigurationManager = (
                     self.import_module(
-                        path="qlogicae_cor.v3.library.internal_package_configuration_manager",
-                        member="InternalPackageConfigurationManager",
+                        path="qlogicae_cor.v3.library.internals_configuration_manager",
+                        member="InternalsConfigurationManager",
                         is_member_callable=True,
                     )
                 )
 
             self._is_pre_allocated = (
-                _InternalPackageConfigurationManager()
+                _InternalsConfigurationManager()
                     .read_singleton()
-                    .read_is_import_pre_allocated()
+                    .read_import_is_pre_allocated()
             )
 
             return True
 
         def setup(self, kwargs):
-            if not isinstance(kwargs, (dict)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(kwargs, (dict))
 
             import_targets = kwargs.get("import_targets", ())
 
-            if not isinstance(import_targets, (tuple, list)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(import_targets, (list, tuple))
 
             is_pre_allocated = kwargs.get(
                 "is_pre_allocated",
                 self._is_pre_allocated,
             )
 
-            if not isinstance(is_pre_allocated, bool):
-                raise TypeError("")
+            self.throw_if_invalid_instance(is_pre_allocated, (bool))
 
             staged_targets = {}
 
             for target in import_targets:
-                if not isinstance(target, dict) or not target:
-                    raise TypeError("")
+                self.throw_if_invalid_instance(target, (dict))
 
             try:
                 for target_kwargs in import_targets:
@@ -141,16 +132,15 @@ def _allocate():
             self,
             **kwargs,
         ):
-            if not isinstance(kwargs, (dict)) or not kwargs:
-                raise TypeError("")
+            self.throw_if_invalid_instance(kwargs, (dict))
 
             target_key = (
                 (kwargs.get("name", "") or "")
                 if "name" in kwargs
                 else (kwargs.get("path", "") or "")
             )
-            if not isinstance(target_key, (str)):
-                raise TypeError("")
+
+            self.throw_if_invalid_instance(target_key, (str))
 
             import_target = None
             if target_key not in self._import_targets:
@@ -161,8 +151,7 @@ def _allocate():
                 import_target = _ImportTarget(
                     kwargs
                 )
-                if not import_target:
-                    raise TypeError("")
+                self.throw_if_undefined(import_target)
 
                 self._import_targets[target_key] = (
                     import_target
@@ -189,12 +178,11 @@ def _allocate():
             self,
             targets
         ):
-            if not isinstance(targets, (tuple, list)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(targets, (tuple, list))
 
             for target in targets:
-                if not target or not isinstance(target, (dict)):
-                    raise TypeError("")
+                self.throw_if_invalid_instance(target, (dict))
+                self.throw_if_undefined(target)
 
                 self.import_module(
                     **target
@@ -206,16 +194,14 @@ def _allocate():
             self,
             **kwargs,
         ):
-            if not isinstance(kwargs, (dict)) or not kwargs:
-                raise TypeError("")
+            self.throw_if_invalid_instance(kwargs, (dict))
 
             target_key = (
                 (kwargs.get("name", "") or "")
                 if "name" in kwargs
                 else (kwargs.get("path", "") or "")
             )
-            if not isinstance(target_key, (str)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(target_key, (str))
 
             import_target = None
             if target_key not in self._import_targets:
@@ -226,8 +212,7 @@ def _allocate():
                 import_target = _ImportTarget(
                     kwargs
                 )
-                if not import_target:
-                    raise TypeError("")
+                self.throw_if_undefined(import_target)
 
                 self._import_targets[target_key] = (
                     import_target
@@ -260,12 +245,11 @@ def _allocate():
             self,
             names,
         ):
-            if not isinstance(names, (tuple, list)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(names, (tuple, list))
 
             for name in names:
-                if not name or not isinstance(name, (str)):
-                    raise TypeError("")
+                self.throw_if_invalid_instance(name, (str))
+                self.throw_if_undefined(name)
 
                 self.unload_module(
                     name
@@ -277,11 +261,10 @@ def _allocate():
             self,
             name,
         ):
-            if not name or not isinstance(name, (str)):
-                raise TypeError("")
+            self.throw_if_invalid_instance(name, (str))
+            self.throw_if_undefined(name)
 
-            if name not in self._import_targets:
-                raise TypeError("")
+            self.throw_if_not_collection_item(name, self._import_targets)
 
             self._import_targets[name].deallocate()
 

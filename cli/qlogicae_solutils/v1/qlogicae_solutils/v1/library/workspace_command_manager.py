@@ -17,7 +17,6 @@ def _allocate():
     global _WorkspaceCommandManager
 
     from qlogicae_cor.v3.library.abstract_manager import AbstractManager
-    from qlogicae_cor.v3.library.decorator_manager import DecoratorManager
 
     class __WorkspaceCommandManager(AbstractManager()):
         __slots__ = (
@@ -29,6 +28,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -103,9 +103,7 @@ def _allocate():
 
             return True
 
-        @DecoratorManager().read_singleton().application_method_wrapper({
-            "file_reference": __file__
-        })
+        @AbstractManager().apply_method_decorator()
         def run_workspace_show_templates_command(self, arguments):
             self.throw_if_invalid_instance(arguments, (dict, object))
             self.throw_if_undefined(arguments)
@@ -118,9 +116,7 @@ def _allocate():
 
             return True
 
-        @DecoratorManager().read_singleton().application_method_wrapper({
-            "file_reference": __file__
-        })
+        @AbstractManager().apply_method_decorator()
         def run_workspace_setup_template_command(self, arguments):
             self.throw_if_invalid_instance(arguments, (dict, object))
             self.throw_if_undefined(arguments)
@@ -152,9 +148,7 @@ def _allocate():
 
             return result
 
-        @DecoratorManager().read_singleton().application_method_wrapper({
-            "file_reference": __file__
-        })
+        @AbstractManager().apply_method_decorator()
         def run_template_target_qlogicae_solutils_v1_init_debug(self):
             filesystem_navigation_data_manager = (
                 _FilesystemNavigationDataManager()
@@ -314,6 +308,7 @@ def export_plugin():
 
             return result
 
+        @AbstractManager().apply_method_decorator()
         def run_template_target_qlogicae_solutils_v1_init(self):
             filesystem_navigation_data_manager = (
                 _FilesystemNavigationDataManager()

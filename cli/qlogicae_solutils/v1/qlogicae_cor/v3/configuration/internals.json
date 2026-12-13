@@ -1,0 +1,132 @@
+{
+    "debug": {
+        "is_enabled": true,
+        "pagination": {
+            "is_enabled": true,
+            "count": 10
+        },
+        "properties": [
+            {
+                "type": "timestamp_number",
+                "time_unit": "ms",
+                "is_enabled": true
+            },
+            {
+                "type": "timestamp_since",
+                "time_unit": "ms",
+                "is_enabled": true
+            },
+            {
+                "type": "timestamp_datetime",
+                "timezone": "utc",
+                "is_enabled": true,
+                "format": "%Y-%m-%dT%H-%M-%S"
+            },
+            {
+                "type": "timestamp_datetime",
+                "timezone": "local",
+                "is_enabled": true,
+                "format": "%Y-%m-%dT%H-%M-%S"
+            },
+            {
+                "type": "level",
+                "is_enabled": true
+            },
+            {
+                "type": "message",
+                "is_enabled": true
+            },
+            {
+                "type": "benchmark_runtime_execution_checkpoint",
+                "name": "runtime_execution_checkpoint",
+                "is_enabled": true,
+                "time_unit": "ms"
+            },
+            {
+                "type": "benchmark_runtime_execution_code",
+                "name": "runtime_execution_code",
+                "is_enabled": true,
+                "time_unit": "ms"
+            },
+            {
+                "type": "benchmark_memory_rss_code",
+                "name": "memory_rss_code",
+                "is_enabled": true,
+                "memory_unit": "kb"
+            }
+        ],
+        "console": {
+            "is_enabled": true,
+            "formats": [
+                "log",
+                "json"
+            ]
+        },        
+        "file": {
+            "is_enabled": true,
+            "is_immediate": true,
+            "formats": [
+                {
+                    "type": "log",
+                    "extension": "log"
+                },
+                {
+                    "type": "json",
+                    "extension": "json"
+                }
+            ],
+            "internal": {
+                "file_names": [
+                    {
+                        "type": "named",
+                        "name": "all",
+                        "is_enabled": true
+                    },
+                    {
+                        "type": "timestamp_number",
+                        "time_unit": "ms",
+                        "is_enabled": true
+                    },
+                    {
+                        "type": "timestamp_date",
+                        "timezone": "utc",
+                        "format": "%Y-%m-%dT%H-%M-%S",
+                        "is_enabled": true
+                    },
+                    {
+                        "type": "timestamp_date",
+                        "timezone": "local",
+                        "format": "%Y-%m-%dT%H-%M-%S",
+                        "is_enabled": true
+                    }
+                ],
+                "root_folder_paths": [
+                    "qlogicae/cor/v3/private/log/debug"
+                ],
+                "custom_filesystem_paths": []
+            },
+            "external": {
+                "file_names": [],
+                "root_folder_paths": [],
+                "custom_filesystem_paths": []
+            }            
+        },
+        "filter": {
+            "included": [],
+            "excluded": []
+        }
+    },
+    "import": {
+        "is_pre_allocated": false
+    },
+    "decorator": {
+        "is_enabled": true,
+        "try_catch": {
+            "is_enabled": false,
+            "throw": {
+                "is_enabled": false,
+                "type": "exception"
+            }
+        }
+    }
+}

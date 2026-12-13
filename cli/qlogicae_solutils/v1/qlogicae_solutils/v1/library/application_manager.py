@@ -14,12 +14,12 @@ def _allocate():
     global _ApplicationManager
 
     from qlogicae_cor.v3.library.abstract_manager import AbstractManager
-    from qlogicae_cor.v3.library.decorator_manager import DecoratorManager
 
     class __ApplicationManager(AbstractManager()):
         def __init__(self):
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -51,9 +51,7 @@ def _allocate():
 
             return True
 
-        @DecoratorManager().read_singleton().application_entry_wrapper({
-            "file_reference": __file__
-        })
+        @AbstractManager().apply_entry_method_decorator()
         def run(self):
             plugin_manager = (
                 _PluginManager()

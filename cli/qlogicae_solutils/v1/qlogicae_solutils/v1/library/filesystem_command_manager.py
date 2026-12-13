@@ -15,7 +15,6 @@ def _allocate():
     global _FilesystemCommandManager
 
     from qlogicae_cor.v3.library.abstract_manager import AbstractManager
-    from qlogicae_cor.v3.library.decorator_manager import DecoratorManager
 
     class __FilesystemCommandManager(AbstractManager()):
         def __init__(self):
@@ -23,6 +22,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -78,9 +78,7 @@ def _allocate():
 
             return True
 
-        @DecoratorManager().read_singleton().application_method_wrapper({
-            "file_reference": __file__
-        })
+        @AbstractManager().apply_method_decorator()
         def setup_argument_callback(self, arguments):
             if isinstance(arguments, dict):
                 argument = arguments.get
@@ -95,9 +93,7 @@ def _allocate():
                 argument
             )
 
-        @DecoratorManager().read_singleton().application_method_wrapper({
-            "file_reference": __file__
-        })
+        @AbstractManager().apply_method_decorator()
         def run_filesystem_create_folders_command(self, arguments):
             self.throw_if_invalid_instance(arguments, (dict, object))
             self.throw_if_undefined(arguments)
@@ -127,9 +123,7 @@ def _allocate():
             )
             return result
 
-        @DecoratorManager().read_singleton().application_method_wrapper({
-            "file_reference": __file__
-        })
+        @AbstractManager().apply_method_decorator()
         def run_filesystem_create_files_command(self, arguments):
             self.throw_if_invalid_instance(arguments, (dict, object))
             self.throw_if_undefined(arguments)
@@ -163,9 +157,7 @@ def _allocate():
             )
             return result
 
-        @DecoratorManager().read_singleton().application_method_wrapper({
-            "file_reference": __file__
-        })
+        @AbstractManager().apply_method_decorator()
         def run_filesystem_remove_command(self, arguments):
             self.throw_if_invalid_instance(arguments, (dict, object))
             self.throw_if_undefined(arguments)
@@ -200,9 +192,7 @@ def _allocate():
             )
             return result
 
-        @DecoratorManager().read_singleton().application_method_wrapper({
-            "file_reference": __file__
-        })
+        @AbstractManager().apply_method_decorator()
         def run_filesystem_move_command(self, arguments):
             self.throw_if_invalid_instance(arguments, (dict, object))
             self.throw_if_undefined(arguments)
@@ -236,9 +226,7 @@ def _allocate():
             )
             return result
 
-        @DecoratorManager().read_singleton().application_method_wrapper({
-            "file_reference": __file__
-        })
+        @AbstractManager().apply_method_decorator()
         def run_filesystem_copy_command(self, arguments):
             self.throw_if_invalid_instance(arguments, (dict, object))
             self.throw_if_undefined(arguments)
@@ -272,9 +260,7 @@ def _allocate():
             )
             return result
 
-        @DecoratorManager().read_singleton().application_method_wrapper({
-            "file_reference": __file__
-        })
+        @AbstractManager().apply_method_decorator()
         def run_filesystem_compress_command(self, arguments):
             self.throw_if_invalid_instance(arguments, (dict, object))
             self.throw_if_undefined(arguments)
@@ -315,9 +301,7 @@ def _allocate():
             )
             return result
 
-        @DecoratorManager().read_singleton().application_method_wrapper({
-            "file_reference": __file__
-        })
+        @AbstractManager().apply_method_decorator()
         def run_filesystem_extract_command(self, arguments):
             self.throw_if_invalid_instance(arguments, (dict, object))
             self.throw_if_undefined(arguments)

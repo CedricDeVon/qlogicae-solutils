@@ -19,6 +19,7 @@ def _allocate():
                 "sub_root_key_path": "command"
             })
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def setup_plugin_data(self):
             return (
                 self.base_setup_plugin_data({

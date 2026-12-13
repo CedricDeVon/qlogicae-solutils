@@ -86,54 +86,54 @@ def export_plugin():
                         },
                         "macros": {},
                         "jobs": [
-                            # {
-                            #     "name": "job",
-                            #     "delay": 0, #
-                            #     "is_enabled": True, #
-                            #     "platforms_included": set(), #
-                            #     "platforms_excluded": set(), #
-                            #     "process_type": "subprocess",
-                            #     "encoding_type": "utf-8",
-                            #     "is_output_visible": True,
-                            #     "is_output_captured": False,
-                            #     "successful_return_codes": set(),
-                            #     "unsuccessful_return_codes": set(),
-                            #     "callbacks": { #
-                            #         "on_pre_run": on_pre_run,
-                            #         "on_post_run": on_post_run,
-                            #         "on_success": on_success,
-                            #         "on_failure": on_failure,
-                            #         "on_warning": on_warning,
-                            #     },
-                            #     "macros": {},
-                            #     "run": "git status -s",
-                            # },
-                            # {
-                            #     "macros": {
-                            #         "variable-c": "${{ variable-a }}-${{ variable-b }}-${{ variable-d }}",
-                            #     },
-                            #     "run": "echo '${{ variable-c }}'",
-                            # },
-                            # {
-                            #     "run": "about-show-properties",
-                            #     "arguments": {
-                            #         "kwargs": {
-                            #             "names": "current_version_label",
-                            #         },
-                            #     },
-                            # },
-                            # {
-                            #     "run": local_method,
-                            #     "arguments": {
-                            #         "args": (
-                            #             "key",
-                            #             "value",
-                            #         ),
-                            #         "kwargs": {
-                            #             "key": "value",
-                            #         },
-                            #     },
-                            # },
+                            {
+                                "name": "job",
+                                "delay": 0, #
+                                "is_enabled": True, #
+                                "platforms_included": set(), #
+                                "platforms_excluded": set(), #
+                                "process_type": "subprocess",
+                                "encoding_type": "utf-8",
+                                "is_output_visible": True,
+                                "is_output_captured": False,
+                                "successful_return_codes": set(),
+                                "unsuccessful_return_codes": set(),
+                                "callbacks": { #
+                                    "on_pre_run": on_pre_run,
+                                    "on_post_run": on_post_run,
+                                    "on_success": on_success,
+                                    "on_failure": on_failure,
+                                    "on_warning": on_warning,
+                                },
+                                "macros": {},
+                                "run": "git status -s",
+                            },
+                            {
+                                "macros": {
+                                    "variable-c": "${{ variable-a }}-${{ variable-b }}-${{ variable-d }}",
+                                },
+                                "run": "echo '${{ variable-c }}'",
+                            },
+                            {
+                                "run": "about-show-properties",
+                                "arguments": {
+                                    "kwargs": {
+                                        "names": "current_version_label",
+                                    },
+                                },
+                            },
+                            {
+                                "run": local_method,
+                                "arguments": {
+                                    "args": (
+                                        "key",
+                                        "value",
+                                    ),
+                                    "kwargs": {
+                                        "key": "value",
+                                    },
+                                },
+                            },
                         ],
                     },
                     "main-workflow": {
