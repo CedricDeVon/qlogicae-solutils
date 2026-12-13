@@ -199,11 +199,18 @@ def _allocate():
                 _TimeUnit = TimeUnit
 
             if not _time:
+                import time
                 _time = time
+
+            timestamp_nanoseconds = _time.time_ns()
 
             if not _datetime:
                 import datetime
                 _datetime = datetime
+
+            if not _EnumConversionValue:
+                from .enum_conversion_value import EnumConversionValue
+                _EnumConversionValue = EnumConversionValue
 
             timezone_type = (
                 kwargs.get(
@@ -225,6 +232,21 @@ def _allocate():
                 timestamp_format, (str)
             )
 
+            raw_timestamp = (
+                kwargs.get(
+                    "raw_timestamp",
+                    0
+                ) or 0
+            )
+            self.throw_if_invalid_instance(
+                raw_timestamp, (int)
+            )
+
+            if raw_timestamp:
+                timestamp_nanoseconds = (
+                    raw_timestamp
+                )
+
             time_unit = (
                 kwargs.get(
                     "time_unit",
@@ -235,18 +257,21 @@ def _allocate():
                 time_unit, (str)
             )
 
-            timestamp_nanoseconds = _time.time_ns()
+
+            EnumConversionValue = (
+                _EnumConversionValue()
+            )
 
             time_zone_value = (
                 self.convert_time_zone_enum_value(
                     timezone_type,
-                    _EnumConversionValue().CUSTOM
+                    EnumConversionValue.CUSTOM
                 )
             )
             time_unit_value = (
                 self.convert_time_unit_enum_value(
                     time_unit,
-                    _EnumConversionValue().ENUM
+                    EnumConversionValue.ENUM
                 )
             )
 
@@ -257,6 +282,10 @@ def _allocate():
 
             prefix = current.strftime(
                 timestamp_format
+            )
+
+            TimeUnit = (
+                _TimeUnit()
             )
 
             fraction = ""

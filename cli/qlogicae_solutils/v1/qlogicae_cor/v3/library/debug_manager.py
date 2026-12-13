@@ -5,6 +5,7 @@ __all__ = (
 _DebugManager = None
 
 _os = None
+_re = None
 _time = None
 _inspect = None
 _InternalsConfigurationManager = None
@@ -17,9 +18,11 @@ def _allocate():
 
     class __DebugManager:
         __slots__ = (
-            "_checkpoint_logs",
+            "_raw_checkpoint_logs",
             "_checkpoint_states",
             "_valid_checkpoint_types",
+            "_valid_checkpoint_log_formats",
+            "_valid_checkpoint_log_property_types",
             "_current_pagination_count",
         )
 
@@ -39,14 +42,14 @@ def _allocate():
             self._current_pagination_count = value
 
         @property
-        def checkpoint_logs(self):
-            return self._checkpoint_logs
+        def raw_checkpoint_logs(self):
+            return self._raw_checkpoint_logs
 
-        @checkpoint_logs.setter
-        def checkpoint_logs(self, value):
+        @raw_checkpoint_logs.setter
+        def raw_checkpoint_logs(self, value):
             self.throw_if_invalid_instance(value, (tuple, list))
             
-            self._checkpoint_logs = value
+            self._raw_checkpoint_logs = value
 
         @property
         def checkpoint_states(self):
@@ -68,6 +71,26 @@ def _allocate():
             
             self._valid_checkpoint_types = value
 
+        @property
+        def valid_checkpoint_log_property_types(self):
+            return self._valid_checkpoint_log_property_types
+
+        @valid_checkpoint_log_property_types.setter
+        def valid_checkpoint_log_property_types(self, value):
+            self.throw_if_invalid_instance(value, (set))
+            
+            self._valid_checkpoint_log_property_types = value
+
+        @property
+        def valid_checkpoint_log_formats(self):
+            return self._valid_checkpoint_log_formats
+
+        @valid_checkpoint_log_formats.setter
+        def valid_checkpoint_log_formats(self, value):
+            self.throw_if_invalid_instance(value, (set))
+            
+            self._valid_checkpoint_log_formats = value
+
         @classmethod
         def read_singleton(cls):
             if cls.__dict__.get("_singleton") is None:
@@ -83,14 +106,19 @@ def _allocate():
                 from .redundant_implementation_manager import RedundantImplementationManager
 
                 global _os
+                global _re
                 global _time
                 global _inspect
                 global _RedundantImplementationManager
 
+                import re
                 import os
                 import time
                 import inspect
 
+                _re = (
+                    re
+                )
                 _os = (
                     os
                 )
@@ -107,17 +135,45 @@ def _allocate():
                     RedundantImplementationManager
                 )
 
-            self._checkpoint_logs = []
+            self._raw_checkpoint_logs = []
             self._checkpoint_states = {}
             self._current_pagination_count = 0
             self._valid_checkpoint_types = { "start", "end" }
+            self._valid_checkpoint_log_property_types = {
+                "name",
+                "call_count",
+                "checkpoint_count",
+                "raw_timestamp_start",
+                "raw_timestamp_end",
+                "module_name",
+                "class_name",
+                "method_name",
+                "method_name",
+                "method_reference",
+                "level",
+                "message",
+                "checkpoint_type",
+                "raw_runtime_duration",
+                "raw_rss_delta_status",
+                "raw_rss_delta_statm",
+                "raw_rss_maxrss",
+                "timestamp_datetime",
+                "timestamp_datetime"
+            }
+            self._valid_checkpoint_log_formats = {
+                "text",
+                "json"
+            }
 
             return True
 
         def setup_decorator_checkpoint_state(self, decorator_kwargs, **kwargs):
+            internals_configuration_manager = (
+                _InternalsConfigurationManager().read_singleton()
+            )
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
-            )   
+            )
             redundant_implementation_manager.throw_if_invalid_instance(
                 decorator_kwargs, (dict)
             )
@@ -207,14 +263,22 @@ def _allocate():
 
         def run_checkpoint(self, **kwargs):        
             raw_timestamp_end = _time.time_ns()
-            
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
             )   
+            raw_rss_delta_status = (
+                redundant_implementation_manager.read_rss_via_status()
+            )
+            raw_rss_delta_statm = (
+                redundant_implementation_manager.read_rss_via_statm()
+            )
+            raw_rss_maxrss = (
+                redundant_implementation_manager.read_rss_maxrss()
+            )
+            
             internals_configuration_manager = (
                 _InternalsConfigurationManager().read_singleton()
             )
-            
             redundant_implementation_manager.throw_if_invalid_instance(
                 kwargs, (dict)
             )
@@ -267,29 +331,404 @@ def _allocate():
                     )
 
             checkpoint_state["checkpoint_count"] += 1
-            checkpoint_log_data = {
-                **checkpoint_state,
-                "checkpoint_type": checkpoint_type,
-                "level": "debug",
-                "message": f"'{checkpoint_type}' checkpoint reached",
-                "raw_runtime_duration": (
-                    checkpoint_state["raw_timestamp_end"] - checkpoint_state["raw_timestamp_start"]
-                    if checkpoint_state["raw_timestamp_end"]
-                    else 0.0
-                ),
-                "raw_rss_delta_status": (
-                    redundant_implementation_manager.read_rss_via_status()
-                ),
-                "raw_rss_delta_statm": (
-                    redundant_implementation_manager.read_rss_via_statm()
-                ),
-                "raw_rss_maxrss": (
-                    redundant_implementation_manager.read_rss_maxrss()
-                ),
-            }
-            self._checkpoint_logs.append(
-                checkpoint_log_data
+            debug_properties = (
+                internals_configuration_manager
+                    .read_debug_properties()
             )
+
+            checkpoint_log_data = {}
+            for log_property in debug_properties:
+                redundant_implementation_manager.throw_if_invalid_instance(
+                    log_property, (dict)
+                )
+
+                log_property_is_enabled = (
+                    log_property.get("is_enabled", True)
+                )
+                redundant_implementation_manager.throw_if_invalid_instance(
+                    log_property_is_enabled, (bool)
+                )
+                if not log_property_is_enabled:
+                    continue
+
+                log_property_type = (
+                    log_property.get("type", "") or ""
+                )
+                redundant_implementation_manager.throw_if_invalid_instance(
+                    log_property_type, (str)
+                )
+                redundant_implementation_manager.throw_if_undefined(
+                    log_property_type
+                )
+
+                log_property_name = (
+                    log_property.get("name", log_property_type) or log_property_type
+                )
+                redundant_implementation_manager.throw_if_invalid_instance(
+                    log_property_name, (str)
+                )
+                redundant_implementation_manager.throw_if_undefined(
+                    log_property_name
+                )
+
+                value = None
+                match log_property_type:
+                    case "name":
+                        value = (
+                            checkpoint_state["name"]
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            value, (str)
+                        )                        
+
+                    case "call_count":
+                        value = (
+                            checkpoint_state["call_count"]
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            value, (int)
+                        )
+
+                    case "checkpoint_count":
+                        value = (
+                            checkpoint_state["checkpoint_count"]
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            value, (int)
+                        )
+
+                    case "raw_timestamp_start":
+                        value = (
+                            checkpoint_state["raw_timestamp_start"]
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            value, (int)
+                        )
+
+                    case "raw_timestamp_end":
+                        value = (
+                            checkpoint_state["raw_timestamp_end"]
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            value, (int)
+                        )
+
+                    case "file_reference":
+                        value = (
+                            checkpoint_state["file_reference"]
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            value, (str)
+                        )
+
+                    case "module_name":
+                        value = (
+                            checkpoint_state["module_name"]
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            value, (str)
+                        )
+
+                    case "class_name":
+                        value = (
+                            checkpoint_state["class_name"]
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            value, (str)
+                        )
+
+                    case "method_name":
+                        value = (
+                            checkpoint_state["method_name"]
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            value, (str)
+                        )
+                    
+                    case "method_reference":
+                        value = (
+                            method_reference
+                        )
+        
+                    case "level":
+                        value = (
+                            log_property.get("value", "debug") or "debug"
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            value, (str)
+                        )
+
+                    case "message":
+                        value = (
+                            f"'{checkpoint_type}' checkpoint reached"
+                        )                        
+
+                    case "checkpoint_type":
+                        value = (
+                            checkpoint_type
+                        )                        
+
+                    case "raw_runtime_duration":
+                        value = (
+                            checkpoint_state["raw_timestamp_end"] - checkpoint_state["raw_timestamp_start"]
+                            if checkpoint_state["raw_timestamp_end"]
+                            else 0.0
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            value, (int, float)
+                        )                        
+
+                    case "raw_rss_delta_status":
+                        value = (
+                            raw_rss_delta_status
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            value, (int)
+                        )                        
+
+                    case "raw_rss_delta_statm":
+                        value = (
+                            raw_rss_delta_statm
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            value, (int)
+                        )                        
+
+                    case "raw_rss_maxrss":
+                        value = (
+                            raw_rss_maxrss
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            value, (int)
+                        )
+
+                    case "timestamp_datetime":
+                        timezone_type = (
+                            log_property.get(
+                                "timezone_type",
+                                "utc"
+                            ) or "utc"
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            timezone_type, (str)
+                        )                 
+                        timezone_format = (
+                            log_property.get(
+                                "timezone_format",
+                                "%Y-%m-%dT%H-%M-%S"
+                            ) or "%Y-%m-%dT%H-%M-%S"
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            timezone_format, (str)
+                        )
+                        time_unit = (
+                            log_property.get(
+                                "time_unit",
+                                "ns"
+                            ) or "ns"
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            time_unit, (str)
+                        )
+
+                        value = (
+                            redundant_implementation_manager
+                                .generate_current_timestamp({
+                                    "timezone_format": timezone_format,
+                                    "timezone_type": timezone_type,
+                                    "time_unit": time_unit,
+                                })
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            value, (str)
+                        )
+
+                    case _:
+                        redundant_implementation_manager.throw_if_not_collection_item(
+                            log_property_type,
+                            self._valid_checkpoint_log_property_types
+                        )                        
+
+                checkpoint_log_data[log_property_name] = (
+                    value
+                )
+
+            filter_is_enabled = (
+                internals_configuration_manager
+                    .read_debug_filter_is_enabled()
+            )
+            if filter_is_enabled:
+                filter_included_items = (
+                    internals_configuration_manager
+                        .read_debug_filter_included()
+                )
+                filter_excluded_items = (
+                    internals_configuration_manager
+                        .read_debug_filter_excluded()
+                )
+                if filter_included_items:
+                    filter_result = (
+                        any(
+                            all(
+                                _re.search(
+                                    value,
+                                    str(checkpoint_log_data.get(property_name, ""))
+                                ) is not None
+                                for property_name, value in filter_item.items()
+                            )
+                            for filter_item in filter_included_items
+                        )
+                    )
+                    if not filter_result:
+                        return True
+
+                elif filter_excluded_items:
+                    filter_result = (
+                        any(
+                            all(
+                                _re.search(
+                                    value,
+                                    str(checkpoint_log_data.get(property_name, ""))
+                                ) is not None
+                                for property_name, value in filter_item.items()
+                            )
+                            for filter_item in filter_excluded_items
+                        )
+                    )
+                    if filter_result:
+                        return True        
+            
+            console_is_enabled = (
+                internals_configuration_manager
+                    .read_debug_console_is_enabled()
+            )
+            file_is_enabled = (
+                internals_configuration_manager
+                    .read_debug_file_is_enabled()
+            )
+            file_is_immediate = (
+                internals_configuration_manager
+                    .read_debug_file_is_immediate()
+            )
+            if console_is_enabled:
+                console_formats = (
+                    internals_configuration_manager
+                        .read_debug_console_formats()
+                )
+                
+                current_logs = []
+                for console_format_data in console_formats:
+                    redundant_implementation_manager.throw_if_invalid_instance(
+                        console_format_data, (dict)
+                    )
+
+                    console_format_data_is_enabled = (
+                        console_format_data.get(
+                            "is_enabled", True
+                        )
+                    )
+                    redundant_implementation_manager.throw_if_invalid_instance(
+                        console_format_data_is_enabled, (bool)
+                    )
+
+                    if not console_format_data_is_enabled:
+                        continue
+
+                    console_format_data_type = (
+                        console_format_data.get(
+                            "type", ""
+                        ) or ""
+                    )
+                    redundant_implementation_manager.throw_if_invalid_instance(
+                        console_format_data_type, (str)
+                    )
+                    redundant_implementation_manager.throw_if_undefined(
+                        console_format_data_type
+                    )
+                    redundant_implementation_manager.throw_if_not_collection_item(
+                        console_format_data_type,
+                        self._valid_checkpoint_log_formats
+                    )
+
+                    console_properties = (
+                        console_format_data.get(
+                            "properties",
+                            checkpoint_log_data.keys()
+                        ) or checkpoint_log_data.keys()
+                    )
+                    redundant_implementation_manager.throw_if_invalid_instance(
+                        console_properties, (tuple, list)
+                    )
+
+                    console_format_data_raw_color = (
+                        console_format_data.get(
+                            "raw_color", "\u001b[35m"
+                        ) or "\u001b[35m"
+                    )
+                    redundant_implementation_manager.throw_if_invalid_instance(
+                        console_format_data_raw_color, (str)
+                    )
+                    if not redundant_implementation_manager.is_styling_supported():
+                        console_format_data_raw_color = ""
+
+                    current_log = ""
+                    match console_format_data_type:
+                        case "text":                            
+                            console_format_data_format = (
+                                console_format_data.get(
+                                    "format", ""
+                                ) or ""
+                            )                            
+                            redundant_implementation_manager.throw_if_invalid_instance(
+                                console_format_data_format, (str)
+                            )
+                            redundant_implementation_manager.throw_if_undefined(
+                                console_format_data_format
+                            )                            
+
+                            current_log_filtered = console_format_data_format
+                            for key in console_properties:
+                                current_log_filtered = current_log_filtered.replace(
+                                    f"%{key}%", str(checkpoint_log_data.get(key, ""))
+                                )
+
+                            current_log = (
+                                current_log_filtered
+                            )
+
+                        case "json":
+                            current_log_filtered = {}
+                            for key in console_properties:
+                                current_log_filtered[key] = value
+
+                            current_log = (
+                                current_log_filtered
+                            )
+
+                        case _:
+                            redundant_implementation_manager.throw_if_not_collection_item(
+                                console_format_data_type,
+                                self._valid_checkpoint_log_formats
+                            )      
+
+                    if console_format_data_raw_color:
+                        current_log = (
+                            f"{console_format_data_raw_color}{current_log}\033[0m"
+                        )
+
+                    current_logs.append(
+                        current_log
+                    )
+
+                for current_log in current_logs:
+                    redundant_implementation_manager.throw_if_undefined(
+                        current_log
+                    )
+
+                    print(current_log)
+
+            if file_is_enabled:
+                pass
 
             if internals_configuration_manager.read_debug_pagination_is_enabled():
                 self._current_pagination_count += 1
@@ -315,14 +754,14 @@ def _allocate():
             return True
 
         def display_all_logs(self):
-            if not self._checkpoint_logs:
+            if not self._raw_checkpoint_logs:
                 return True
                 
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
             )   
             
-            for checkpoint_log in self._checkpoint_logs:
+            for checkpoint_log in self._raw_checkpoint_logs:
                 redundant_implementation_manager.throw_if_invalid_instance(
                     checkpoint_log, (dict)
                 )
@@ -344,6 +783,52 @@ def DebugManager():
                     
 # DebugManager().read_singleton()
 
-#     f"{.__module__.split("._allocate")[0]}"
-# )
-# f"{method.__name__}"
+# "file": {
+#     "is_enabled": true,
+#     "is_immediate": true,
+#     "formats": [
+#         {
+#             "type": "log",
+#             "extension": "log"
+#         },
+#         {
+#             "type": "json",
+#             "extension": "json"
+#         }
+#     ],
+#     "internal": {
+#         "file_names": [
+#             {
+#                 "type": "named",
+#                 "name": "all",
+#                 "is_enabled": true
+#             },
+#             {
+#                 "type": "timestamp_number",
+#                 "time_unit": "ms",
+#                 "is_enabled": true
+#             },
+#             {
+#                 "type": "timestamp_date",
+#                 "timezone": "utc",
+#                 "format": "%Y-%m-%dT%H-%M-%S",
+#                 "is_enabled": true
+#             },
+#             {
+#                 "type": "timestamp_date",
+#                 "timezone": "local",
+#                 "format": "%Y-%m-%dT%H-%M-%S",
+#                 "is_enabled": true
+#             }
+#         ],
+        # "root_folder_paths": [
+        #     "qlogicae/cor/v3/private/log/debug"
+        # ],
+        # "custom_filesystem_paths": []
+#     },
+#     "external": {
+#         "file_names": [],
+#         "root_folder_paths": [],
+#         "custom_filesystem_paths": []
+#     }            
+# },

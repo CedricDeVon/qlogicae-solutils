@@ -2,118 +2,192 @@
     "debug": {
         "is_enabled": true,
         "pagination": {
-            "is_enabled": true,
+            "is_enabled": false,
             "count": 10
         },
-        "properties": [
+        "properties": [            
             {
-                "type": "timestamp_number",
-                "time_unit": "ms",
+                "type": "name",
+                "name": "name",
                 "is_enabled": true
             },
             {
-                "type": "timestamp_since",
-                "time_unit": "ms",
+                "type": "call_count",
+                "name": "call_count",
                 "is_enabled": true
             },
             {
-                "type": "timestamp_datetime",
-                "timezone": "utc",
-                "is_enabled": true,
-                "format": "%Y-%m-%dT%H-%M-%S"
+                "type": "checkpoint_count",
+                "name": "checkpoint_count",
+                "is_enabled": true
             },
             {
-                "type": "timestamp_datetime",
-                "timezone": "local",
-                "is_enabled": true,
-                "format": "%Y-%m-%dT%H-%M-%S"
+                "type": "raw_timestamp_start",
+                "name": "raw_timestamp_start",
+                "is_enabled": true
+            },
+            {
+                "type": "raw_timestamp_end",
+                "name": "raw_timestamp_end",
+                "is_enabled": true
+            },
+            {
+                "type": "module_name",
+                "name": "module_name",
+                "is_enabled": true
+            },
+            {
+                "type": "class_name",
+                "name": "class_name",
+                "is_enabled": true
+            },
+            {
+                "type": "method_name",
+                "name": "method_name",
+                "is_enabled": true
+            },
+            {
+                "type": "method_name",
+                "name": "method_name",
+                "is_enabled": true
+            },
+            {
+                "type": "method_reference",
+                "name": "method_reference",
+                "is_enabled": true
             },
             {
                 "type": "level",
+                "name": "level",
+                "value": "debug",
                 "is_enabled": true
             },
             {
                 "type": "message",
+                "name": "message",
                 "is_enabled": true
             },
             {
-                "type": "benchmark_runtime_execution_checkpoint",
-                "name": "runtime_execution_checkpoint",
-                "is_enabled": true,
-                "time_unit": "ms"
+                "type": "checkpoint_type",
+                "name": "checkpoint_type",
+                "is_enabled": true
             },
             {
-                "type": "benchmark_runtime_execution_code",
-                "name": "runtime_execution_code",
-                "is_enabled": true,
-                "time_unit": "ms"
+                "type": "raw_runtime_duration",
+                "name": "raw_runtime_duration",
+                "is_enabled": true
             },
             {
-                "type": "benchmark_memory_rss_code",
-                "name": "memory_rss_code",
+                "type": "raw_rss_delta_status",
+                "name": "raw_rss_delta_status",
+                "is_enabled": true
+            },
+            {
+                "type": "raw_rss_delta_statm",
+                "name": "raw_rss_delta_statm",
+                "is_enabled": true
+            },
+            {
+                "type": "raw_rss_maxrss",
+                "name": "raw_rss_maxrss",
+                "is_enabled": true
+            },
+            {
+                "type": "timestamp_datetime",
+                "name": "timestamp_datetime",
                 "is_enabled": true,
-                "memory_unit": "kb"
+                "timezone_type": "utc",
+                "timezone_format": "%Y-%m-%dT%H-%M-%S",
+                "time_unit": "ns"
+            },
+            {
+                "type": "timestamp_datetime",
+                "name": "timestamp_datetime_local",
+                "is_enabled": true,
+                "timezone_type": "local",
+                "timezone_format": "%Y-%m-%dT%H-%M-%S",
+                "time_unit": "ns"
             }
         ],
         "console": {
             "is_enabled": true,
             "formats": [
-                "log",
-                "json"
-            ]
+                {
+                    "is_enabled": true,
+                    "type": "text",
+                    "format": "[%timestamp_datetime_local%] [%level%] - %message%",
+                    "properties": [
+                        "timestamp_datetime_local",
+                        "level",
+                        "message"
+                    ]
+                },
+                {
+                    "is_enabled": true,
+                    "type": "json",
+                    "properties": [
+                        "timestamp_datetime_local"
+                    ],
+                    "raw_color": "\u001b[36m"                
+                }
+            ]     
         },        
         "file": {
             "is_enabled": true,
             "is_immediate": true,
-            "formats": [
-                {
-                    "type": "log",
-                    "extension": "log"
-                },
-                {
-                    "type": "json",
-                    "extension": "json"
-                }
-            ],
-            "internal": {
-                "file_names": [
+            "internals": {
+                "formats": [
                     {
-                        "type": "named",
-                        "name": "all",
-                        "is_enabled": true
-                    },
-                    {
-                        "type": "timestamp_number",
-                        "time_unit": "ms",
-                        "is_enabled": true
-                    },
-                    {
-                        "type": "timestamp_date",
-                        "timezone": "utc",
-                        "format": "%Y-%m-%dT%H-%M-%S",
-                        "is_enabled": true
-                    },
-                    {
-                        "type": "timestamp_date",
-                        "timezone": "local",
-                        "format": "%Y-%m-%dT%H-%M-%S",
-                        "is_enabled": true
+                        "is_enabled": true,
+                        "type": "text",
+                        "format": "[%timestamp_datetime_local%] [%level%] - %message%",
+                        "properties": [
+                            "timestamp_datetime_local",
+                            "level",
+                            "message"
+                        ],
+                        "outputs": [
+                            {
+                                "is_enabled": true,
+                                "type": "named",
+                                "name": "all",
+                                "file_extension": "log"
+                            },
+                            {
+                                "is_enabled": true,
+                                "type": "raw_timestamp",
+                                "file_extension": "log"
+                            },
+                            {
+                                "is_enabled": true,
+                                "type": "timestamp_date",
+                                "timezone_type": "local",
+                                "timezone_format": "%Y-%m-%dT%H-%M-%S",
+                                "time_unit": "ns",
+                                "file_extension": "log"
+                            }
+                        ]
                     }
                 ],
                 "root_folder_paths": [
                     "qlogicae/cor/v3/private/log/debug"
                 ],
-                "custom_filesystem_paths": []
+                "custom_filesystem_paths": []            
             },
-            "external": {
-                "file_names": [],
-                "root_folder_paths": [],
-                "custom_filesystem_paths": []
-            }            
+            "externals": {
+
+            }
         },
         "filter": {
-            "included": [],
-            "excluded": []
+            "is_enabled": true,
+            "included": [
+                {
+                    "name": "plugin_manager"
+                }
+            ],
+            "excluded": [
+
+            ]
         }
     },
     "import": {

@@ -298,6 +298,22 @@ def _allocate():
 
             return value
 
+        def read_debug_filter_is_enabled(self):
+            value = (
+                ((self._data.get("debug", {}) or {})
+                    .get("filter", {}) or {})
+                    .get("is_enabled", True)
+            )
+            redundant_implementation_manager = (
+                _RedundantImplementationManager()
+                    .read_singleton()
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                value, (bool)
+            )
+
+            return value
+
         def read_debug_filter_included(self):
             value = (
                 (((self._data.get("debug", {}) or {})
@@ -351,6 +367,38 @@ def _allocate():
                 (((self._data.get("debug", {}) or {})
                     .get("console", {}) or {})
                     .get("formats", []) or [])
+            )
+            redundant_implementation_manager = (
+                _RedundantImplementationManager()
+                    .read_singleton()
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                value, (tuple, list)
+            )
+
+            return value
+
+        def read_debug_console_properties(self):
+            value = (
+                ((((self._data.get("debug", {}) or {})
+                    .get("console", {}) or {})
+                    .get("properties", tuple())) or tuple())
+            )
+            redundant_implementation_manager = (
+                _RedundantImplementationManager()
+                    .read_singleton()
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                value, (tuple, list)
+            )
+
+            return value
+
+        def read_debug_file_properties(self):
+            value = (
+                ((((self._data.get("debug", {}) or {})
+                    .get("file", {}) or {})
+                    .get("properties", tuple())) or tuple())
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -608,3 +656,15 @@ def InternalsConfigurationManager():
 
 # InternalsConfigurationManager()
 
+
+#     "type": "timestamp_datetime",
+#     "timezone": "utc",
+#     "is_enabled": true,
+#     "format": "%Y-%m-%dT%H-%M-%S"
+# },
+# {
+#     "type": "timestamp_datetime",
+#     "timezone": "local",
+#     "is_enabled": true,
+#     "format": "%Y-%m-%dT%H-%M-%S"
+# },
