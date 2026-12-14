@@ -95,6 +95,22 @@ def _allocate():
 
             return False
 
+        def append_text_file(self, target_filesystem_path, content):
+            global _pathlib
+
+            if not _pathlib:
+                import pathlib
+                _pathlib = pathlib
+
+            path = _pathlib.Path(target_filesystem_path)
+
+            path.parent.mkdir(parents=True, exist_ok=True)
+
+            with path.open("a", encoding="utf-8") as file:
+                file.write(f"{content}\n")
+
+            return True
+
         def read_json_file(self, target_filesystem_path):
             global _json
             global _pathlib
@@ -121,6 +137,35 @@ def _allocate():
                     )
 
             return data
+
+        def append_json_file(self, target_filesystem_path, content):
+            global _json
+            global _pathlib
+
+            if not _json:
+                import json
+                _json = json
+
+            if not _pathlib:
+                import pathlib
+                _pathlib = pathlib
+            
+            path = _pathlib.Path(target_filesystem_path)
+
+            path.parent.mkdir(parents=True, exist_ok=True)
+
+            if not path.exists():
+                path.write_text("[]", encoding="utf-8")
+
+            with path.open("r+", encoding="utf-8") as file:
+                data = _json.load(file)
+                data.append(content)
+
+                file.seek(0)
+                _json.dump(data, file, indent=4)
+                file.truncate()
+
+            return True
 
         def write_json_file(self, target_filesystem_path, data):
             global _json
@@ -526,6 +571,11 @@ def _allocate():
 
                 case _:
                     return EnumConversionValue.NONE
+
+        def read_entry_executing_script_filesystem_path(self):
+            return (
+                _pathlib.Path(__file__).parent.parent.parent.parent.resolve()
+            )
 
         def read_rss_via_status(self):            
             with open("/proc/self/status", "r") as file:

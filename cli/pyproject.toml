@@ -261,7 +261,7 @@ v1-build-local-install = """
 """
 
 v1-archive-output = """
-    python3 -c "import shutil,sys; shutil.copytree(sys.argv[1], sys.argv[2], dirs_exist_ok=True)" output archive/v1.0.0a1/2026-12-13T23-38-56.883785610+08-00
+    python3 -c "import shutil,sys; shutil.copytree(sys.argv[1], sys.argv[2], dirs_exist_ok=True)" output archive/v1.0.0a1/2026-12-14T18-55-16.221857593+08-00
 """
 
 v1-test-check-and-apply-format = """

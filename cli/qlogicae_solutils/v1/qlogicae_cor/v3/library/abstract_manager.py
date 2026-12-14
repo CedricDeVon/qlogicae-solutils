@@ -201,13 +201,15 @@ def _allocate():
                             )
 
                         except Exception as exception:
+                            debug_manager.apply_file_logs()
+                            
                             cls.handle_decorator_try_catch_throw(
                                 exception
                             )
 
                             return False
 
-                        debug_manager.display_all_logs()
+                        debug_manager.apply_file_logs()
                         
                         return result
 

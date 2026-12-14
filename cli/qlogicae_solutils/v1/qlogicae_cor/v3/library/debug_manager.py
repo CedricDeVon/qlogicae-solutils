@@ -8,6 +8,7 @@ _os = None
 _re = None
 _time = None
 _inspect = None
+_pathlib = None
 _InternalsConfigurationManager = None
 _RedundantImplementationManager = None
 
@@ -131,12 +132,14 @@ def _allocate():
                 global _re
                 global _time
                 global _inspect
+                global _pathlib
                 global _RedundantImplementationManager
 
                 import re
                 import os
                 import time
                 import inspect
+                import pathlib
 
                 _re = (
                     re
@@ -149,6 +152,9 @@ def _allocate():
                 )
                 _inspect = (
                     inspect
+                )
+                _pathlib = (
+                    pathlib
                 )
                 _InternalsConfigurationManager = (
                     InternalsConfigurationManager
@@ -319,10 +325,6 @@ def _allocate():
                 self._macros[name] = (
                     value
                 )
-
-            print(
-                self._macros
-            )
 
             return True
 
@@ -854,7 +856,7 @@ def _allocate():
                             current_log_filtered = console_format_data_format
                             for key in console_properties:
                                 current_log_filtered = current_log_filtered.replace(
-                                    f"%{key}%", str(checkpoint_log_data.get(key, ""))
+                                    f"${{{{ {key} }}}}", str(checkpoint_log_data.get(key, ""))
                                 )
 
                             current_log = (
@@ -892,8 +894,419 @@ def _allocate():
 
                     print(current_log)
 
-            if file_is_enabled:
-                pass
+
+            file_is_immediate = (
+                internals_configuration_manager
+                    .read_debug_file_is_immediate()
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                file_is_immediate, (bool)
+            )
+
+            if file_is_enabled and not file_is_immediate:
+                self._raw_checkpoint_logs.append(
+                    checkpoint_log_data
+                )
+
+            elif file_is_enabled and file_is_immediate:
+                file_internal_is_enabled = (
+                    internals_configuration_manager
+                        .read_debug_file_internal_is_enabled()
+                )
+                redundant_implementation_manager.throw_if_invalid_instance(
+                    file_internal_is_enabled, (bool)
+                )
+                
+                file_external_is_enabled = (
+                    internals_configuration_manager
+                        .read_debug_file_external_is_enabled()
+                )
+                redundant_implementation_manager.throw_if_invalid_instance(
+                    file_external_is_enabled, (bool)
+                )
+
+                entry_executing_script_filesystem_path = (
+                    redundant_implementation_manager
+                        .read_entry_executing_script_filesystem_path()
+                )
+                redundant_implementation_manager.throw_if_invalid_instance(
+                    entry_executing_script_filesystem_path, (_pathlib.Path, str)
+                )
+
+                if file_internal_is_enabled:
+                    internal_formats = (
+                        internals_configuration_manager
+                            .read_debug_file_internal_formats()
+                    )
+                    redundant_implementation_manager.throw_if_invalid_instance(
+                        internal_formats, (tuple, list)
+                    )                    
+                    
+                    for internal_format_item in internal_formats:
+                        redundant_implementation_manager.throw_if_undefined(
+                            internal_format_item
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            internal_format_item, (dict)
+                        )
+
+                        format_is_enabled = (
+                            internal_format_item.get("is_enabled", True)
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            format_is_enabled, (bool)
+                        )
+                        if not format_is_enabled:
+                            continue
+
+                        format_type = (
+                            internal_format_item.get("type", "") or ""
+                        )
+                        redundant_implementation_manager.throw_if_undefined(
+                            format_type
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            format_type, (str)
+                        )
+                        redundant_implementation_manager.throw_if_not_collection_item(
+                            format_type,
+                            self._valid_checkpoint_log_formats
+                        )
+
+                        format_properties = (
+                            internal_format_item.get(
+                                "properties",
+                                checkpoint_log_data.keys()
+                            ) or checkpoint_log_data.keys()
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            format_properties, (tuple, list)
+                        )
+
+                        format_outputs = (
+                            internal_format_item.get("outputs", tuple()) or tuple()
+                        )
+                        redundant_implementation_manager.throw_if_undefined(
+                            format_outputs
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            format_outputs, (tuple, list)
+                        )
+
+                        current_log = ""
+                        match format_type:
+                            case "text":                                                                        
+                                internal_format = (
+                                    internal_format_item.get("format", "") or ""
+                                )
+                                redundant_implementation_manager.throw_if_undefined(
+                                    internal_format
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    internal_format, (str)
+                                )
+                    
+                                current_log_filtered = internal_format
+                                for key in format_properties:
+                                    current_log_filtered = current_log_filtered.replace(
+                                        f"${{{{ {key} }}}}", str(checkpoint_log_data.get(key, ""))
+                                    )
+
+                                current_log = (
+                                    current_log_filtered
+                                )
+
+                            case "json":
+                                current_log_filtered = {}
+                                for key in format_properties:
+                                    current_log_filtered[key] = value
+
+                                current_log = (
+                                    current_log_filtered
+                                )
+
+                            case _:
+                                redundant_implementation_manager.throw_if_not_collection_item(
+                                    format_type,
+                                    self._valid_checkpoint_log_formats
+                                )
+
+                        if format_outputs:
+                            for format_output in format_outputs:
+                                redundant_implementation_manager.throw_if_undefined(
+                                    format_output
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_output, (dict)
+                                )
+
+                                format_output_is_enabled = (
+                                    format_output.get("is_enabled", True)
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_output_is_enabled, (bool)
+                                )
+                                if not format_output_is_enabled:
+                                    continue
+
+                                format_output_macros_name = (
+                                    format_output.get("macros_name", "") or ""
+                                )
+                                redundant_implementation_manager.throw_if_undefined(
+                                    format_output_macros_name
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_output_macros_name, (str)
+                                )
+
+                                format_output_macros_value = (
+                                    self._macros.get(format_output_macros_name, "") or ""
+                                )
+                                redundant_implementation_manager.throw_if_undefined(
+                                    format_output_macros_value
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_output_macros_value, (str)
+                                )
+
+                                format_output_file_extension = (
+                                    format_output.get("file_extension", "") or ""
+                                )
+                                redundant_implementation_manager.throw_if_undefined(
+                                    format_output_file_extension
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_output_file_extension, (str)
+                                )                                
+
+                                format_folder_paths = (
+                                    internals_configuration_manager
+                                        .read_debug_file_internal_format_folder_paths()
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_folder_paths, (tuple, list)
+                                )
+
+                                for format_foler_path in format_folder_paths:
+                                    redundant_implementation_manager.throw_if_undefined(
+                                        format_foler_path
+                                    )
+                                    redundant_implementation_manager.throw_if_invalid_instance(
+                                        format_foler_path, (str)
+                                    )
+
+                                    full_filesystem_path = (
+                                        entry_executing_script_filesystem_path /
+                                        format_foler_path /
+                                        f"{format_output_macros_value}.{format_output_file_extension}"
+                                    )
+
+                                    match format_type:
+                                        case "text":                                                                        
+                                            redundant_implementation_manager.append_text_file(
+                                                full_filesystem_path,
+                                                current_log,
+                                            )
+
+                                        case "json":
+                                            redundant_implementation_manager.append_json_file(
+                                                full_filesystem_path,
+                                                current_log,
+                                            )
+
+                                        case _:
+                                            redundant_implementation_manager.throw_if_not_collection_item(
+                                                format_type,
+                                                self._valid_checkpoint_log_formats
+                                            )             
+
+                if file_external_is_enabled:
+                    external_formats = (
+                        internals_configuration_manager
+                            .read_debug_file_external_formats()
+                    )
+                    redundant_implementation_manager.throw_if_invalid_instance(
+                        external_formats, (tuple, list)
+                    )                    
+                    
+
+                    for external_format_item in external_formats:
+                        redundant_implementation_manager.throw_if_undefined(
+                            external_format_item
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            external_format_item, (dict)
+                        )
+
+                        format_is_enabled = (
+                            external_format_item.get("is_enabled", True)
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            format_is_enabled, (bool)
+                        )
+                        if not format_is_enabled:
+                            continue
+
+                        format_type = (
+                            external_format_item.get("type", "") or ""
+                        )
+                        redundant_implementation_manager.throw_if_undefined(
+                            format_type
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            format_type, (str)
+                        )
+                        redundant_implementation_manager.throw_if_not_collection_item(
+                            format_type,
+                            self._valid_checkpoint_log_formats
+                        )
+
+                        format_properties = (
+                            external_format_item.get(
+                                "properties",
+                                checkpoint_log_data.keys()
+                            ) or checkpoint_log_data.keys()
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            format_properties, (tuple, list)
+                        )
+
+                        format_outputs = (
+                            external_format_item.get("outputs", tuple()) or tuple()
+                        )
+                        redundant_implementation_manager.throw_if_undefined(
+                            format_outputs
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            format_outputs, (tuple, list)
+                        )
+
+                        current_log = ""
+                        match format_type:
+                            case "text":                                                                        
+                                external_format = (
+                                    external_format_item.get("format", "") or ""
+                                )
+                                redundant_implementation_manager.throw_if_undefined(
+                                    external_format
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    external_format, (str)
+                                )
+                    
+                                current_log_filtered = external_format
+                                for key in format_properties:
+                                    current_log_filtered = current_log_filtered.replace(
+                                        f"${{{{ {key} }}}}", str(checkpoint_log_data.get(key, ""))
+                                    )
+
+                                current_log = (
+                                    current_log_filtered
+                                )
+
+                            case "json":
+                                current_log_filtered = {}
+                                for key in format_properties:
+                                    current_log_filtered[key] = value
+
+                                current_log = (
+                                    current_log_filtered
+                                )
+
+                            case _:
+                                redundant_implementation_manager.throw_if_not_collection_item(
+                                    format_type,
+                                    self._valid_checkpoint_log_formats
+                                )
+
+                        if format_outputs:
+                            for format_output in format_outputs:
+                                redundant_implementation_manager.throw_if_undefined(
+                                    format_output
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_output, (dict)
+                                )
+
+                                format_output_is_enabled = (
+                                    format_output.get("is_enabled", True)
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_output_is_enabled, (bool)
+                                )
+                                if not format_output_is_enabled:
+                                    continue
+
+                                format_output_macros_name = (
+                                    format_output.get("macros_name", "") or ""
+                                )
+                                redundant_implementation_manager.throw_if_undefined(
+                                    format_output_macros_name
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_output_macros_name, (str)
+                                )
+
+                                format_output_macros_value = (
+                                    self._macros.get(format_output_macros_name, "") or ""
+                                )
+                                redundant_implementation_manager.throw_if_undefined(
+                                    format_output_macros_value
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_output_macros_value, (str)
+                                )
+
+                                format_output_file_extension = (
+                                    format_output.get("file_extension", "") or ""
+                                )
+                                redundant_implementation_manager.throw_if_undefined(
+                                    format_output_file_extension
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_output_file_extension, (str)
+                                )
+
+                                format_folder_paths = (
+                                    internals_configuration_manager
+                                        .read_debug_file_external_format_folder_paths()
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_folder_paths, (tuple, list)
+                                )
+
+                                for format_foler_path in format_folder_paths:
+                                    redundant_implementation_manager.throw_if_undefined(
+                                        format_foler_path
+                                    )
+                                    redundant_implementation_manager.throw_if_invalid_instance(
+                                        format_foler_path, (str)
+                                    )
+
+                                    full_filesystem_path = (
+                                        _pathlib.Path(format_foler_path) /
+                                        f"{format_output_macros_value}.{format_output_file_extension}"
+                                    )
+
+                                    match format_type:
+                                        case "text":                                                                        
+                                            redundant_implementation_manager.append_text_file(
+                                                full_filesystem_path,
+                                                current_log,
+                                            )
+
+                                        case "json":
+                                            redundant_implementation_manager.append_json_file(
+                                                full_filesystem_path,
+                                                current_log,
+                                            )
+
+                                        case _:
+                                            redundant_implementation_manager.throw_if_not_collection_item(
+                                                format_type,
+                                                self._valid_checkpoint_log_formats
+                                            )                                    
+
 
             if internals_configuration_manager.read_debug_pagination_is_enabled():
                 self._current_pagination_count += 1
@@ -918,20 +1331,424 @@ def _allocate():
 
             return True
 
-        def display_all_logs(self):
+        def apply_file_logs(self):
             if not self._raw_checkpoint_logs:
                 return True
                 
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
             )   
-            
-            for checkpoint_log in self._raw_checkpoint_logs:
+            internals_configuration_manager = (
+                _InternalsConfigurationManager().read_singleton()
+            )
+            file_is_immediate = (
+                internals_configuration_manager
+                    .read_debug_file_is_immediate()
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                file_is_immediate, (bool)
+            )
+            if file_is_immediate:
+                return True
+
+            for checkpoint_log_data in self._raw_checkpoint_logs:            
+                file_internal_is_enabled = (
+                    internals_configuration_manager
+                        .read_debug_file_internal_is_enabled()
+                )
                 redundant_implementation_manager.throw_if_invalid_instance(
-                    checkpoint_log, (dict)
+                    file_internal_is_enabled, (bool)
+                )
+                
+                file_external_is_enabled = (
+                    internals_configuration_manager
+                        .read_debug_file_external_is_enabled()
+                )
+                redundant_implementation_manager.throw_if_invalid_instance(
+                    file_external_is_enabled, (bool)
                 )
 
-                print(checkpoint_log)
+                entry_executing_script_filesystem_path = (
+                    redundant_implementation_manager
+                        .read_entry_executing_script_filesystem_path()
+                )
+                redundant_implementation_manager.throw_if_invalid_instance(
+                    entry_executing_script_filesystem_path, (_pathlib.Path, str)
+                )
+
+                if file_internal_is_enabled:
+                    internal_formats = (
+                        internals_configuration_manager
+                            .read_debug_file_internal_formats()
+                    )
+                    redundant_implementation_manager.throw_if_invalid_instance(
+                        internal_formats, (tuple, list)
+                    )                    
+                    
+                    for internal_format_item in internal_formats:
+                        redundant_implementation_manager.throw_if_undefined(
+                            internal_format_item
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            internal_format_item, (dict)
+                        )
+
+                        format_is_enabled = (
+                            internal_format_item.get("is_enabled", True)
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            format_is_enabled, (bool)
+                        )
+                        if not format_is_enabled:
+                            continue
+
+                        format_type = (
+                            internal_format_item.get("type", "") or ""
+                        )
+                        redundant_implementation_manager.throw_if_undefined(
+                            format_type
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            format_type, (str)
+                        )
+                        redundant_implementation_manager.throw_if_not_collection_item(
+                            format_type,
+                            self._valid_checkpoint_log_formats
+                        )
+
+                        format_properties = (
+                            internal_format_item.get(
+                                "properties",
+                                checkpoint_log_data.keys()
+                            ) or checkpoint_log_data.keys()
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            format_properties, (tuple, list)
+                        )
+
+                        format_outputs = (
+                            internal_format_item.get("outputs", tuple()) or tuple()
+                        )
+                        redundant_implementation_manager.throw_if_undefined(
+                            format_outputs
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            format_outputs, (tuple, list)
+                        )
+
+                        current_log = ""
+                        match format_type:
+                            case "text":                                                                        
+                                internal_format = (
+                                    internal_format_item.get("format", "") or ""
+                                )
+                                redundant_implementation_manager.throw_if_undefined(
+                                    internal_format
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    internal_format, (str)
+                                )
+                    
+                                current_log_filtered = internal_format
+                                for key in format_properties:
+                                    current_log_filtered = current_log_filtered.replace(
+                                        f"${{{{ {key} }}}}", str(checkpoint_log_data.get(key, ""))
+                                    )
+
+                                current_log = (
+                                    current_log_filtered
+                                )
+
+                            case "json":
+                                current_log_filtered = {}
+                                for key in format_properties:
+                                    current_log_filtered[key] = value
+
+                                current_log = (
+                                    current_log_filtered
+                                )
+
+                            case _:
+                                redundant_implementation_manager.throw_if_not_collection_item(
+                                    format_type,
+                                    self._valid_checkpoint_log_formats
+                                )
+
+                        if format_outputs:
+                            for format_output in format_outputs:
+                                redundant_implementation_manager.throw_if_undefined(
+                                    format_output
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_output, (dict)
+                                )
+
+                                format_output_is_enabled = (
+                                    format_output.get("is_enabled", True)
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_output_is_enabled, (bool)
+                                )
+                                if not format_output_is_enabled:
+                                    continue
+
+                                format_output_macros_name = (
+                                    format_output.get("macros_name", "") or ""
+                                )
+                                redundant_implementation_manager.throw_if_undefined(
+                                    format_output_macros_name
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_output_macros_name, (str)
+                                )
+
+                                format_output_macros_value = (
+                                    self._macros.get(format_output_macros_name, "") or ""
+                                )
+                                redundant_implementation_manager.throw_if_undefined(
+                                    format_output_macros_value
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_output_macros_value, (str)
+                                )
+
+                                format_output_file_extension = (
+                                    format_output.get("file_extension", "") or ""
+                                )
+                                redundant_implementation_manager.throw_if_undefined(
+                                    format_output_file_extension
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_output_file_extension, (str)
+                                )                                
+
+                                format_folder_paths = (
+                                    internals_configuration_manager
+                                        .read_debug_file_internal_format_folder_paths()
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_folder_paths, (tuple, list)
+                                )
+
+                                for format_foler_path in format_folder_paths:
+                                    redundant_implementation_manager.throw_if_undefined(
+                                        format_foler_path
+                                    )
+                                    redundant_implementation_manager.throw_if_invalid_instance(
+                                        format_foler_path, (str)
+                                    )
+
+                                    full_filesystem_path = (
+                                        entry_executing_script_filesystem_path /
+                                        format_foler_path /
+                                        f"{format_output_macros_value}.{format_output_file_extension}"
+                                    )
+
+                                    match format_type:
+                                        case "text":                                                                        
+                                            redundant_implementation_manager.append_text_file(
+                                                full_filesystem_path,
+                                                current_log,
+                                            )
+
+                                        case "json":
+                                            redundant_implementation_manager.append_json_file(
+                                                full_filesystem_path,
+                                                current_log,
+                                            )
+
+                                        case _:
+                                            redundant_implementation_manager.throw_if_not_collection_item(
+                                                format_type,
+                                                self._valid_checkpoint_log_formats
+                                            )             
+
+                if file_external_is_enabled:
+                    external_formats = (
+                        internals_configuration_manager
+                            .read_debug_file_external_formats()
+                    )
+                    redundant_implementation_manager.throw_if_invalid_instance(
+                        external_formats, (tuple, list)
+                    )                    
+                    
+
+                    for external_format_item in external_formats:
+                        redundant_implementation_manager.throw_if_undefined(
+                            external_format_item
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            external_format_item, (dict)
+                        )
+
+                        format_is_enabled = (
+                            external_format_item.get("is_enabled", True)
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            format_is_enabled, (bool)
+                        )
+                        if not format_is_enabled:
+                            continue
+
+                        format_type = (
+                            external_format_item.get("type", "") or ""
+                        )
+                        redundant_implementation_manager.throw_if_undefined(
+                            format_type
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            format_type, (str)
+                        )
+                        redundant_implementation_manager.throw_if_not_collection_item(
+                            format_type,
+                            self._valid_checkpoint_log_formats
+                        )
+
+                        format_properties = (
+                            external_format_item.get(
+                                "properties",
+                                checkpoint_log_data.keys()
+                            ) or checkpoint_log_data.keys()
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            format_properties, (tuple, list)
+                        )
+
+                        format_outputs = (
+                            external_format_item.get("outputs", tuple()) or tuple()
+                        )
+                        redundant_implementation_manager.throw_if_undefined(
+                            format_outputs
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            format_outputs, (tuple, list)
+                        )
+
+                        current_log = ""
+                        match format_type:
+                            case "text":                                                                        
+                                external_format = (
+                                    external_format_item.get("format", "") or ""
+                                )
+                                redundant_implementation_manager.throw_if_undefined(
+                                    external_format
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    external_format, (str)
+                                )
+                    
+                                current_log_filtered = external_format
+                                for key in format_properties:
+                                    current_log_filtered = current_log_filtered.replace(
+                                        f"${{{{ {key} }}}}", str(checkpoint_log_data.get(key, ""))
+                                    )
+
+                                current_log = (
+                                    current_log_filtered
+                                )
+
+                            case "json":
+                                current_log_filtered = {}
+                                for key in format_properties:
+                                    current_log_filtered[key] = value
+
+                                current_log = (
+                                    current_log_filtered
+                                )
+
+                            case _:
+                                redundant_implementation_manager.throw_if_not_collection_item(
+                                    format_type,
+                                    self._valid_checkpoint_log_formats
+                                )
+
+                        if format_outputs:
+                            for format_output in format_outputs:
+                                redundant_implementation_manager.throw_if_undefined(
+                                    format_output
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_output, (dict)
+                                )
+
+                                format_output_is_enabled = (
+                                    format_output.get("is_enabled", True)
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_output_is_enabled, (bool)
+                                )
+                                if not format_output_is_enabled:
+                                    continue
+
+                                format_output_macros_name = (
+                                    format_output.get("macros_name", "") or ""
+                                )
+                                redundant_implementation_manager.throw_if_undefined(
+                                    format_output_macros_name
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_output_macros_name, (str)
+                                )
+
+                                format_output_macros_value = (
+                                    self._macros.get(format_output_macros_name, "") or ""
+                                )
+                                redundant_implementation_manager.throw_if_undefined(
+                                    format_output_macros_value
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_output_macros_value, (str)
+                                )
+
+                                format_output_file_extension = (
+                                    format_output.get("file_extension", "") or ""
+                                )
+                                redundant_implementation_manager.throw_if_undefined(
+                                    format_output_file_extension
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_output_file_extension, (str)
+                                )
+
+                                format_folder_paths = (
+                                    internals_configuration_manager
+                                        .read_debug_file_external_format_folder_paths()
+                                )
+                                redundant_implementation_manager.throw_if_invalid_instance(
+                                    format_folder_paths, (tuple, list)
+                                )
+
+                                for format_foler_path in format_folder_paths:
+                                    redundant_implementation_manager.throw_if_undefined(
+                                        format_foler_path
+                                    )
+                                    redundant_implementation_manager.throw_if_invalid_instance(
+                                        format_foler_path, (str)
+                                    )
+
+                                    full_filesystem_path = (
+                                        _pathlib.Path(format_foler_path) /
+                                        f"{format_output_macros_value}.{format_output_file_extension}"
+                                    )
+
+                                    match format_type:
+                                        case "text":                                                                        
+                                            redundant_implementation_manager.append_text_file(
+                                                full_filesystem_path,
+                                                current_log,
+                                            )
+
+                                        case "json":
+                                            redundant_implementation_manager.append_json_file(
+                                                full_filesystem_path,
+                                                current_log,
+                                            )
+
+                                        case _:
+                                            redundant_implementation_manager.throw_if_not_collection_item(
+                                                format_type,
+                                                self._valid_checkpoint_log_formats
+                                            )                                    
 
             return True
 
@@ -947,53 +1764,3 @@ def DebugManager():
 
                     
 # DebugManager().read_singleton()
-
-# "file": {
-#     "is_enabled": true,
-#     "is_immediate": true,
-#     "formats": [
-#         {
-#             "type": "log",
-#             "extension": "log"
-#         },
-#         {
-#             "type": "json",
-#             "extension": "json"
-#         }
-#     ],
-#     "internal": {
-#         "file_names": [
-#             {
-#                 "type": "named",
-#                 "name": "all",
-#                 "is_enabled": true
-#             },
-#             {
-#                 "type": "timestamp_number",
-#                 "time_unit": "ms",
-#                 "is_enabled": true
-#             },
-#             {
-#                 "type": "timestamp_date",
-#                 "timezone": "utc",
-#                 "format": "%Y-%m-%dT%H-%M-%S",
-#                 "is_enabled": true
-#             },
-#             {
-#                 "type": "timestamp_date",
-#                 "timezone": "local",
-#                 "format": "%Y-%m-%dT%H-%M-%S",
-#                 "is_enabled": true
-#             }
-#         ],
-        # "root_folder_paths": [
-        #     "qlogicae/cor/v3/private/log/debug"
-        # ],
-        # "custom_filesystem_paths": []
-#     },
-#     "external": {
-#         "file_names": [],
-#         "root_folder_paths": [],
-#         "custom_filesystem_paths": []
-#     }            
-# },

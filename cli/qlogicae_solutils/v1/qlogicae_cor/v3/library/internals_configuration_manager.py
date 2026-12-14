@@ -457,10 +457,28 @@ def _allocate():
 
             return value
 
-        def read_debug_file_formats(self):
+        def read_debug_file_internal_is_enabled(self):
             value = (
-                (((self._data.get("debug", {}) or {})
+                ((((self._data.get("debug", {}) or {})
                     .get("file", {}) or {})
+                    .get("internal", {}) or {})
+                    .get("is_enabled", True))
+            )
+            redundant_implementation_manager = (
+                _RedundantImplementationManager()
+                    .read_singleton()
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                value, (bool)
+            )
+
+            return value
+
+        def read_debug_file_internal_formats(self):
+            value = (
+                ((((self._data.get("debug", {}) or {})
+                    .get("file", {}) or {})
+                    .get("internal", {}) or {})
                     .get("formats", []) or [])
             )
             redundant_implementation_manager = (
@@ -473,12 +491,12 @@ def _allocate():
 
             return value
 
-        def read_debug_file_internal_file_names(self):
+        def read_debug_file_internal_format_folder_paths(self):
             value = (
-                (((((self._data.get("debug", {}) or {})
+                ((((self._data.get("debug", {}) or {})
                     .get("file", {}) or {})
                     .get("internal", {}) or {})
-                    .get("file_names", tuple())) or tuple())
+                    .get("format_folder_paths", []) or [])
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -490,12 +508,12 @@ def _allocate():
 
             return value
 
-        def read_debug_file_internal_root_folder_paths(self):
+        def read_debug_file_internal_custom_file_paths(self):
             value = (
-                (((((self._data.get("debug", {}) or {})
+                ((((self._data.get("debug", {}) or {})
                     .get("file", {}) or {})
                     .get("internal", {}) or {})
-                    .get("root_folder_paths", tuple())) or tuple())
+                    .get("custom_file_paths", []) or [])
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -507,29 +525,29 @@ def _allocate():
 
             return value
 
-        def read_debug_file_internal_custom_filesystem_paths(self):
+        def read_debug_file_external_is_enabled(self):
             value = (
-                (((((self._data.get("debug", {}) or {})
-                    .get("file", {}) or {})
-                    .get("internal", {}) or {})
-                    .get("custom_filesystem_paths", tuple())) or tuple())
-            )
-            redundant_implementation_manager = (
-                _RedundantImplementationManager()
-                    .read_singleton()
-            )
-            redundant_implementation_manager.throw_if_invalid_instance(
-                value, (tuple, list)
-            )
-
-            return value
-
-        def read_debug_file_internal_file_names(self):
-            value = (
-                (((((self._data.get("debug", {}) or {})
+                ((((self._data.get("debug", {}) or {})
                     .get("file", {}) or {})
                     .get("external", {}) or {})
-                    .get("file_names", tuple())) or tuple())
+                    .get("is_enabled", True))
+            )
+            redundant_implementation_manager = (
+                _RedundantImplementationManager()
+                    .read_singleton()
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                value, (bool)
+            )
+
+            return value
+
+        def read_debug_file_external_formats(self):
+            value = (
+                ((((self._data.get("debug", {}) or {})
+                    .get("file", {}) or {})
+                    .get("external", {}) or {})
+                    .get("formats", []) or [])
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -541,12 +559,12 @@ def _allocate():
 
             return value
 
-        def read_debug_file_external_root_folder_paths(self):
+        def read_debug_file_external_format_folder_paths(self):
             value = (
-                (((((self._data.get("debug", {}) or {})
+                ((((self._data.get("debug", {}) or {})
                     .get("file", {}) or {})
                     .get("external", {}) or {})
-                    .get("root_folder_paths", tuple())) or tuple())
+                    .get("format_folder_paths", []) or [])
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -558,12 +576,12 @@ def _allocate():
 
             return value
 
-        def read_debug_file_external_custom_filesystem_paths(self):
+        def read_debug_file_external_custom_file_paths(self):
             value = (
-                (((((self._data.get("debug", {}) or {})
+                ((((self._data.get("debug", {}) or {})
                     .get("file", {}) or {})
                     .get("external", {}) or {})
-                    .get("custom_filesystem_paths", tuple())) or tuple())
+                    .get("custom_file_paths", []) or [])
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()

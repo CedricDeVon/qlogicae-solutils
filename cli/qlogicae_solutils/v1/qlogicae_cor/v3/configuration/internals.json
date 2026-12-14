@@ -9,8 +9,8 @@
             {
                 "is_enabled": true,
                 "type": "value",
-                "name": "macros-value",
-                "value": "macros-value"
+                "name": "all",
+                "value": "all"
             },
             {
                 "is_enabled": true,
@@ -136,7 +136,7 @@
                 {
                     "is_enabled": true,
                     "type": "text",
-                    "format": "[%timestamp_datetime_local%] [%level%] - %message%",
+                    "format": "[${{ timestamp_datetime_local }}] [${{ level }}] - ${{ message }}",
                     "properties": [
                         "timestamp_datetime_local",
                         "level",
@@ -155,13 +155,14 @@
         },        
         "file": {
             "is_enabled": true,
-            "is_immediate": true,
-            "internals": {
+            "is_immediate": false,
+            "internal": {
+                "is_enabled": true,
                 "formats": [
                     {
                         "is_enabled": true,
                         "type": "text",
-                        "format": "[%timestamp_datetime_local%] [%level%] - %message%",
+                        "format": "[${{ timestamp_datetime_local }}] [${{ level }}] - ${{ message }}",
                         "properties": [
                             "timestamp_datetime_local",
                             "level",
@@ -170,33 +171,60 @@
                         "outputs": [
                             {
                                 "is_enabled": true,
-                                "type": "named",
-                                "name": "all",
+                                "macros_name": "all",
                                 "file_extension": "log"
                             },
                             {
                                 "is_enabled": true,
-                                "type": "raw_timestamp",
+                                "macros_name": "raw_timestamp",
                                 "file_extension": "log"
                             },
                             {
                                 "is_enabled": true,
-                                "type": "timestamp_date",
-                                "timezone_type": "local",
-                                "timezone_format": "%Y-%m-%dT%H-%M-%S",
-                                "time_unit": "ns",
+                                "macros_name": "timestamp_date",
                                 "file_extension": "log"
                             }
                         ]
                     }
                 ],
-                "root_folder_paths": [
-                    "qlogicae/cor/v3/private/log/debug"
-                ],
-                "custom_filesystem_paths": []            
+                "format_folder_paths": [
+                    "qlogicae/cor/v3/private/debug/log"
+                ]
             },
-            "externals": {
-
+            "external": {
+                "is_enabled": true,
+                "formats": [
+                    {
+                        "is_enabled": true,
+                        "type": "text",
+                        "format": "[${{ timestamp_datetime_local }}] [${{ level }}] - ${{ message }}",
+                        "properties": [
+                            "timestamp_datetime_local",
+                            "level",
+                            "message"
+                        ],
+                        "outputs": [
+                            {
+                                "is_enabled": true,
+                                "macros_name": "all",
+                                "file_extension": "log"
+                            },
+                            {
+                                "is_enabled": true,
+                                "macros_name": "raw_timestamp",
+                                "file_extension": "log"
+                            },
+                            {
+                                "is_enabled": true,
+                                "macros_name": "timestamp_date",
+                                "file_extension": "log"
+                            }
+                        ]
+                    }
+                ],
+                "format_folder_paths": [
+                    "qlogicae/cor/v3/private/debug/log"
+                ]
             }
         },
         "filter": {
