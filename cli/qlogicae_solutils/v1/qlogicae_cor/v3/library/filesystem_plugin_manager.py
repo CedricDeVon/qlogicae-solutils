@@ -29,7 +29,7 @@ def _allocate():
                 global _FilesystemPluginDataManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _FilesystemPluginDataManager = (
                     _ImportManager()

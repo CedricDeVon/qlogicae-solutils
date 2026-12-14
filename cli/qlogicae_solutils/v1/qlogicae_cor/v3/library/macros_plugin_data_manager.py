@@ -31,7 +31,7 @@ def _allocate():
                 global _re
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _re = (
                     _ImportManager().read_singleton().import_module(

@@ -29,7 +29,7 @@ def _allocate():
                 global _copy
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _copy = (
                     _ImportManager().read_singleton()

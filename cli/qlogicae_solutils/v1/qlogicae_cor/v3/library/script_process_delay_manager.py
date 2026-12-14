@@ -29,7 +29,7 @@ def _allocate():
                 global _time
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _time = (
                     _ImportManager().read_singleton().import_module(

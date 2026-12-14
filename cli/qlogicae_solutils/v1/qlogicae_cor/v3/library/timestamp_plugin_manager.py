@@ -29,7 +29,7 @@ def _allocate():
                 global _TimestampPluginDataManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _TimestampPluginDataManager = (
                     _ImportManager()

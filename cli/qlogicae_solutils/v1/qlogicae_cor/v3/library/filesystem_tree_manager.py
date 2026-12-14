@@ -33,7 +33,7 @@ def _allocate():
                 global _FolderEntityFilesystemTreeSetupOptions
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
 
                 _pathlib = (

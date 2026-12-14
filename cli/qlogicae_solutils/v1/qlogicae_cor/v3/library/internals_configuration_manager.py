@@ -2,7 +2,6 @@ __all__ = (
     "InternalsConfigurationManager",
 )
 
-_json = None
 _pathlib = None
 _InternalsConfigurationManager = None
 _RedundantImplementationManager = None
@@ -19,8 +18,6 @@ def _allocate():
         )
 
         def __init__(self):
-            super().__init__()
-
             self.construct()
 
         @property
@@ -84,24 +81,24 @@ def _allocate():
         def construct(self):
             global _pathlib
 
-            self._target_filesystem_path = ""
             self._data = {}
+            self._target_filesystem_path = ""
+            self._valid_throw_output_types = {
+                "exception",
+                "simplified",
+            }
 
             if _pathlib:
                 return True
 
-            import json
             import pathlib
+
             from .redundant_implementation_manager import (
                 RedundantImplementationManager
             )
             
-            global _json
             global _RedundantImplementationManager
             
-            _json = (
-                json
-            )
             _pathlib = (
                 pathlib
             )
@@ -109,10 +106,6 @@ def _allocate():
                 RedundantImplementationManager
             )
             
-            self._valid_throw_output_types = {
-                "exception",
-                "simplified",
-            }
             self._target_filesystem_path = (
                 _pathlib.Path(__file__).parent.parent /
                 "configuration" /

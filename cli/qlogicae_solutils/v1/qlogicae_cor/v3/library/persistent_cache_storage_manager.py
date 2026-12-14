@@ -48,7 +48,7 @@ def _allocate():
                 global _PersistentCacheStoragePluginDataManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _dbm = (
                     _ImportManager().read_singleton()

@@ -35,7 +35,7 @@ def _allocate():
                 global _ScriptProcessPluginDataManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _shlex = (
                     _ImportManager().read_singleton().import_module(

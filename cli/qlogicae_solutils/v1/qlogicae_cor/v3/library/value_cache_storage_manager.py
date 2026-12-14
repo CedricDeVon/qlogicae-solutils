@@ -34,7 +34,7 @@ def _allocate():
 
                 global _json
 
-                _ImportManager = ImportManager()
+                _ImportManager = ImportManager
 
                 _json = (
                     _ImportManager().read_singleton()

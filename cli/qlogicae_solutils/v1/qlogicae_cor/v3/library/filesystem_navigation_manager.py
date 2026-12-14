@@ -33,7 +33,7 @@ def _allocate():
                 global _FilesystemNavigationPluginDataManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
 
                 _os = (

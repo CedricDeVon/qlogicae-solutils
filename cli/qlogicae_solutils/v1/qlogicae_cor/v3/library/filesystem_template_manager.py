@@ -25,7 +25,7 @@ def _allocate():
                 from .import_manager import ImportManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
 
             return True

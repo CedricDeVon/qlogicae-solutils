@@ -31,7 +31,7 @@ def _allocate():
                 global _platform
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _platform = (
                     _ImportManager().read_singleton().import_module(

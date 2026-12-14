@@ -31,7 +31,7 @@ def _allocate():
                 global _zipfile
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _zipfile = (
                     _ImportManager().read_singleton().import_module(

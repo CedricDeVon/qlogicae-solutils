@@ -29,7 +29,7 @@ def _allocate():
                 global _HardwarePluginDataManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _HardwarePluginDataManager = (
                     _ImportManager()

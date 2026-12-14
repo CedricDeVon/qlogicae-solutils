@@ -2,6 +2,7 @@ __all__ = (
     "RedundantImplementationManager",
 )
 
+_ImportManager = None
 _RedundantImplementationManager = None
 
 _os = None
@@ -28,25 +29,96 @@ def _allocate():
 
             return cls._singleton
 
+        def __init__(self):
+            self.construct()
+
+        def construct(self):
+            global _ImportManager
+
+            if not _ImportManager:
+                from .import_manager import ImportManager
+
+                global _os
+                global _sys
+                global _time
+                global _json
+                global _pathlib
+                global _TimeUnit
+                global _TimeZone
+                global _datetime
+                global _resource
+                global _EnumConversionValue
+
+                _ImportManager = (
+                    ImportManager
+                )
+                                
+                _os = (
+                    _ImportManager().read_singleton().import_module(
+                        path="os"
+                    )       
+                )
+                _sys = (
+                    _ImportManager().read_singleton().import_module(
+                        path="sys"
+                    )       
+                )
+                _time = (
+                    _ImportManager().read_singleton().import_module(
+                        path="time"
+                    )       
+                )
+                _json = (
+                    _ImportManager().read_singleton().import_module(
+                        path="json"
+                    )       
+                )
+                _pathlib = (
+                    _ImportManager().read_singleton().import_module(
+                        path="pathlib"
+                    )       
+                )
+                _datetime = (
+                    _ImportManager().read_singleton().import_module(
+                        path="datetime"
+                    )       
+                )
+                _resource = (
+                    _ImportManager().read_singleton().import_module(
+                        path="resource"
+                    )       
+                )
+                _TimeUnit = (
+                    _ImportManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.time_unit",
+                        member="TimeUnit",
+                        is_member_callable=True
+                    )       
+                )
+                _TimeZone = (
+                    _ImportManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.time_zone",
+                        member="TimeZone",
+                        is_member_callable=True
+                    )       
+                )
+                _EnumConversionValue = (
+                    _ImportManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.enum_conversion_value",
+                        member="EnumConversionValue",
+                        is_member_callable=True
+                    )       
+                )
+                
+
         def is_styling_supported(self):
-            global _os
-            global _sys
-
-            if not _os:
-                import os
-                _os = os
-
-            if not _sys:
-                import sys                
-                _sys = sys
-
-            if "NO_COLOR" in _os.environ:
+            if "NO_COLOR" in _os().environ:
                 return False
 
-            if _os.environ.get("TERM") == "dumb":
+            if _os().environ.get("TERM") == "dumb":
                 return False
 
-            if not _sys.stdout.isatty() and not _os.environ.get("FORCE_COLOR"):
+            if not _sys().stdout.isatty() and not _os().environ.get("FORCE_COLOR"):
                 return False
 
             return True
@@ -96,13 +168,7 @@ def _allocate():
             return False
 
         def append_text_file(self, target_filesystem_path, content):
-            global _pathlib
-
-            if not _pathlib:
-                import pathlib
-                _pathlib = pathlib
-
-            path = _pathlib.Path(target_filesystem_path)
+            path = _pathlib().Path(target_filesystem_path)
 
             path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -112,20 +178,12 @@ def _allocate():
             return True
 
         def read_json_file(self, target_filesystem_path):
-            global _json
-            global _pathlib
 
-            if not _pathlib:
-                import pathlib
-                _pathlib = pathlib
             
             self.throw_if_invalid_instance(
-                target_filesystem_path, (str, _pathlib.Path)
+                target_filesystem_path, (str, _pathlib().Path)
             )
 
-            if not _json:
-                import json
-                _json = json
 
             data = {}
             with target_filesystem_path.open(
@@ -133,24 +191,13 @@ def _allocate():
                     encoding="utf-8",
                 ) as file:
                     data = (
-                        _json.load(file) or {}
+                        _json().load(file) or {}
                     )
 
             return data
 
         def append_json_file(self, target_filesystem_path, content):
-            global _json
-            global _pathlib
-
-            if not _json:
-                import json
-                _json = json
-
-            if not _pathlib:
-                import pathlib
-                _pathlib = pathlib
-            
-            path = _pathlib.Path(target_filesystem_path)
+            path = _pathlib().Path(target_filesystem_path)
 
             path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -158,39 +205,29 @@ def _allocate():
                 path.write_text("[]", encoding="utf-8")
 
             with path.open("r+", encoding="utf-8") as file:
-                data = _json.load(file)
+                data = _json().load(file)
                 data.append(content)
 
                 file.seek(0)
-                _json.dump(data, file, indent=4)
+                _json().dump(data, file, indent=4)
                 file.truncate()
 
             return True
 
         def write_json_file(self, target_filesystem_path, data):
-            global _json
-            global _pathlib
-
-            if not _pathlib:
-                import pathlib
-                _pathlib = pathlib
-            
             self.throw_if_invalid_instance(
-                target_filesystem_path, (str, _pathlib.Path)
+                target_filesystem_path, (str, _pathlib().Path)
             )
             self.throw_if_invalid_instance(
                 data, (dict)
             )
 
-            if not _json:
-                import json
-                _json = json
 
             with target_filesystem_path.open(
                     mode="w",
                     encoding="utf-8",
                 ) as file:
-                    _json.dump(
+                    _json().dump(
                         data,
                         file,
                         indent=4,
@@ -201,14 +238,8 @@ def _allocate():
             return True
 
         def write_json_file_property(self, target_filesystem_path, key, value):
-            global _pathlib
-
-            if not _pathlib:
-                import pathlib
-                _pathlib = pathlib
-            
             self.throw_if_invalid_instance(
-                target_filesystem_path, (str, _pathlib.Path)
+                target_filesystem_path, (str, _pathlib().Path)
             )
             self.throw_if_invalid_instance(
                 key, (str)
@@ -234,28 +265,7 @@ def _allocate():
         ):
             self.throw_if_invalid_instance(kwargs, (dict))
 
-            global _time
-            global _datetime
-            global _TimeUnit
-            global _EnumConversionValue
-
-            if not _TimeUnit:
-                from .time_unit import TimeUnit
-                _TimeUnit = TimeUnit
-
-            if not _time:
-                import time
-                _time = time
-
-            timestamp_nanoseconds = _time.time_ns()
-
-            if not _datetime:
-                import datetime
-                _datetime = datetime
-
-            if not _EnumConversionValue:
-                from .enum_conversion_value import EnumConversionValue
-                _EnumConversionValue = EnumConversionValue
+            timestamp_nanoseconds = _time().time_ns()
 
             timezone_type = (
                 kwargs.get(
@@ -320,7 +330,7 @@ def _allocate():
                 )
             )
 
-            current = _datetime.datetime.fromtimestamp(
+            current = _datetime().datetime.fromtimestamp(
                 timestamp_nanoseconds / 1_000_000_000,
                 time_zone_value,
             )
@@ -359,7 +369,7 @@ def _allocate():
                 case _:
                     fraction = ""
 
-            if current.tzinfo is _datetime.UTC:
+            if current.tzinfo is _datetime().UTC:
                 suffix = "Z"
 
             else:
@@ -381,23 +391,6 @@ def _allocate():
             input_type,
             output_type=None,
         ):
-            global _datetime
-            global _TimeUnit
-            global _TimeZone
-            global _EnumConversionValue
-
-            if not _TimeZone:
-                from .time_zone import TimeZone
-                _TimeZone = TimeZone
-
-            if not _EnumConversionValue:
-                from .enum_conversion_value import EnumConversionValue
-                _EnumConversionValue = EnumConversionValue
-
-            if not _datetime:
-                import datetime
-                _datetime = datetime
-
             TimeZone = (
                 _TimeZone()
             )
@@ -440,16 +433,16 @@ def _allocate():
                 case EnumConversionValue.CUSTOM:
                     match str(input_type).lower():
                         case "local":
-                            return _datetime.datetime.now().astimezone().tzinfo
+                            return _datetime().datetime.now().astimezone().tzinfo
 
                         case "utc":
-                            return _datetime.UTC
+                            return _datetime().UTC
 
                         case "custom":
-                            return _datetime.datetime.now().astimezone().tzinfo
+                            return _datetime().datetime.now().astimezone().tzinfo
 
                         case _:
-                            return _datetime.datetime.now().astimezone().tzinfo
+                            return _datetime().datetime.now().astimezone().tzinfo
 
                 case _:
                     return EnumConversionValue.NONE
@@ -459,17 +452,6 @@ def _allocate():
             input_type,
             output_type=None,
         ):
-            global _TimeUnit
-            global _EnumConversionValue
-
-            if not _TimeUnit:
-                from .time_unit import TimeUnit
-                _TimeUnit = TimeUnit
-
-            if not _EnumConversionValue:
-                from .enum_conversion_value import EnumConversionValue
-                _EnumConversionValue = EnumConversionValue
-
             EnumConversionValue = (
                 _EnumConversionValue()
             )
@@ -574,7 +556,7 @@ def _allocate():
 
         def read_entry_executing_script_filesystem_path(self):
             return (
-                _pathlib.Path(__file__).parent.parent.parent.parent.resolve()
+                _pathlib().Path(__file__).parent.parent.parent.parent.resolve()
             )
 
         def read_rss_via_status(self):            
@@ -586,27 +568,13 @@ def _allocate():
             return 0
 
         def read_rss_via_statm(self):
-            global _os
-
-            if not _os:
-                import os
-
-                _os = os
-
             with open("/proc/self/statm", "r") as file:
                 resident_pages = int(file.read().split()[1])
 
-            return resident_pages * _os.sysconf("SC_PAGE_SIZE")
+            return resident_pages * _os().sysconf("SC_PAGE_SIZE")
 
         def read_rss_maxrss(self):
-            global _resource
-
-            if not _resource:
-                import resource
-
-                _resource = resource
-
-            usage = _resource.getrusage(_resource.RUSAGE_SELF)
+            usage = _resource().getrusage(_resource().RUSAGE_SELF)
 
             return usage.ru_maxrss
 

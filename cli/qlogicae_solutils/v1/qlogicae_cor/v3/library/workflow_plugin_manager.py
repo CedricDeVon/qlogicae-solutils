@@ -31,7 +31,7 @@ def _allocate():
                 global _WorkflowPluginDataManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _WorkflowPluginDataManager = (
                     _ImportManager()

@@ -51,7 +51,7 @@ def _allocate():
                 global _ValueCacheStorageManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
 
                 _ObjectMergeManager = (

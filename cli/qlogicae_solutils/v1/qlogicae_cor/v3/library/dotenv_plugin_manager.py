@@ -30,7 +30,7 @@ def _allocate():
                 from .import_manager import ImportManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _DotenvPluginDataManager = (
                     _ImportManager()

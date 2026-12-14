@@ -29,7 +29,7 @@ def _allocate():
                 global _JsonIoPluginDataManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _JsonIoPluginDataManager = (
                     _ImportManager()

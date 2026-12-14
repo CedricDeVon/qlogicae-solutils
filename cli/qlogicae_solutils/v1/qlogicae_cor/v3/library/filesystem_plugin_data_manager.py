@@ -33,7 +33,7 @@ def _allocate():
                 global _pathlib
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _os = (
                     _ImportManager()

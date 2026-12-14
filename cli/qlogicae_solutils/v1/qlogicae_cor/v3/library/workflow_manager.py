@@ -44,7 +44,7 @@ def _allocate():
                 global _FilesystemNavigationManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _MacrosManager = (
                     _ImportManager()

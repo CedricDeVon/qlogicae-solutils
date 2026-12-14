@@ -32,7 +32,7 @@ def _allocate():
                 global _platform
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
 
                 _sys = (

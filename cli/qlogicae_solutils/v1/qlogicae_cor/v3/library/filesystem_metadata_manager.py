@@ -41,7 +41,7 @@ def _allocate():
                 global _FilesystemMetadataPluginDataManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
 
                 _datetime = (

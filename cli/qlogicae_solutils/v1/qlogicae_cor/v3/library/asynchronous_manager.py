@@ -57,7 +57,7 @@ def _allocate():
                 global _concurrent_futures
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
 
                 _asyncio = (

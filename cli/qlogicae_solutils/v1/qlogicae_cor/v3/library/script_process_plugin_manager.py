@@ -29,7 +29,7 @@ def _allocate():
                 global _ScriptProcessPluginDataManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _ScriptProcessPluginDataManager = (
                     _ImportManager()

@@ -29,7 +29,7 @@ def _allocate():
                 global _MacrosPluginDataManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _MacrosPluginDataManager = (
                     _ImportManager()

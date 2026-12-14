@@ -126,7 +126,7 @@ def _allocate():
                 global _TimeZoneManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
 
                 _time = (

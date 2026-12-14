@@ -26,7 +26,7 @@ def _allocate():
                 from .import_manager import ImportManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _CommandPluginDataManager = (
                     _ImportManager()

@@ -3,7 +3,7 @@ __all__ = (
 )
 
 _LogLevelEnumManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _logging = None
 _EnumConversionValue = None
@@ -22,25 +22,25 @@ def _allocate():
             self.construct()
 
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .external_dependency_manager import ImportManager
 
                 global _logging
                 global _EnumConversionValue
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager()
+                _ImportManager = (
+                    ImportManager
                 )
 
                 _logging = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="logging",
                     )
                 )
                 _EnumConversionValue = (
-                    _ExternalDependencyManager().read_singleton().import_module(
+                    _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.enum_conversion_value",
                         member="EnumConversionValue",
                         is_member_callable=True,

@@ -31,7 +31,7 @@ def _allocate():
                 global _TextEncodingPluginDataManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _TextEncodingPluginDataManager = (
                     _ImportManager()

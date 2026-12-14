@@ -29,7 +29,7 @@ def _allocate():
                 global _TextIoPluginDataManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _TextIoPluginataManager = (
                     _ImportManager()

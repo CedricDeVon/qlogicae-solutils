@@ -36,7 +36,7 @@ def _allocate():
                 global _CommandFunctionManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _argparse = (
                     _ImportManager()

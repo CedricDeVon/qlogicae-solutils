@@ -29,7 +29,7 @@ def _allocate():
                 global _TimeZonePluginDataManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _TimeZonePluginDataManager = (
                     _ImportManager()

@@ -4,11 +4,11 @@ __all__ = (
 
 _DebugManager = None
 
-_os = None
 _re = None
 _time = None
 _inspect = None
 _pathlib = None
+_ImportManager = None
 _InternalsConfigurationManager = None
 _RedundantImplementationManager = None
 
@@ -30,8 +30,6 @@ def _allocate():
         )
 
         def __init__(self):
-            super().__init__()
-
             self.construct()
 
         @property
@@ -122,45 +120,55 @@ def _allocate():
             return cls._singleton
 
         def construct(self):
-            global _InternalsConfigurationManager
+            global _ImportManager
 
-            if not _InternalsConfigurationManager:
-                from .internals_configuration_manager import InternalsConfigurationManager
-                from .redundant_implementation_manager import RedundantImplementationManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
-                global _os
                 global _re
                 global _time
                 global _inspect
                 global _pathlib
+                global _InternalsConfigurationManager
                 global _RedundantImplementationManager
 
-                import re
-                import os
-                import time
-                import inspect
-                import pathlib
+                _ImportManager = (
+                    ImportManager
+                )
 
                 _re = (
-                    re
-                )
-                _os = (
-                    os
+                    _ImportManager().read_singleton().import_module(
+                        path="re"
+                    )                    
                 )
                 _time = (
-                    time
+                    _ImportManager().read_singleton().import_module(
+                        path="time"
+                    )                    
                 )
                 _inspect = (
-                    inspect
+                    _ImportManager().read_singleton().import_module(
+                        path="inspect"
+                    )                    
                 )
                 _pathlib = (
-                    pathlib
+                    _ImportManager().read_singleton().import_module(
+                        path="pathlib"
+                    )                    
                 )
                 _InternalsConfigurationManager = (
-                    InternalsConfigurationManager
+                    _ImportManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.internals_configuration_manager",
+                        member="InternalsConfigurationManager",
+                        is_member_callable=True
+                    )
                 )
                 _RedundantImplementationManager = (
-                    RedundantImplementationManager
+                    _ImportManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.redundant_implementation_manager",
+                        member="RedundantImplementationManager",
+                        is_member_callable=True
+                    )                    
                 )
 
             self._raw_checkpoint_logs = []
@@ -270,7 +278,7 @@ def _allocate():
 
                     case "raw_timestamp":
                         value = (
-                            f"{_time.time_ns()}"
+                            f"{_time().time_ns()}"
                         )
 
                     case "timestamp_date":
@@ -353,7 +361,7 @@ def _allocate():
 
             file_reference = (
                 (
-                    _inspect.getfile(method_reference)
+                    _inspect().getfile(method_reference)
                     if method_reference
                     else ""
                 )                
@@ -423,7 +431,7 @@ def _allocate():
             return True
 
         def run_checkpoint(self, **kwargs):        
-            raw_timestamp_end = _time.time_ns()
+            raw_timestamp_end = _time().time_ns()
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
             )   
@@ -734,7 +742,7 @@ def _allocate():
                     filter_result = (
                         any(
                             all(
-                                _re.search(
+                                _re().search(
                                     value,
                                     str(checkpoint_log_data.get(property_name, ""))
                                 ) is not None
@@ -750,7 +758,7 @@ def _allocate():
                     filter_result = (
                         any(
                             all(
-                                _re.search(
+                                _re().search(
                                     value,
                                     str(checkpoint_log_data.get(property_name, ""))
                                 ) is not None
@@ -930,7 +938,7 @@ def _allocate():
                         .read_entry_executing_script_filesystem_path()
                 )
                 redundant_implementation_manager.throw_if_invalid_instance(
-                    entry_executing_script_filesystem_path, (_pathlib.Path, str)
+                    entry_executing_script_filesystem_path, (_pathlib().Path, str)
                 )
 
                 if file_internal_is_enabled:
@@ -1284,7 +1292,7 @@ def _allocate():
                                     )
 
                                     full_filesystem_path = (
-                                        _pathlib.Path(format_foler_path) /
+                                        _pathlib().Path(format_foler_path) /
                                         f"{format_output_macros_value}.{format_output_file_extension}"
                                     )
 
@@ -1319,7 +1327,7 @@ def _allocate():
 
             if checkpoint_type == "start":
                 timestamp_now = (
-                    _time.time_ns()
+                    _time().time_ns()
                 )
 
                 checkpoint_state["raw_timestamp_start"] = (
@@ -1373,7 +1381,7 @@ def _allocate():
                         .read_entry_executing_script_filesystem_path()
                 )
                 redundant_implementation_manager.throw_if_invalid_instance(
-                    entry_executing_script_filesystem_path, (_pathlib.Path, str)
+                    entry_executing_script_filesystem_path, (_pathlib().Path, str)
                 )
 
                 if file_internal_is_enabled:
@@ -1727,7 +1735,7 @@ def _allocate():
                                     )
 
                                     full_filesystem_path = (
-                                        _pathlib.Path(format_foler_path) /
+                                        _pathlib().Path(format_foler_path) /
                                         f"{format_output_macros_value}.{format_output_file_extension}"
                                     )
 

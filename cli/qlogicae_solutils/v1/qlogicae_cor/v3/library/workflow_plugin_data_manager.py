@@ -37,7 +37,7 @@ def _allocate():
                 global _FilesystemNavigationPluginDataManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _pathlib = (
                     _ImportManager().read_singleton().import_module(

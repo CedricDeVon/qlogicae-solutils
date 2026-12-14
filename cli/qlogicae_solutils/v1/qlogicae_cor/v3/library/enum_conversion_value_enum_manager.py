@@ -28,7 +28,7 @@ def _allocate():
                 global _EnumConversionValue
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
 
                 _EnumConversionValue = (

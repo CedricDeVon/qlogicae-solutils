@@ -31,7 +31,7 @@ def _allocate():
                 global _CommandManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _CommandManager = (
                     _ImportManager()

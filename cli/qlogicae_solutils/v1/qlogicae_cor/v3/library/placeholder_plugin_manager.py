@@ -29,7 +29,7 @@ def _allocate():
                 global _PlaceholderPluginDataManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _PlaceholderPluginDataManager = (
                     _ImportManager()

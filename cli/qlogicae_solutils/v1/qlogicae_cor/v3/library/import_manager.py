@@ -21,8 +21,6 @@ def _allocate():
         )
 
         def __init__(self):
-            super().__init__()
-
             self.construct()
 
         def __exit__(self, exc_type, exc_value, traceback):
@@ -48,7 +46,7 @@ def _allocate():
 
             for name, target in value.items():
                 self.throw_if_invalid_instance(name, (str))
-                self.throw_if_invalid_instance(target, (_ImportTarget))
+                self.throw_if_invalid_instance(target, (_ImportTarget()))
 
             self._import_targets = value
 
@@ -63,7 +61,7 @@ def _allocate():
                 from qlogicae_cor.v3.library.import_target import ImportTarget
 
                 _ImportTarget = (
-                    ImportTarget()
+                    ImportTarget
                 )
 
                 _InternalsConfigurationManager = (
@@ -106,7 +104,7 @@ def _allocate():
                     target_kwargs = dict(target_kwargs)
                     target_kwargs["is_pre_allocated"] = is_pre_allocated
 
-                    target = _ImportTarget(target_kwargs)
+                    target = _ImportTarget()(target_kwargs)
 
                     if target.name not in self._import_targets:
                         staged_targets.setdefault(target.name, target)
@@ -148,7 +146,7 @@ def _allocate():
                     self._is_pre_allocated
                 )
 
-                import_target = _ImportTarget(
+                import_target = _ImportTarget()(
                     kwargs
                 )
                 self.throw_if_undefined(import_target)
@@ -209,7 +207,7 @@ def _allocate():
                     self._is_pre_allocated
                 )
 
-                import_target = _ImportTarget(
+                import_target = _ImportTarget()(
                     kwargs
                 )
                 self.throw_if_undefined(import_target)

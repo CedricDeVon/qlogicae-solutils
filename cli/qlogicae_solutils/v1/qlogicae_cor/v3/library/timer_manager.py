@@ -44,7 +44,7 @@ def _allocate():
                 global _TimeManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
 
                 _TimeManager = (

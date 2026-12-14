@@ -39,7 +39,7 @@ def _allocate():
                 global _TextEncodingPluginDataManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _os = (
                     _ImportManager().read_singleton().import_module(

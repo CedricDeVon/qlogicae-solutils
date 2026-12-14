@@ -29,7 +29,7 @@ def _allocate():
                 global _FilesystemCompressionPluginDataManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _FilesystemCompressionPluginDataManager = (
                     _ImportManager()

@@ -33,7 +33,7 @@ def _allocate():
                 global _importlib_util
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
 
                 _sys = (

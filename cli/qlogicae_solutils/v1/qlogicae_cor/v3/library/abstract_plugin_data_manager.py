@@ -61,7 +61,7 @@ def _allocate():
                 global _PluginDataManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _PluginDataManager = (
                     _ImportManager()

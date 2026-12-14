@@ -30,7 +30,7 @@ def _allocate():
                 global _PersistentCacheStoragePluginDataManager
 
                 _ImportManager = (
-                    ImportManager()
+                    ImportManager
                 )
                 _PersistentCacheStorageManager = (
                     _ImportManager()
