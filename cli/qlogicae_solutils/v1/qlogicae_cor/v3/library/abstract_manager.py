@@ -201,7 +201,7 @@ def _allocate():
                             )
 
                         except Exception as exception:
-                            debug_manager.apply_file_logs()
+                            debug_manager.handle_cached_checkpoint_logs()
                             
                             cls.handle_decorator_try_catch_throw(
                                 exception
@@ -209,7 +209,7 @@ def _allocate():
 
                             return False
 
-                        debug_manager.apply_file_logs()
+                        debug_manager.handle_cached_checkpoint_logs()
                         
                         return result
 

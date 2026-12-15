@@ -1,0 +1,63 @@
+{
+    "macros": {
+        "items": [
+            {
+                "is_enabled": true,
+                "type": "timestamp_raw",
+                "name": "session_timestamp_raw"
+            },
+            {
+                "is_enabled": true,
+                "type": "timestamp_date",
+                "name": "session_timestamp_date",
+                "timezone_type": "local",
+                "timezone_format": "%Y-%m-%dT%H-%M-%S",
+                "time_unit": "ns"
+            }
+        ]
+    },
+    "debug": {
+        "is_enabled": false,
+        "pagination": {
+            "is_enabled": false,
+            "count": 0
+        },
+        "properties": [],
+        "console": {
+            "is_enabled": false,
+            "formats": []     
+        },        
+        "file": {
+            "is_enabled": false,
+            "is_immediate": false,
+            "internal": {
+                "is_enabled": false,
+                "formats": [],
+                "format_folder_paths": []
+            },
+            "external": {
+                "is_enabled": false,
+                "formats": [],
+                "format_folder_paths": []
+            }
+        },
+        "filter": {
+            "is_enabled": false,
+            "included": [],
+            "excluded": []
+        }
+    },
+    "import": {
+        "is_pre_allocated": false
+    },
+    "decorator": {
+        "is_enabled": true,
+        "try_catch": {
+            "is_enabled": false,
+            "throw": {
+                "is_enabled": false,
+                "type": "exception"
+            }
+        }
+    }
+}

@@ -1,0 +1,257 @@
+{
+    "macros": {
+        "items": [
+            {
+                "is_enabled": true,
+                "type": "value",
+                "name": "all",
+                "value": "all"
+            },
+            {
+                "is_enabled": true,
+                "type": "timestamp_raw",
+                "name": "session_timestamp_raw"
+            },
+            {
+                "is_enabled": true,
+                "type": "timestamp_date",
+                "name": "session_timestamp_date",
+                "timezone_type": "local",
+                "timezone_format": "%Y-%m-%dT%H-%M-%S",
+                "time_unit": "ns"
+            }
+        ]
+    },
+    "debug": {
+        "is_enabled": true,
+        "pagination": {
+            "is_enabled": false,
+            "count": 10
+        },
+        "properties": [            
+            {
+                "type": "name",
+                "name": "name",
+                "is_enabled": true
+            },
+            {
+                "type": "call_count",
+                "name": "call_count",
+                "is_enabled": true
+            },
+            {
+                "type": "checkpoint_count",
+                "name": "checkpoint_count",
+                "is_enabled": true
+            },
+            {
+                "type": "timestamp_raw_start",
+                "name": "timestamp_raw_start",
+                "is_enabled": true
+            },
+            {
+                "type": "timestamp_raw_end",
+                "name": "timestamp_raw_end",
+                "is_enabled": true
+            },
+            {
+                "type": "module_name",
+                "name": "module_name",
+                "is_enabled": true
+            },
+            {
+                "type": "class_name",
+                "name": "class_name",
+                "is_enabled": true
+            },
+            {
+                "type": "method_name",
+                "name": "method_name",
+                "is_enabled": true
+            },
+            {
+                "type": "method_name",
+                "name": "method_name",
+                "is_enabled": true
+            },
+            {
+                "type": "method_reference",
+                "name": "method_reference",
+                "is_enabled": true
+            },
+            {
+                "type": "level",
+                "name": "level",
+                "value": "debug",
+                "is_enabled": true
+            },
+            {
+                "type": "message",
+                "name": "message",
+                "is_enabled": true
+            },
+            {
+                "type": "checkpoint_type",
+                "name": "checkpoint_type",
+                "is_enabled": true
+            },
+            {
+                "type": "runtime_duration_raw",
+                "name": "runtime_duration_raw",
+                "is_enabled": true
+            },
+            {
+                "type": "rss_delta_status_raw",
+                "name": "rss_delta_status_raw",
+                "is_enabled": true
+            },
+            {
+                "type": "rss_delta_statm_raw",
+                "name": "rss_delta_statm_raw",
+                "is_enabled": true
+            },
+            {
+                "type": "rss_maxrss_raw",
+                "name": "rss_maxrss_raw",
+                "is_enabled": true
+            },
+            {
+                "type": "timestamp_datetime",
+                "name": "timestamp_datetime",
+                "is_enabled": true,
+                "timezone_type": "utc",
+                "timezone_format": "%Y-%m-%dT%H-%M-%S",
+                "time_unit": "ns"
+            },
+            {
+                "type": "timestamp_datetime",
+                "name": "timestamp_datetime_local",
+                "is_enabled": true,
+                "timezone_type": "local",
+                "timezone_format": "%Y-%m-%dT%H-%M-%S",
+                "time_unit": "ns"
+            }
+        ],
+        "console": {
+            "is_enabled": true,
+            "formats": [
+                {
+                    "is_enabled": true,
+                    "type": "text",
+                    "format": "[${{ timestamp_datetime_local }}] [${{ level }}] - ${{ message }}",
+                    "properties": [
+                        "timestamp_datetime_local",
+                        "level",
+                        "message"
+                    ]
+                },
+                {
+                    "is_enabled": true,
+                    "type": "json",
+                    "properties": [
+                        "timestamp_datetime_local"
+                    ],
+                    "raw_color": "\u001b[36m"                
+                }
+            ]     
+        },        
+        "file": {
+            "is_enabled": true,
+            "is_immediate": false,
+            "internal": {
+                "is_enabled": true,
+                "formats": [
+                    {
+                        "is_enabled": true,
+                        "type": "text",
+                        "format": "[${{ timestamp_datetime_local }}] [${{ level }}] - ${{ message }}",
+                        "properties": [
+                            "timestamp_datetime_local",
+                            "level",
+                            "message"
+                        ],
+                        "outputs": [
+                            {
+                                "is_enabled": true,
+                                "macros_name": "all",
+                                "file_extension": "log"
+                            },
+                            {
+                                "is_enabled": true,
+                                "macros_name": "session_timestamp_raw",
+                                "file_extension": "log"
+                            },
+                            {
+                                "is_enabled": true,
+                                "macros_name": "session_timestamp_date",
+                                "file_extension": "log"
+                            }
+                        ]
+                    }
+                ],
+                "format_folder_paths": [
+                    "qlogicae/cor/v3/private/debug/log"
+                ]
+            },
+            "external": {
+                "is_enabled": true,
+                "formats": [
+                    {
+                        "is_enabled": true,
+                        "type": "text",
+                        "format": "[${{ timestamp_datetime_local }}] [${{ level }}] - ${{ message }}",
+                        "properties": [
+                            "timestamp_datetime_local",
+                            "level",
+                            "message"
+                        ],
+                        "outputs": [
+                            {
+                                "is_enabled": true,
+                                "macros_name": "all",
+                                "file_extension": "log"
+                            },
+                            {
+                                "is_enabled": true,
+                                "macros_name": "session_timestamp_raw",
+                                "file_extension": "log"
+                            },
+                            {
+                                "is_enabled": true,
+                                "macros_name": "session_timestamp_date",
+                                "file_extension": "log"
+                            }
+                        ]
+                    }
+                ],
+                "format_folder_paths": [
+                    "qlogicae/cor/v3/private/debug/log"
+                ]
+            }
+        },
+        "filter": {
+            "is_enabled": true,
+            "included": [
+                {
+                    "name": "plugin_manager"
+                }
+            ],
+            "excluded": [
+
+            ]
+        }
+    },
+    "import": {
+        "is_pre_allocated": false
+    },
+    "decorator": {
+        "is_enabled": true,
+        "try_catch": {
+            "is_enabled": false,
+            "throw": {
+                "is_enabled": false,
+                "type": "exception"
+            }
+        }
+    }
+}

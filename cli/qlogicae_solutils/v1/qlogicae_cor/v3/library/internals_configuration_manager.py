@@ -13,11 +13,14 @@ def _allocate():
 
     class __InternalsConfigurationManager:
         __slots__ = (
-            "_data",
             "_macros",
+            "_build_mode_data",
             "_valid_macros_types",
-            "_target_filesystem_path",
+            "_internals_configuration_data",
+            "_build_mode_configuration_filesystem_path",
+            "_internals_configuration_filesystem_path",
             "_valid_throw_output_types",
+            "_valid_build_modes",
         )
 
         def __init__(self):
@@ -32,6 +35,16 @@ def _allocate():
             self.throw_if_invalid_instance(value, (set))
             
             self._valid_macros_types = value
+
+        @property
+        def valid_build_modes(self):
+            return self._valid_build_modes
+
+        @valid_build_modes.setter
+        def valid_build_modes(self, value):
+            self.throw_if_invalid_instance(value, (set))
+            
+            self._valid_build_modes = value
 
         @property
         def macros(self):
@@ -51,11 +64,11 @@ def _allocate():
             self._macros = value
 
         @property
-        def data(self):
-            return self._data
+        def internals_configuration_data(self):
+            return self._internals_configuration_data
 
-        @data.setter
-        def data(self, value):
+        @internals_configuration_data.setter
+        def internals_configuration_data(self, value):
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
                     .read_singleton()
@@ -65,7 +78,24 @@ def _allocate():
                 value, (dict)
             )
 
-            self._data = value
+            self._internals_configuration_data = value
+
+        @property
+        def build_mode_data(self):
+            return self._build_mode_data
+
+        @build_mode_data.setter
+        def build_mode_data(self, value):
+            redundant_implementation_manager = (
+                _RedundantImplementationManager()
+                    .read_singleton()
+            )
+
+            redundant_implementation_manager.throw_if_invalid_instance(
+                value, (dict)
+            )
+
+            self._build_mode_data = value
 
         @property
         def valid_throw_output_types(self):
@@ -85,11 +115,11 @@ def _allocate():
             self._valid_throw_output_types = value
 
         @property
-        def target_filesystem_path(self):
-            return self._target_filesystem_path
+        def build_mode_configuration_filesystem_path(self):
+            return self._build_mode_configuration_filesystem_path
 
-        @target_filesystem_path.setter
-        def target_filesystem_path(self, value):
+        @build_mode_configuration_filesystem_path.setter
+        def build_mode_configuration_filesystem_path(self, value):
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
                     .read_singleton()
@@ -99,7 +129,24 @@ def _allocate():
                 value, (str, _pathlib().Path)
             )
 
-            self._target_filesystem_path = value
+            self._build_mode_configuration_filesystem_path = value
+
+        @property
+        def internals_configuration_filesystem_path(self):
+            return self._internals_configuration_filesystem_path
+
+        @internals_configuration_filesystem_path.setter
+        def internals_configuration_filesystem_path(self, value):
+            redundant_implementation_manager = (
+                _RedundantImplementationManager()
+                    .read_singleton()
+            )
+
+            redundant_implementation_manager.throw_if_invalid_instance(
+                value, (str, _pathlib().Path)
+            )
+
+            self._internals_configuration_filesystem_path = value
 
         @classmethod
         def read_singleton(cls):
@@ -111,22 +158,28 @@ def _allocate():
         def construct(self):
             global _pathlib
 
-            self._data = {}
             self._macros = {}
-            self._target_filesystem_path = ""
+            self._internals_configuration_filesystem_path = ""
+            self._internals_configuration_data = {}
+            self._build_mode_configuration_filesystem_path = ""
+            self._build_mode_data = {}
             self._valid_throw_output_types = {
                 "exception",
                 "simplified",
             }
             self._valid_macros_types = {
                 "value",
-                "raw_timestamp",
+                "timestamp_raw",
                 "timestamp_date",
             }
+            self._valid_build_modes = {
+                "debug",
+                "release",
+            }
+            
 
             if _pathlib:
                 return True
-
 
             from .redundant_implementation_manager import (
                 RedundantImplementationManager
@@ -147,29 +200,127 @@ def _allocate():
                 RedundantImplementationManager
             )
             
-            self._target_filesystem_path = (
-                self.setup_target_filesystem_path()
+            self._internals_configuration_filesystem_path = (
+                self.setup_internals_configuration_filesystem_path()
             )
-            self._data = (
-                self.setup_file_data()
+            self._internals_configuration_data = (
+                self.setup_internals_configuration_data()
             )
+
+            self._build_mode_configuration_filesystem_path = (
+                self.setup_build_mode_configuration_filesystem_path()
+            )
+            self._build_mode_data = (
+                self.setup_build_mode_configuration_data()
+            )            
+
             self._macros = (
                 self.setup_macros()
             )            
             
             return True
 
-        def read_target_filesystem_path(self):
+        def read_internals_configuration_filesystem_path(self):
             return (
-                self._target_filesystem_path
+                self._internals_configuration_filesystem_path
             )
 
-        def setup_target_filesystem_path(self):
+        def read_build_mode_configuration_filesystem_path(self):
+            return (
+                self._build_mode_configuration_filesystem_path
+            )
+
+        def setup_internals_configuration_filesystem_path(self):
             return (
                 _pathlib.Path(__file__).parent.parent /
                 "configuration" /
                 "internals.json"
             )
+
+        def setup_build_mode_configuration_filesystem_path(self):
+            build_mode = (
+                (self._internals_configuration_data
+                    .get("build_mode", "") or "")
+            )
+            redundant_implementation_manager = (
+                _RedundantImplementationManager().read_singleton()
+            )
+            redundant_implementation_manager.throw_if_undefined(
+                build_mode
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                build_mode, (str)
+            )
+            redundant_implementation_manager.throw_if_not_collection_item(
+                build_mode, self._valid_build_modes
+            )
+
+            return (
+                _pathlib.Path(__file__).parent.parent /
+                "configuration" /
+                "build_mode" /
+                f"{build_mode}.json"
+            )
+
+        def setup_internals_configuration_data(self):
+            return (
+                self.read_file_data(
+                    self._internals_configuration_filesystem_path
+                )
+            )
+
+        def setup_build_mode_configuration_data(self):
+            return (
+                self.read_file_data(
+                    self._build_mode_configuration_filesystem_path
+                )
+            )
+
+        def setup_macros(self):
+            redundant_implementation_manager = (
+                _RedundantImplementationManager().read_singleton()
+            )
+            macros_items = (
+                self.read_macros_items()
+            )
+            macros = {}
+            for macros_item in macros_items:
+                redundant_implementation_manager.throw_if_undefined(
+                    macros_item
+                )
+                redundant_implementation_manager.throw_if_invalid_instance(
+                    macros_item, (dict)
+                )
+
+                is_enabled = (
+                    self.read_macros_value(
+                        macros_item, "is_enabled"
+                    )
+                )
+                if not is_enabled:
+                    continue
+
+                type_value = (
+                    self.read_macros_value(
+                        macros_item, "type"
+                    )
+                )                
+                name = (
+                    self.read_macros_value(
+                        macros_item, "name"
+                    )
+                )
+                macros_value = (
+                    self.read_macros_type_value(
+                        macros_item, type_value
+                    )
+                )            
+
+                macros[name] = (
+                    macros_value
+                )
+
+            return macros
 
         def read_macros_value(self, data, property_name):
             redundant_implementation_manager = (
@@ -257,7 +408,7 @@ def _allocate():
                         result, (str)
                     )
 
-                case "raw_timestamp":
+                case "timestamp_raw":
                     result = (
                         f"{_time.time_ns()}"
                     )
@@ -330,65 +481,14 @@ def _allocate():
 
             return result
 
-        def setup_macros(self):
-            redundant_implementation_manager = (
-                _RedundantImplementationManager().read_singleton()
-            )
-            macros_items = (
-                self.read_macros_items()
-            )
-            macros = {}
-            for macros_item in macros_items:
-                redundant_implementation_manager.throw_if_undefined(
-                    macros_item
-                )
-                redundant_implementation_manager.throw_if_invalid_instance(
-                    macros_item, (dict)
-                )
-
-                is_enabled = (
-                    self.read_macros_value(
-                        macros_item, "is_enabled"
-                    )
-                )
-                if not is_enabled:
-                    continue
-
-                type_value = (
-                    self.read_macros_value(
-                        macros_item, "type"
-                    )
-                )                
-                name = (
-                    self.read_macros_value(
-                        macros_item, "name"
-                    )
-                )
-                macros_value = (
-                    self.read_macros_type_value(
-                        macros_item, type_value
-                    )
-                )            
-
-                macros[name] = (
-                    macros_value
-                )
-
-            return macros
-
-        def setup_file_data(self):
-            return (
-                self.read_file_data()
-            )
-
-        def read_file_data(self):
+        def read_file_data(self, filesystem_path):
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
                     .read_singleton()
             )
 
             result = redundant_implementation_manager.read_json_file(
-                self._target_filesystem_path,
+                filesystem_path,
             )
 
             return result
@@ -400,7 +500,7 @@ def _allocate():
             )
 
             result = redundant_implementation_manager.write_json_file(
-                self._target_filesystem_path,
+                self._internals_configuration_filesystem_path,
                 data,
             )
 
@@ -413,7 +513,7 @@ def _allocate():
             )
 
             result = redundant_implementation_manager.write_json_file_property(
-                self._target_filesystem_path,
+                self._internals_configuration_filesystem_path,
                 key,
                 value,
             )
@@ -431,7 +531,7 @@ def _allocate():
             )
 
             value = (
-                self._data.get(key, "") or ""
+                self._build_mode_data.get(key, "") or ""
             )
 
             return value
@@ -446,13 +546,13 @@ def _allocate():
                 key, (str)
             )
 
-            self._data[key] = value
+            self._build_mode_data[key] = value
             
             return True
 
         def read_debug_is_enabled(self):
             value = (
-                ((self._data.get("debug", {}) or {}).get("is_enabled", True))
+                ((self._build_mode_data.get("debug", {}) or {}).get("is_enabled", True))
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -472,7 +572,7 @@ def _allocate():
 
         def read_macros_items(self):
             value = (
-                ((self._data.get("macros", {}) or {})
+                ((self._build_mode_data.get("macros", {}) or {})
                     .get("items", tuple()) or tuple())
             )
             redundant_implementation_manager = (
@@ -492,7 +592,7 @@ def _allocate():
                     self.read_debug_is_enabled()
                 ) or
                 (
-                    ((self._data.get("debug", {}) or {})
+                    ((self._build_mode_data.get("debug", {}) or {})
                         .get("console", {}) or {})
                         .get("is_enabled", True)
                 )
@@ -514,7 +614,7 @@ def _allocate():
                     self.read_debug_is_enabled()
                 ) or
                 (
-                    ((self._data.get("debug", {}) or {})
+                    ((self._build_mode_data.get("debug", {}) or {})
                         .get("file", {}) or {})
                         .get("is_enabled", True)     
                 )
@@ -531,7 +631,7 @@ def _allocate():
 
         def read_debug_pagination_is_enabled(self):
             value = (
-                ((self._data.get("debug", {}) or {})
+                ((self._build_mode_data.get("debug", {}) or {})
                     .get("pagination", {}) or {})
                     .get("is_enabled", False)
             )
@@ -547,7 +647,7 @@ def _allocate():
 
         def read_debug_pagination_count(self):
             value = (
-                ((self._data.get("debug", {}) or {})
+                ((self._build_mode_data.get("debug", {}) or {})
                     .get("pagination", {}) or {})
                     .get("count", 10)
             )
@@ -563,7 +663,7 @@ def _allocate():
 
         def read_debug_properties(self):
             value = (
-                ((self._data.get("debug", {}) or {})
+                ((self._build_mode_data.get("debug", {}) or {})
                     .get("properties", tuple()) or tuple())
             )
             redundant_implementation_manager = (
@@ -578,7 +678,7 @@ def _allocate():
 
         def read_debug_filter_is_enabled(self):
             value = (
-                ((self._data.get("debug", {}) or {})
+                ((self._build_mode_data.get("debug", {}) or {})
                     .get("filter", {}) or {})
                     .get("is_enabled", True)
             )
@@ -594,7 +694,7 @@ def _allocate():
 
         def read_debug_filter_included(self):
             value = (
-                (((self._data.get("debug", {}) or {})
+                (((self._build_mode_data.get("debug", {}) or {})
                     .get("filter", {}) or {})
                     .get("included", tuple()) or tuple())
             )
@@ -610,7 +710,7 @@ def _allocate():
 
         def read_debug_filter_excluded(self):
             value = (
-                (((self._data.get("debug", {}) or {})
+                (((self._build_mode_data.get("debug", {}) or {})
                     .get("filter", {}) or {})
                     .get("excluded", tuple()) or tuple())
             )
@@ -626,7 +726,7 @@ def _allocate():
 
         def read_debug_console_is_enabled(self):
             value = (
-                ((self._data.get("debug", {}) or {})
+                ((self._build_mode_data.get("debug", {}) or {})
                     .get("console", {}) or {})
                     .get("is_enabled", True)
             )
@@ -642,7 +742,7 @@ def _allocate():
 
         def read_debug_console_formats(self):
             value = (
-                (((self._data.get("debug", {}) or {})
+                (((self._build_mode_data.get("debug", {}) or {})
                     .get("console", {}) or {})
                     .get("formats", []) or [])
             )
@@ -658,7 +758,7 @@ def _allocate():
 
         def read_debug_console_properties(self):
             value = (
-                ((((self._data.get("debug", {}) or {})
+                ((((self._build_mode_data.get("debug", {}) or {})
                     .get("console", {}) or {})
                     .get("properties", tuple())) or tuple())
             )
@@ -674,7 +774,7 @@ def _allocate():
 
         def read_debug_file_properties(self):
             value = (
-                ((((self._data.get("debug", {}) or {})
+                ((((self._build_mode_data.get("debug", {}) or {})
                     .get("file", {}) or {})
                     .get("properties", tuple())) or tuple())
             )
@@ -690,7 +790,7 @@ def _allocate():
 
         def read_debug_file_is_enabled(self):
             value = (
-                ((self._data.get("debug", {}) or {})
+                ((self._build_mode_data.get("debug", {}) or {})
                     .get("file", {}) or {})
                     .get("is_enabled", True)
             )
@@ -706,7 +806,7 @@ def _allocate():
 
         def read_debug_file_is_immediate(self):
             value = (
-                ((self._data.get("debug", {}) or {})
+                ((self._build_mode_data.get("debug", {}) or {})
                     .get("file", {}) or {})
                     .get("is_immediate", True)
             )
@@ -722,7 +822,7 @@ def _allocate():
 
         def read_debug_file_internal_is_enabled(self):
             value = (
-                ((((self._data.get("debug", {}) or {})
+                ((((self._build_mode_data.get("debug", {}) or {})
                     .get("file", {}) or {})
                     .get("internal", {}) or {})
                     .get("is_enabled", True))
@@ -739,7 +839,7 @@ def _allocate():
 
         def read_debug_file_internal_formats(self):
             value = (
-                ((((self._data.get("debug", {}) or {})
+                ((((self._build_mode_data.get("debug", {}) or {})
                     .get("file", {}) or {})
                     .get("internal", {}) or {})
                     .get("formats", []) or [])
@@ -756,7 +856,7 @@ def _allocate():
 
         def read_debug_file_internal_format_folder_paths(self):
             value = (
-                ((((self._data.get("debug", {}) or {})
+                ((((self._build_mode_data.get("debug", {}) or {})
                     .get("file", {}) or {})
                     .get("internal", {}) or {})
                     .get("format_folder_paths", []) or [])
@@ -773,7 +873,7 @@ def _allocate():
 
         def read_debug_file_internal_custom_file_paths(self):
             value = (
-                ((((self._data.get("debug", {}) or {})
+                ((((self._build_mode_data.get("debug", {}) or {})
                     .get("file", {}) or {})
                     .get("internal", {}) or {})
                     .get("custom_file_paths", []) or [])
@@ -790,7 +890,7 @@ def _allocate():
 
         def read_debug_file_external_is_enabled(self):
             value = (
-                ((((self._data.get("debug", {}) or {})
+                ((((self._build_mode_data.get("debug", {}) or {})
                     .get("file", {}) or {})
                     .get("external", {}) or {})
                     .get("is_enabled", True))
@@ -807,7 +907,7 @@ def _allocate():
 
         def read_debug_file_external_formats(self):
             value = (
-                ((((self._data.get("debug", {}) or {})
+                ((((self._build_mode_data.get("debug", {}) or {})
                     .get("file", {}) or {})
                     .get("external", {}) or {})
                     .get("formats", []) or [])
@@ -824,7 +924,7 @@ def _allocate():
 
         def read_debug_file_external_format_folder_paths(self):
             value = (
-                ((((self._data.get("debug", {}) or {})
+                ((((self._build_mode_data.get("debug", {}) or {})
                     .get("file", {}) or {})
                     .get("external", {}) or {})
                     .get("format_folder_paths", []) or [])
@@ -841,7 +941,7 @@ def _allocate():
 
         def read_debug_file_external_custom_file_paths(self):
             value = (
-                ((((self._data.get("debug", {}) or {})
+                ((((self._build_mode_data.get("debug", {}) or {})
                     .get("file", {}) or {})
                     .get("external", {}) or {})
                     .get("custom_file_paths", []) or [])
@@ -858,7 +958,7 @@ def _allocate():
 
         def read_import_is_pre_allocated(self):
             value = (
-                (self._data.get("import", {}) or {})
+                (self._build_mode_data.get("import", {}) or {})
                     .get("is_pre_allocated", False)
             )
             redundant_implementation_manager = (
@@ -873,7 +973,7 @@ def _allocate():
 
         def read_decorator_is_enabled(self):
             value = (
-                (self._data.get("decorator", {}) or {})
+                (self._build_mode_data.get("decorator", {}) or {})
                     .get("is_enabled", True)
             )
             redundant_implementation_manager = (
@@ -888,7 +988,7 @@ def _allocate():
 
         def read_decorator_try_catch_is_enabled(self):
             value = (
-                ((self._data.get("decorator", {}) or {})
+                ((self._build_mode_data.get("decorator", {}) or {})
                     .get("try_catch", {}) or {})
                     .get("is_enabled", True)
             )
@@ -904,7 +1004,7 @@ def _allocate():
 
         def read_decorator_try_catch_throw_is_enabled(self):
             value = (
-                ((((self._data.get("decorator", {}) or {})
+                ((((self._build_mode_data.get("decorator", {}) or {})
                     .get("try_catch", {}) or {})
                     .get("throw", {}) or {})
                     .get("is_enabled", True))
@@ -921,7 +1021,7 @@ def _allocate():
 
         def read_decorator_try_catch_throw_type(self):
             value = (
-                ((((self._data.get("decorator", {}) or {})
+                ((((self._build_mode_data.get("decorator", {}) or {})
                     .get("try_catch", {}) or {})
                     .get("throw", {}) or {})
                     .get("type", "exception") or "exception")               
