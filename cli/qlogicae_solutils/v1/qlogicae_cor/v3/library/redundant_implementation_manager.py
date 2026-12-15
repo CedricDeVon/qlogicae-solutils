@@ -172,7 +172,7 @@ def _allocate():
 
             path.parent.mkdir(parents=True, exist_ok=True)
 
-            with path.open("a", encoding="utf-8") as file:
+            with path.open("a", encoding=self.read_default_text_encoding()) as file:
                 file.write(f"{content}\n")
 
             return True
@@ -188,7 +188,7 @@ def _allocate():
             data = {}
             with target_filesystem_path.open(
                     mode="r",
-                    encoding="utf-8",
+                    encoding=self.read_default_text_encoding(),
                 ) as file:
                     data = (
                         _json().load(file) or {}
@@ -202,9 +202,9 @@ def _allocate():
             path.parent.mkdir(parents=True, exist_ok=True)
 
             if not path.exists():
-                path.write_text("[]", encoding="utf-8")
+                path.write_text("[]", encoding=self.read_default_text_encoding())
 
-            with path.open("r+", encoding="utf-8") as file:
+            with path.open("r+", encoding=self.read_default_text_encoding()) as file:
                 data = _json().load(file)
                 data.append(content)
 
@@ -225,7 +225,7 @@ def _allocate():
 
             with target_filesystem_path.open(
                     mode="w",
-                    encoding="utf-8",
+                    encoding=self.read_default_text_encoding(),
                 ) as file:
                     _json().dump(
                         data,
@@ -259,6 +259,18 @@ def _allocate():
 
             return True
 
+        def read_default_timezone_type(self):
+            return "utc"
+
+        def read_default_timezone_format(self):
+            return "%Y-%m-%dT%H-%M-%S"
+
+        def read_default_time_unit(self):
+            return "ns"
+
+        def read_default_text_encoding(self):
+            return "utf-8"
+
         def generate_current_timestamp(
             self,
             kwargs,
@@ -270,8 +282,8 @@ def _allocate():
             timezone_type = (
                 kwargs.get(
                     "timezone_type",
-                    "utc"
-                ) or "utc"
+                    self.read_default_timezone_type()
+                ) or self.read_default_timezone_type()
             )
             self.throw_if_invalid_instance(
                 timezone_type, (str)
@@ -280,8 +292,8 @@ def _allocate():
             timestamp_format = (
                 kwargs.get(
                     "timestamp_format",
-                    "%Y-%m-%dT%H:%M:%S"
-                ) or "%Y-%m-%dT%H:%M:%S"
+                    self.read_default_timezone_format()
+                ) or self.read_default_timezone_format()
             )
             self.throw_if_invalid_instance(
                 timestamp_format, (str)
@@ -305,8 +317,8 @@ def _allocate():
             time_unit = (
                 kwargs.get(
                     "time_unit",
-                    "ns"
-                ) or "ns"
+                    self.read_default_time_unit()
+                ) or self.read_default_time_unit()
             )
             self.throw_if_invalid_instance(
                 time_unit, (str)

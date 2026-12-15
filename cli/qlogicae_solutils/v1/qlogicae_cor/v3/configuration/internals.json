@@ -1,11 +1,6 @@
 {
-    "debug": {
-        "is_enabled": true,
-        "pagination": {
-            "is_enabled": false,
-            "count": 10
-        },
-        "macros": [
+    "macros": {
+        "items": [
             {
                 "is_enabled": true,
                 "type": "value",
@@ -25,7 +20,14 @@
                 "timezone_format": "%Y-%m-%dT%H-%M-%S",
                 "time_unit": "ns"
             }
-        ],
+        ]
+    },
+    "debug": {
+        "is_enabled": true,
+        "pagination": {
+            "is_enabled": false,
+            "count": 10
+        },        
         "properties": [            
             {
                 "type": "name",

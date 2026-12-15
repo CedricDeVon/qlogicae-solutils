@@ -357,25 +357,3 @@ def AbstractManager():
 
 
 # AbstractManager()
-
-
-# def __init__(self):
-#     self.construct()
-
-# def __enter__(self):
-#     return self
-
-# def __exit__(self, exc_type, exc_value, traceback):
-#     self.shutdown()
-
-# def construct(self):
-#     return True
-
-# def shutdown(self):
-#     return True
-
-# def setup(self, kwargs):
-#     if not isinstance(kwargs, (dict)):
-#         return True
-
-#     return True
