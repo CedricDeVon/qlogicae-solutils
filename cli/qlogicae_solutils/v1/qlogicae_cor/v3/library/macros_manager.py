@@ -5,11 +5,10 @@ __all__ = (
 _re = None
 _pathlib = None
 _MacrosManager = None
+_ImportManager = None
 _collections_abc = None
 _MacrosPluginDataManager = None
 _TextEncodingPluginDataManager = None
-_ImportManager = None
-
 
 def _allocate():
     global _allocate
@@ -32,7 +31,7 @@ def _allocate():
                 global _re
                 global _pathlib
                 global _collections_abc
-                global _MacrosPluginDataManager
+                global _MacrosPluginDataManager                
                 global _TextEncodingPluginDataManager
 
                 _ImportManager = (
@@ -67,7 +66,7 @@ def _allocate():
                         member="TextEncodingPluginDataManager",
                         is_member_callable=True
                     )
-                )
+                )                
 
             return True
 

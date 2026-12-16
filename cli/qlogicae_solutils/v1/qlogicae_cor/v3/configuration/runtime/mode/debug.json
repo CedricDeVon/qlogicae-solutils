@@ -2,18 +2,19 @@
     "macros": {
         "items": [
             {
-                "is_enabled": true,
-                "type": "value",
-                "name": "all",
+                "type": "custom",
+                "name": "session_debug_format_output_file_name",
                 "value": "all"
             },
             {
-                "is_enabled": true,
+                "type": "runtime_mode",
+                "name": "session_runtime_mode"
+            },
+            {
                 "type": "timestamp_raw",
                 "name": "session_timestamp_raw"
             },
             {
-                "is_enabled": true,
                 "type": "timestamp_date",
                 "name": "session_timestamp_date",
                 "timezone_type": "local",
@@ -70,24 +71,23 @@
                 "is_enabled": true
             },
             {
-                "type": "method_name",
-                "name": "method_name",
+                "type": "runtime_mode",
+                "name": "runtime_mode",
                 "is_enabled": true
             },
             {
-                "type": "method_reference",
-                "name": "method_reference",
+                "type": "checkpoint_reference",
+                "name": "checkpoint_reference",
                 "is_enabled": true
             },
             {
-                "type": "level",
-                "name": "level",
-                "value": "debug",
+                "type": "checkpoint_level",
+                "name": "checkpoint_level",
                 "is_enabled": true
             },
             {
-                "type": "message",
-                "name": "message",
+                "type": "checkpoint_message",
+                "name": "checkpoint_message",
                 "is_enabled": true
             },
             {
@@ -138,12 +138,14 @@
                 {
                     "is_enabled": true,
                     "type": "text",
-                    "format": "[${{ timestamp_datetime_local }}] [${{ level }}] - ${{ message }}",
+                    "format": "[ ${{ runtime_mode }} ] [ ${{ timestamp_datetime_local }} ] [ ${{ checkpoint_type }} ] - ${{ checkpoint_message }}",
                     "properties": [
+                        "runtime_mode",
                         "timestamp_datetime_local",
-                        "level",
-                        "message"
-                    ]
+                        "checkpoint_type",
+                        "checkpoint_message"
+                    ],
+                    "raw_color": "\u001b[36m"     
                 },
                 {
                     "is_enabled": true,
@@ -164,16 +166,18 @@
                     {
                         "is_enabled": true,
                         "type": "text",
-                        "format": "[${{ timestamp_datetime_local }}] [${{ level }}] - ${{ message }}",
+                        "format": "[ ${{ runtime_mode }} ] [ ${{ timestamp_datetime_local }} ] [ ${{ checkpoint_type }} ] - ${{ checkpoint_message }} ",
                         "properties": [
+                            "runtime_mode",
                             "timestamp_datetime_local",
-                            "level",
-                            "message"
+                            "checkpoint_type",
+                            "checkpoint_message"
                         ],
+
                         "outputs": [
                             {
                                 "is_enabled": true,
-                                "macros_name": "all",
+                                "macros_name": "session_debug_format_output_file_name",
                                 "file_extension": "log"
                             },
                             {
@@ -199,16 +203,17 @@
                     {
                         "is_enabled": true,
                         "type": "text",
-                        "format": "[${{ timestamp_datetime_local }}] [${{ level }}] - ${{ message }}",
+                        "format": "[ ${{ runtime_mode }} ] [ ${{ timestamp_datetime_local }} ] [ ${{ checkpoint_type }} ] - ${{ checkpoint_message }} ",
                         "properties": [
+                            "runtime_mode",
                             "timestamp_datetime_local",
-                            "level",
-                            "message"
+                            "checkpoint_type",
+                            "checkpoint_message"
                         ],
                         "outputs": [
                             {
                                 "is_enabled": true,
-                                "macros_name": "all",
+                                "macros_name": "session_debug_format_output_file_name",
                                 "file_extension": "log"
                             },
                             {
@@ -233,7 +238,7 @@
             "is_enabled": true,
             "included": [
                 {
-                    "name": "plugin_manager"
+                    "name": "application_manager"
                 }
             ],
             "excluded": [
@@ -245,12 +250,12 @@
         "is_pre_allocated": false
     },
     "decorator": {
-        "is_enabled": true,
+        "is_enabled": false,
         "try_catch": {
             "is_enabled": false,
             "throw": {
                 "is_enabled": false,
-                "type": "exception"
+                "type": "help"
             }
         }
     }

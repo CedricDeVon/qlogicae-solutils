@@ -24,8 +24,10 @@ def _allocate():
             "_valid_checkpoint_types",
             "_current_pagination_count",
             "_valid_checkpoint_log_formats",
+            "_valid_format_item_property_names",
             "_valid_checkpoint_log_property_types",
             "_temporary_end_checkpoint_timestamp_raw",
+            "_valid_format_item_output_property_names",
         )
 
         def __init__(self):
@@ -101,6 +103,26 @@ def _allocate():
             
             self._valid_checkpoint_log_formats = value
 
+        @property
+        def valid_format_item_property_names(self):
+            return self._valid_format_item_property_names
+
+        @valid_format_item_property_names.setter
+        def valid_format_item_property_names(self, value):
+            self.throw_if_invalid_instance(value, (set))
+            
+            self._valid_format_item_property_names = value
+
+        @property
+        def valid_format_item_output_property_names(self):
+            return self._valid_format_item_output_property_names
+
+        @valid_format_item_output_property_names.setter
+        def valid_format_item_output_property_names(self, value):
+            self.throw_if_invalid_instance(value, (set))
+            
+            self._valid_format_item_output_property_names = value
+
         @classmethod
         def read_singleton(cls):
             if cls.__dict__.get("_singleton") is None:
@@ -167,6 +189,7 @@ def _allocate():
                 "end",
                 "start",
                 "middle",
+                "error",
             }
             self._valid_checkpoint_log_formats = {
                 "text",
@@ -174,16 +197,16 @@ def _allocate():
             }            
             self._valid_checkpoint_log_property_types = {
                 "name",
-                "level",
-                "message",
+                "macros",
                 "call_count",
                 "class_name",
                 "module_name",
-                "method_name",
                 "rss_maxrss_raw",
                 "checkpoint_type",
                 "checkpoint_count",
-                "method_reference",
+                "checkpoint_level",
+                "checkpoint_message",
+                "checkpoint_reference",
                 "timestamp_raw_end",
                 "timestamp_datetime",
                 "timestamp_raw_start",
@@ -191,11 +214,24 @@ def _allocate():
                 "rss_delta_status_raw",
                 "runtime_duration_raw",
             }
-            self._temporary_end_checkpoint_timestamp_raw = 0
+            self._valid_format_item_property_names = {
+                "is_enabled",
+                "macros_name",
+                "macros_value",
+                "file_extension"
+            }
+            self._valid_format_item_output_property_names = {
+                "is_enabled",
+                "type",
+                "properties",
+                "outputs",
+                "raw_color"
+            }
+            self._temporary_end_checkpoint_timestamp_raw = 0            
 
             return True
 
-        def setup_decorator_checkpoint_state(self, decorator_kwargs, **kwargs):
+        def setup_decorator_checkpoint_state(self, kwargs):
             internals_configuration_manager = (
                 _InternalsConfigurationManager().read_singleton()
             )
@@ -203,45 +239,52 @@ def _allocate():
                 _RedundantImplementationManager().read_singleton()
             )
             redundant_implementation_manager.throw_if_invalid_instance(
-                decorator_kwargs, (dict)
-            )
-            redundant_implementation_manager.throw_if_invalid_instance(
                 kwargs, (dict)
             )
 
-            method_reference = (
-                kwargs.get("method_reference", None) or None
+            decorator_kwargs = (
+                kwargs.get(
+                    "decorator_kwargs", {}
+                ) or {}
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                decorator_kwargs, (dict)
+            )
+
+            checkpoint_reference = (
+                kwargs.get("checkpoint_reference", None) or None
             )
             redundant_implementation_manager.throw_if_invalid_callable(
-                method_reference
+                checkpoint_reference
             )
-            if method_reference in self._checkpoint_states:
+
+            if checkpoint_reference in self._checkpoint_states:
                 return True
 
             file_reference = (
                 (
-                    _inspect().getfile(method_reference)
-                    if method_reference
+                    _inspect().getfile(checkpoint_reference)
+                    if checkpoint_reference
                     else ""
                 )                
             )
 
             module_name = ""
-            if method_reference:
+            if checkpoint_reference:
                 module_name = (
-                    f"{method_reference.__module__}"
+                    f"{checkpoint_reference.__module__}"
                 )
 
             class_name = ""
-            if method_reference:
+            if checkpoint_reference:
                 class_name = (
-                    f"{method_reference.__qualname__.rsplit(".", 1)[0].split(".")[-1]}"
+                    f"{checkpoint_reference.__qualname__.rsplit(".", 1)[0].split(".")[-1]}"
                 )
 
             method_name = ""
-            if method_reference:
+            if checkpoint_reference:
                 method_name = (
-                    f"{method_reference.__name__}"
+                    f"{checkpoint_reference.__name__}"
                 )
 
             delimeter = ";"
@@ -285,16 +328,20 @@ def _allocate():
                 decorator_kwargs
             )
 
-            self._checkpoint_states[method_reference] = checkpoint_state
+            self._checkpoint_states[checkpoint_reference] = checkpoint_state
 
             return True
                 
-        def run_checkpoint(self, **kwargs):
+        def run_checkpoint(self, kwargs):
             self.handle_pre_setup_checkpoint_state()
 
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
             )
+            internals_configuration_manager = (
+                _InternalsConfigurationManager().read_singleton()
+            )
+
             redundant_implementation_manager.throw_if_undefined(
                 kwargs
             )
@@ -302,26 +349,14 @@ def _allocate():
                 kwargs, (dict)
             )
 
-            method_reference = (
-                self.read_kwargs_method_reference(
-                    kwargs
-                )
-            )
-            checkpoint_type = (
-                self.read_kwargs_checkpoint_type(
-                    kwargs
-                )
-            )
             checkpoint_state = (
                 self.setup_initial_checkpoint_state(
-                    method_reference,
-                    checkpoint_type,
+                    kwargs,
                 )
             )            
             checkpoint_log = (
                 self.setup_checkpoint_log(
-                    method_reference,
-                    checkpoint_type,
+                    kwargs,
                     checkpoint_state
                 )
             )
@@ -336,22 +371,18 @@ def _allocate():
             self.handle_console_outputs(
                 checkpoint_log
             )
-
-            self.handle_immediate_file_output(
-                checkpoint_log
-            )
-            self.handle_file_outputs(
+            self.handle_on_checkpoint_file_logging(
                 checkpoint_log
             )
             self.handle_checkpoint_pagination()
             self.handle_post_setup_checkpoint_state(
-                checkpoint_type,
+                kwargs,
                 checkpoint_state
             )
 
             return True
 
-        def handle_immediate_file_output(self, checkpoint_log):
+        def handle_on_checkpoint_file_logging(self, checkpoint_log):
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
             )
@@ -370,19 +401,27 @@ def _allocate():
                 internals_configuration_manager
                     .read_debug_file_is_immediate()
             )
-            redundant_implementation_manager.throw_if_invalid_instance(
-                is_immediate, (bool)
-            )
-            if not is_immediate:
+            if is_immediate:
+                self.handle_file_outputs(
+                    checkpoint_log
+                )
+
+            else:
                 self._checkpoint_logs.append(
                     checkpoint_log
                 )
 
             return True
         
-        def read_kwargs_method_reference(self, kwargs):
+        def read_run_checkpoint_kwargs_property(self, property_name, kwargs):
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
+            )
+            redundant_implementation_manager.throw_if_undefined(
+                property_name
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                property_name, (str)
             )
             redundant_implementation_manager.throw_if_undefined(
                 kwargs
@@ -391,61 +430,75 @@ def _allocate():
                 kwargs, (dict)
             )
 
-            method_reference = (
-                kwargs.get(
-                    "method_reference", None
-                )
-            )
-            redundant_implementation_manager.throw_if_invalid_callable(
-                method_reference
-            )
-            redundant_implementation_manager.throw_if_not_collection_item(
-                method_reference,
-                self._checkpoint_states
-            )
+            value = ""
+            match property_name:
+                case "checkpoint_level":
+                    value = (
+                        kwargs.get(
+                            property_name, None
+                        )
+                    )
+                    redundant_implementation_manager.throw_if_undefined(
+                        value
+                    )
+                    redundant_implementation_manager.throw_if_invalid_instance(
+                        value, (str)
+                    )
 
-            return method_reference
+                case "checkpoint_reference":
+                    value = (
+                        kwargs.get(
+                            property_name, None
+                        )
+                    )
+                    redundant_implementation_manager.throw_if_invalid_callable(
+                        value
+                    )
+                    redundant_implementation_manager.throw_if_not_collection_item(
+                        value,
+                        self._checkpoint_states
+                    )
 
-        def read_kwargs_checkpoint_type(self, kwargs):
+                case "checkpoint_type":
+                    value = (
+                        kwargs.get(
+                            property_name, None
+                        )
+                    )
+                    redundant_implementation_manager.throw_if_undefined(
+                        value
+                    )
+                    redundant_implementation_manager.throw_if_invalid_instance(
+                        value, (str)
+                    )
+                    redundant_implementation_manager.throw_if_not_collection_item(
+                        value,
+                        self._valid_checkpoint_types
+                    )
+
+                case "checkpoint_message":
+                    value = (
+                        kwargs.get(
+                            property_name, ""
+                        )
+                    )
+                    redundant_implementation_manager.throw_if_invalid_instance(
+                        value, (str)
+                    )
+
+            return value
+
+        def read_checkpoint_state(self, checkpoint_reference):
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
             )
-            redundant_implementation_manager.throw_if_undefined(
-                kwargs
-            )
-            redundant_implementation_manager.throw_if_invalid_instance(
-                kwargs, (dict)
-            )
-
-            checkpoint_type = (
-                kwargs.get(
-                    "checkpoint_type", None
-                )
-            )
-            redundant_implementation_manager.throw_if_undefined(
-                checkpoint_type
-            )
-            redundant_implementation_manager.throw_if_invalid_instance(
-                checkpoint_type, (str)
-            )
-            redundant_implementation_manager.throw_if_not_collection_item(
-                checkpoint_type,
-                self._valid_checkpoint_types
-            )
-
-            return checkpoint_type
-
-        def read_checkpoint_state(self, method_reference):
-            redundant_implementation_manager = (
-                _RedundantImplementationManager().read_singleton()
-            )
             redundant_implementation_manager.throw_if_invalid_callable(
-                method_reference
+                checkpoint_reference
             )
             
             checkpoint_state = (
                 self._checkpoint_states.get(
-                    method_reference,
+                    checkpoint_reference,
                     {}
                 ) or {}
             )
@@ -458,15 +511,35 @@ def _allocate():
 
             return checkpoint_state
 
-        def setup_initial_checkpoint_state(self, method_reference, checkpoint_type):
+        def setup_initial_checkpoint_state(self, checkpoint_kwargs):
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
             )
             redundant_implementation_manager.throw_if_undefined(
-                method_reference
+                checkpoint_kwargs
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                checkpoint_kwargs, (dict)
+            )
+
+            checkpoint_reference = (
+                self.read_run_checkpoint_kwargs_property(
+                    "checkpoint_reference",
+                    checkpoint_kwargs
+                )
+            )
+            checkpoint_type = (
+                self.read_run_checkpoint_kwargs_property(
+                    "checkpoint_type",
+                    checkpoint_kwargs
+                )
+            )
+
+            redundant_implementation_manager.throw_if_undefined(
+                checkpoint_reference
             )
             redundant_implementation_manager.throw_if_invalid_callable(
-                method_reference
+                checkpoint_reference
             )
             redundant_implementation_manager.throw_if_undefined(
                 checkpoint_type
@@ -476,7 +549,7 @@ def _allocate():
             )
 
             checkpoint_state = self.read_checkpoint_state(
-                method_reference
+                checkpoint_reference
             )
             match checkpoint_type:
                 case "start":
@@ -497,18 +570,15 @@ def _allocate():
 
             return checkpoint_state
 
-        def setup_checkpoint_log(self, method_reference, checkpoint_type, checkpoint_state):
+        def setup_checkpoint_log(self, checkpoint_kwargs, checkpoint_state):
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
             )
-            redundant_implementation_manager.throw_if_invalid_callable(
-                method_reference
-            )
             redundant_implementation_manager.throw_if_undefined(
-                checkpoint_type
+                checkpoint_kwargs
             )
             redundant_implementation_manager.throw_if_invalid_instance(
-                checkpoint_type, (str)
+                checkpoint_kwargs, (dict)
             )
             redundant_implementation_manager.throw_if_undefined(
                 checkpoint_state
@@ -557,8 +627,7 @@ def _allocate():
                 )
                 value = (
                     self.read_debug_property_item_property_value(
-                        method_reference,
-                        checkpoint_type,
+                        checkpoint_kwargs,
                         checkpoint_state,
                         debug_property_item_type,
                         debug_property_item
@@ -577,15 +646,23 @@ def _allocate():
 
             return True
 
-        def handle_post_setup_checkpoint_state(self, checkpoint_type, checkpoint_state):
+        def handle_post_setup_checkpoint_state(self, checkpoint_kwargs, checkpoint_state):
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
             )
+
             redundant_implementation_manager.throw_if_undefined(
-                checkpoint_type
+                checkpoint_kwargs
             )
             redundant_implementation_manager.throw_if_invalid_instance(
-                checkpoint_type, (str)
+                checkpoint_kwargs, (dict)
+            )
+
+            checkpoint_type = (
+                self.read_run_checkpoint_kwargs_property(
+                    "checkpoint_type",
+                    checkpoint_kwargs
+                )
             )
             redundant_implementation_manager.throw_if_undefined(
                 checkpoint_state
@@ -616,8 +693,7 @@ def _allocate():
 
         def read_debug_property_item_property_value(
             self,
-            method_reference,
-            checkpoint_type,
+            checkpoint_kwargs,
             checkpoint_state,
             debug_property_item_type,
             debug_property_item_item,
@@ -625,8 +701,40 @@ def _allocate():
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
             )
+            redundant_implementation_manager.throw_if_undefined(
+                checkpoint_kwargs
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                checkpoint_kwargs, (dict)
+            )
+
+            checkpoint_level = (
+                self.read_run_checkpoint_kwargs_property(
+                    "checkpoint_level",
+                    checkpoint_kwargs
+                )
+            )
+            checkpoint_reference = (
+                self.read_run_checkpoint_kwargs_property(
+                    "checkpoint_reference",
+                    checkpoint_kwargs
+                )
+            )
+            checkpoint_type = (
+                self.read_run_checkpoint_kwargs_property(
+                    "checkpoint_type",
+                    checkpoint_kwargs
+                )
+            )
+            checkpoint_message = (
+                self.read_run_checkpoint_kwargs_property(
+                    "checkpoint_message",
+                    checkpoint_kwargs
+                )
+            )
+
             redundant_implementation_manager.throw_if_invalid_callable(
-                method_reference
+                checkpoint_reference
             )
             redundant_implementation_manager.throw_if_undefined(
                 checkpoint_type
@@ -651,6 +759,10 @@ def _allocate():
             )
             redundant_implementation_manager.throw_if_invalid_instance(
                 debug_property_item_item, (dict)
+            )
+
+            internals_configuration_manager = (
+                _InternalsConfigurationManager().read_singleton()
             )
 
             value = None
@@ -719,6 +831,33 @@ def _allocate():
                         value, (str)
                     )
 
+                case "runtime_mode":
+                    value = (
+                        internals_configuration_manager
+                            .read_internals_runtime_mode()
+                    )     
+
+                case "macros":
+                    macros_name = (
+                        checkpoint_state.get("macros_name")
+                    )
+                    redundant_implementation_manager.throw_if_invalid_instance(
+                        macros_name, (str)
+                    )
+                    macros_data = (
+                        internals_configuration_manager
+                            .read_macros_data()
+                    )
+
+                    value = (
+                        macros.get(
+                            mecros_name, ""
+                        ) or ""
+                    )
+                    redundant_implementation_manager.throw_if_undefined(
+                        value
+                    )
+
                 case "method_name":
                     value = (
                         checkpoint_state.get("method_name")
@@ -727,31 +866,20 @@ def _allocate():
                         value, (str)
                     )
                 
-                case "method_reference":
+                case "checkpoint_reference":
                     value = (
-                        method_reference
+                        checkpoint_reference
                     )
     
-                case "build_type":
+                case "checkpoint_level":
                     value = (
-                        checkpoint_state.get("build_type")
-                    )
-                    redundant_implementation_manager.throw_if_invalid_instance(
-                        value, (str)
+                        checkpoint_level
                     )
 
-                case "level":
+                case "checkpoint_message":
                     value = (
-                        debug_property_item_item.get("value", "debug") or "debug"
-                    )
-                    redundant_implementation_manager.throw_if_invalid_instance(
-                        value, (str)
-                    )
-
-                case "message":
-                    value = (
-                        f"'{checkpoint_type}' checkpoint reached"
-                    )                        
+                        checkpoint_message
+                    )        
 
                 case "checkpoint_type":
                     value = (
@@ -1121,7 +1249,7 @@ def _allocate():
                 case _:
                     redundant_implementation_manager.throw_if_not_collection_item(
                         property_name,
-                        { "is_enabled", "type", "properties", "outputs", "raw_color" }
+                        self._valid_format_item_property_names
                     )                    
 
             return value
@@ -1146,10 +1274,6 @@ def _allocate():
             internals_configuration_manager = (
                 _InternalsConfigurationManager().read_singleton()
             )
-            macros = (
-                internals_configuration_manager
-                    .read_macros()
-            )
 
             value = ""
             match property_name:
@@ -1157,6 +1281,16 @@ def _allocate():
                     value = (
                         format_output_item.get(
                             property_name, True
+                        )
+                    )
+                    redundant_implementation_manager.throw_if_invalid_instance(
+                        value, (bool)
+                    )
+
+                case "is_overridden":                            
+                    value = (
+                        format_output_item.get(
+                            property_name, False
                         )
                     )
                     redundant_implementation_manager.throw_if_invalid_instance(
@@ -1182,8 +1316,12 @@ def _allocate():
                             "macros_name", ""
                         ) or ""
                     )
+                    macros_data = (
+                        internals_configuration_manager
+                            .read_macros_data()
+                    )
                     value = (
-                        macros.get(
+                        macros_data.get(
                             macros_name, ""
                         ) or ""
                     )
@@ -1210,7 +1348,7 @@ def _allocate():
                 case _:
                     redundant_implementation_manager.throw_if_not_collection_item(
                         property_name,
-                        { "is_enabled", "macros_name", "macros_value", "file_extension" }
+                        self._valid_format_item_output_property_names
                     )                    
 
             return value
@@ -1407,7 +1545,7 @@ def _allocate():
                                 format_output_item
                             )
                         )
-
+                        
                         format_folder_paths = (
                             internals_configuration_manager
                                 .read_debug_file_external_format_folder_paths()
@@ -1505,7 +1643,7 @@ def _allocate():
                                 format_output_item
                             )
                         )
-
+                        
                         format_folder_paths = (
                             internals_configuration_manager
                                 .read_debug_file_external_format_folder_paths()
@@ -1607,7 +1745,9 @@ def _allocate():
                     internals_configuration_manager.read_debug_pagination_count()
                 )
                 if self._current_pagination_count >= maximum_pagination_count:
-                    input_value = input("> 'debug.pagination.is_enabled' has been enabled, press 'Enter' to continue debugging")
+                    input_value = input(
+                        "> 'debug.pagination.is_enabled' has been set to 'true', press 'Enter' to continue debugging"
+                    )
                     self._current_pagination_count = 0
 
             return True
@@ -1619,19 +1759,10 @@ def _allocate():
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
             )   
+
             internals_configuration_manager = (
                 _InternalsConfigurationManager().read_singleton()
             )
-
-            file_is_immediate = (
-                internals_configuration_manager
-                    .read_debug_file_is_immediate()
-            )
-            redundant_implementation_manager.throw_if_invalid_instance(
-                file_is_immediate, (bool)
-            )
-            if file_is_immediate:
-                return True
 
             for checkpoint_log in self._checkpoint_logs:            
                 redundant_implementation_manager.throw_if_undefined(

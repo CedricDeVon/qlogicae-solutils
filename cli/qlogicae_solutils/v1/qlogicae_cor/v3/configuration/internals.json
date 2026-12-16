@@ -1,3 +1,5 @@
 {
-    "build_mode": "debug"
+    "runtime": {
+        "mode": "debug"
+    }
 }

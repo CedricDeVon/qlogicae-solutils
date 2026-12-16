@@ -4,6 +4,7 @@ __all__ = (
 
 _ImportManager = None
 _MacrosPluginDataManager = None
+_InternalsConfigurationManager = None
 
 _re = None
 
@@ -29,6 +30,7 @@ def _allocate():
                 from .import_manager import ImportManager
 
                 global _re
+                global _InternalsConfigurationManager
 
                 _ImportManager = (
                     ImportManager
@@ -38,10 +40,26 @@ def _allocate():
                         path="re"
                     )
                 )
+                _InternalsConfigurationManager = (
+                    _ImportManager().read_singleton().import_module(
+                        path="qlogicae_cor.v3.library.internals_configuration_manager",
+                        member="InternalsConfigurationManager",
+                        is_member_callable=True
+                    )
+                )
 
             return True
 
         def setup_plugin_data(self):
+            internals_configuration_manager = (
+                _InternalsConfigurationManager().read_singleton()
+            )
+
+            macros_data = (
+                internals_configuration_manager
+                    .read_macros_data()
+            )
+
             return (
                 self.base_setup_plugin_data({
                     "data": {
@@ -53,7 +71,9 @@ def _allocate():
                                 _re().compile(r"\$\{\{\s*([A-Za-z0-9._-]+)\s*\}\}")
                             ),
                         },
-                        "collection": {},
+                        "collection": {
+                            **macros_data
+                        },
                     }
                 })
             )
