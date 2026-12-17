@@ -18,6 +18,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 

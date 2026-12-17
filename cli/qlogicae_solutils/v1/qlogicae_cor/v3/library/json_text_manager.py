@@ -21,6 +21,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -49,14 +50,17 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def is_valid(self, value):
             _json().loads(value)
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def convert_to_object(self, value):
             return _json().loads(value)
 
+        @AbstractManager().apply_method_decorator()
         def convert_to_string(self, value):
             json_io_plugin_data_manager = (
                 _JsonIoPluginDataManager().read_singleton()

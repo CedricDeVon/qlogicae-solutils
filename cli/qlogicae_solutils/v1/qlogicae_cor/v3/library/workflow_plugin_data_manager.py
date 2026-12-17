@@ -25,6 +25,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -74,6 +75,7 @@ def _allocate():
 
             return True
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def setup_plugin_data(self):
             return (
                 self.base_setup_plugin_data({
@@ -83,6 +85,7 @@ def _allocate():
                 })
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_selection(self):
             value = (
                 self.read_one_data(
@@ -93,6 +96,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_selection(self, value):
             self.throw_if_invalid_instance(value, (dict))
 
@@ -103,6 +107,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_workflow_property(self, data, property_name, workflow_name="", job_name=""):
             self.throw_if_invalid_instance(workflow_name, (str))
             self.throw_if_invalid_instance(job_name, (str))
@@ -591,6 +596,7 @@ def _allocate():
                         f"does not exist"
                     )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def throw_if_undefined_workflow_property(
             self,
             property_name,
@@ -611,6 +617,7 @@ def _allocate():
                     f"must not be undefined"
                 )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def throw_if_invalid_workflow_property(
             self,
             property_name,
@@ -633,6 +640,7 @@ def _allocate():
                     f"must match with '{types}' type(s)"
                 )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def throw_if_invalid_callable_workflow_property(
             self,
             property_name,
@@ -653,6 +661,7 @@ def _allocate():
                     f"must match with 'funcntion' type(s)"
                 )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def throw_if_not_collection_item_workflow_property(
             self,
             property_name,

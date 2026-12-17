@@ -26,6 +26,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -47,6 +48,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def setup(self, kwargs):
             values = (
                 kwargs.get("values", {}) or {}
@@ -69,25 +71,30 @@ def _allocate():
             return True
 
         @property
+        @AbstractManager().apply_method_decorator()
         def values(self):
             return self._values
 
         @values.setter
+        @AbstractManager().apply_method_decorator()
         def values(self, value):
             self.throw_if_invalid_instance(value, dict)
 
             self._values = value
 
         @property
+        @AbstractManager().apply_method_decorator()
         def defaults(self):
             return self._defaults
 
         @defaults.setter
+        @AbstractManager().apply_method_decorator()
         def defaults(self, value):
             self.throw_if_invalid_instance(value, dict)
 
             self._defaults = value
 
+        @AbstractManager().apply_method_decorator()
         def _normalize_keys(self, key_path):
             if isinstance(key_path, str):
                 return (key_path,)
@@ -102,12 +109,14 @@ def _allocate():
                 "'key_path' must be a string, tuple, or list"
             )
 
+        @AbstractManager().apply_method_decorator()
         def _normalize_typename(self, typename="values"):
             if typename not in ("values", "defaults"):
                 raise ValueError("")
 
             return typename
 
+        @AbstractManager().apply_method_decorator()
         def read_specified_cache(self, typename="values"):
             self.throw_if_invalid_instance(typename, (str))
             self.throw_if_undefined(typename)
@@ -119,6 +128,7 @@ def _allocate():
 
             return self._defaults
 
+        @AbstractManager().apply_method_decorator()
         def _get_item_from_cache(self, key_path, typename):
             self.throw_if_invalid_instance(key_path, (tuple, list))
             self.throw_if_invalid_instance(typename, (str))
@@ -145,6 +155,7 @@ def _allocate():
 
             return True, cache
 
+        @AbstractManager().apply_method_decorator()
         def _get_item(self, key_path, typename="values"):
             self.throw_if_invalid_instance(key_path, (tuple, list))
             self.throw_if_invalid_instance(typename, (str))
@@ -166,6 +177,7 @@ def _allocate():
                 "defaults",
             )
 
+        @AbstractManager().apply_method_decorator()
         def is_key_found(self, key_path, typename="values"):
             self.throw_if_invalid_instance(key_path, (tuple, list))
             self.throw_if_invalid_instance(typename, (str))
@@ -178,6 +190,7 @@ def _allocate():
 
             return found
 
+        @AbstractManager().apply_method_decorator()
         def read_one_data(self, key_path, typename="values"):
             self.throw_if_invalid_instance(key_path, (tuple, list))
             self.throw_if_invalid_instance(typename, (str))
@@ -190,6 +203,7 @@ def _allocate():
 
             return item if found else None
 
+        @AbstractManager().apply_method_decorator()
         def _get_parent(
             self,
             key_path,
@@ -238,6 +252,7 @@ def _allocate():
 
             return cache, key_path[-1]
 
+        @AbstractManager().apply_method_decorator()
         def write_one_data(
             self,
             key_path,
@@ -283,9 +298,11 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def read_all_data(self):
             return self._values or {}
 
+        @AbstractManager().apply_method_decorator()
         def write_all_data(self, values=None):
             value = values or {}
 
@@ -295,6 +312,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def remove_one_data(self, key_path, typename="values"):
             self.throw_if_invalid_instance(key_path, (tuple, list))
             self.throw_if_invalid_instance(typename, (str))
@@ -334,6 +352,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def remove_all_data(self, typename="values"):
             self.throw_if_invalid_instance(typename, (str))
             self.throw_if_undefined(typename)
@@ -344,6 +363,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def display_one_data(self, key_path, typename="values"):
             self.throw_if_invalid_instance(key_path, (tuple, list))
 
@@ -370,6 +390,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def display_all_data(self, typename="values"):
             self.throw_if_invalid_instance(typename, (str))
             self.throw_if_undefined(typename)

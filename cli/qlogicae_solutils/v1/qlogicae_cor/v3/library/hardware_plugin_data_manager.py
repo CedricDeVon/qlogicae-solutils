@@ -22,6 +22,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -41,6 +42,7 @@ def _allocate():
 
             return True
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def setup_plugin_data(self):
             return (
                 self.base_setup_plugin_data({
@@ -57,6 +59,7 @@ def _allocate():
                 })
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_platform(self):
             operating_system_type = (
                 self.read_operating_system_type()
@@ -69,6 +72,7 @@ def _allocate():
                 f"{operating_system_type}_{instruction_architecture_type}"
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_operating_system_type(self):
             value = (
                 self.read_one_data(
@@ -79,6 +83,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_instruction_architecture_type(self):
             value = (
                 self.read_one_data(
@@ -89,6 +94,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_operating_system_type(self, value):
             self.throw_if_invalid_instance(value, (str))
 
@@ -99,6 +105,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_instruction_architecture_type(self, value):
             self.throw_if_invalid_instance(value, (str))
             

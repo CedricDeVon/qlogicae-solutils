@@ -22,6 +22,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -45,6 +46,7 @@ def _allocate():
 
             return True
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def setup_plugin_data(self):
             text_encoding_plugin_data_manager = (
                 _TextEncodingPluginDataManager()
@@ -71,6 +73,7 @@ def _allocate():
                 })
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_root_properties(self):
             value = (
                 self.read_one_data(
@@ -81,6 +84,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_root_database_path(self):
             value = (
                 self.read_one_data(
@@ -91,6 +95,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_root_create_missing(self):
             value = (
                 self.read_one_data(
@@ -101,6 +106,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_root_lifespan_in_seconds(self):
             value = (
                 self.read_one_data(
@@ -111,6 +117,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_root_file_mode(self):
             value = (
                 self.read_one_data(
@@ -121,6 +128,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_root_key_encoding(self):
             text_encoding_plugin_data_manager = (
                 _TextEncodingPluginDataManager()
@@ -139,6 +147,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_root_auto_remove_expired(self):
             value = (
                 self.read_one_data(
@@ -149,6 +158,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_root_auto_remove_invalid(self):
             value = (
                 self.read_one_data(
@@ -159,6 +169,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_root_sync_on_write(self):
             value = (
                 self.read_one_data(
@@ -169,6 +180,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_root_properties(self, value):
             self.throw_if_invalid_instance(value, (dict))
 
@@ -179,6 +191,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_root_database_path(self, value):
             self.throw_if_invalid_instance(value, (str))
 
@@ -189,6 +202,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_root_create_missing(self, value):
             self.throw_if_invalid_instance(value, (bool))
 
@@ -199,6 +213,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_root_lifespan_in_seconds(self, value):
             self.throw_if_invalid_instance(value, (float, int))
 
@@ -209,6 +224,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_root_file_mode(self, value):
             self.throw_if_invalid_instance(value, (int))
 
@@ -219,6 +235,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_root_key_encoding(self, value):
             self.throw_if_invalid_instance(value, (str))
 
@@ -229,6 +246,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_root_auto_remove_expired(self, value):
             self.throw_if_invalid_instance(value, (bool))
 
@@ -239,6 +257,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_root_auto_remove_invalid(self, value):
             self.throw_if_invalid_instance(value, (bool))
 
@@ -249,6 +268,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_root_sync_on_write(self, value):
             self.throw_if_invalid_instance(value, (bool))
 

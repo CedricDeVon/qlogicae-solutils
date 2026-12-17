@@ -22,6 +22,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -70,12 +71,14 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def _resolve_value(self, value):
             if callable(value):
                 return value()
 
             return value
-                                            
+
+        @AbstractManager().apply_method_decorator()                                            
         def resolve_values(self, values):
             macros_plugin_data_manager = (
                 _MacrosPluginDataManager()
@@ -184,6 +187,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def parse_value(self, value):
             if isinstance(value, str):
                 macros_plugin_data_manager = (
@@ -250,6 +254,7 @@ def _allocate():
 
             return value
 
+        @AbstractManager().apply_method_decorator()
         def parse_filesystem_value(
             self,
             filesystem_path,

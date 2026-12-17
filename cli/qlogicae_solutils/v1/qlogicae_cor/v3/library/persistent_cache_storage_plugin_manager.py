@@ -20,6 +20,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractPluginManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -60,6 +61,7 @@ def _allocate():
 
             return True
 
+        @AbstractPluginManager().apply_method_decorator()
         def on_run_plugin(self):
             persistent_cache_storage_manager = (
                 _PersistentCacheStorageManager()
@@ -73,6 +75,7 @@ def _allocate():
 
             return result
 
+        @AbstractPluginManager().apply_method_decorator()
         def on_shutdown_plugin(self):
             persistent_cache_storage_manager = (
                 _PersistentCacheStorageManager()

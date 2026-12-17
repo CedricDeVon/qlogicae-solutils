@@ -26,6 +26,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -88,6 +89,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def read_metadata(
             self,
             filesystem_path,
@@ -110,6 +112,7 @@ def _allocate():
                 status_change_time=stat.st_ctime,
             )
 
+        @AbstractManager().apply_method_decorator()
         def read_data(
             self,
             target_filesystem_path,
@@ -255,6 +258,7 @@ def _allocate():
                 )
             )
 
+        @AbstractManager().apply_method_decorator()
         def read_size(
             self,
             target_filesystem_paths,
@@ -309,6 +313,7 @@ def _allocate():
 
             return total_size
 
+        @AbstractManager().apply_method_decorator()
         def run_filesystem_count_command(self,
             target_filesystem_paths,
             target_regex_patterns,

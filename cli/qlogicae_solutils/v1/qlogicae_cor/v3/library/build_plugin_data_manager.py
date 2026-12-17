@@ -17,6 +17,7 @@ def _allocate():
                 "sub_root_key_path": "build"
             })
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def setup_plugin_data(self):
             return (
                 self.base_setup_plugin_data({
@@ -34,6 +35,7 @@ def _allocate():
                 })
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_properties(self):
             value = (
                 self.read_one_data(
@@ -44,6 +46,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (dict))
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_property(self, key):
             value = (
                 self.read_one_data(
@@ -54,6 +57,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (str))
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_company_name(self):
             value = (
                 self.read_one_data(
@@ -64,6 +68,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (str))
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_project_name(self):
             value = (
                 self.read_one_data(
@@ -74,6 +79,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (str))
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_project_description(self):
             value = (
                 self.read_one_data(
@@ -84,6 +90,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (str))
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_brand_base_name(self):
             value = (
                 self.read_one_data(
@@ -94,6 +101,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (str))
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_brand_source_name(self):
             value = (
                 self.read_one_data(
@@ -104,6 +112,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (str))
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_current_version_label(self):
             value = (
                 self.read_one_data(
@@ -114,6 +123,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (str))
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_current_active_major_version_label(self):
             value = (
                 self.read_one_data(
@@ -124,6 +134,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (str))
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_properties(self, value):
             self.throw_if_invalid_instance(value, (dict))
 
@@ -134,6 +145,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_property(self, key, value):
             self.throw_if_invalid_instance(key, (str))
             self.throw_if_invalid_instance(value, (dict))
@@ -145,6 +157,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_company_name(self, value):
             self.throw_if_invalid_instance(value, (str))
 
@@ -155,6 +168,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_project_name(self, value):
             self.throw_if_invalid_instance(value, (str))
 
@@ -165,6 +179,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_project_description(self, value):
             self.throw_if_invalid_instance(value, (str))
 
@@ -175,6 +190,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_brand_base_name(self, value):
             self.throw_if_invalid_instance(value, (str))
 
@@ -185,6 +201,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_brand_source_name(self, value):
             self.throw_if_invalid_instance(value, (str))
 
@@ -195,6 +212,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_current_version_label(self, value):
             self.throw_if_invalid_instance(value, (str))
 
@@ -205,6 +223,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_current_active_major_version_label(self, value):
             self.throw_if_invalid_instance(value, (str))
 

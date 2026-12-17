@@ -27,6 +27,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -121,6 +122,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def run_workflow_selections(self, kwargs):        
             def handle_pre_execution(kwargs, workflow_name="", job_name=""):
                 workflow_selection_delay = (
@@ -958,7 +960,6 @@ def _allocate():
             )
 
             return root_result
-
 
 
     _WorkflowManager = __WorkflowManager

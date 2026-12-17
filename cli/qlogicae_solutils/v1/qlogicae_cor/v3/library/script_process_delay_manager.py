@@ -20,6 +20,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -39,6 +40,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def delay_process(
             self,
             value,

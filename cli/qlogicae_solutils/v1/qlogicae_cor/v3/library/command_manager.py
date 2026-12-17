@@ -26,6 +26,7 @@ def _allocate():
         def __init__(self):
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):            
             global _ImportManager
 
@@ -62,6 +63,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def setup(self, kwargs):
             if not isinstance(kwargs, (dict)):
                 raise TypeError("")
@@ -102,6 +104,7 @@ def _allocate():
 
             return result
 
+        @AbstractManager().apply_method_decorator()
         def run(self, kwargs):
             if not isinstance(kwargs, (dict)):
                 raise TypeError("")
@@ -132,6 +135,7 @@ def _allocate():
                 result
             )
 
+        @AbstractManager().apply_method_decorator()
         def setup_parser(self, kwargs):
             if not isinstance(kwargs, (dict)):
                 raise TypeError("")
@@ -216,6 +220,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def setup_parsed_arguments(self):
             arguments = self._parser.parse_args()
 
@@ -225,6 +230,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def setup_command_handler(self):
             self._command_handler = getattr(
                 self._parsed_arguments,
@@ -234,6 +240,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def run_command_handler(self):
             result = True
 
@@ -247,6 +254,7 @@ def _allocate():
 
             return result
 
+        @AbstractManager().apply_method_decorator()
         def convert_boolean_to_exit_code(self, value):
             return (
                 0
@@ -254,6 +262,7 @@ def _allocate():
                 else -1
             )
 
+        @AbstractManager().apply_method_decorator()
         def convert_exit_code_to_boolean(self, value):
             return (
                 True

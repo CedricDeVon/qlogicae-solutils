@@ -23,6 +23,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -50,6 +51,7 @@ def _allocate():
 
             return True
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def setup_plugin_data(self):
             internals_configuration_manager = (
                 _InternalsConfigurationManager().read_singleton()
@@ -78,6 +80,7 @@ def _allocate():
                 })
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_collection(self):
             value = (
                 self.read_one_data(
@@ -88,6 +91,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_collection(self, value):
             # self.throw_if_invalid_instance(value, (dict),)
 
@@ -98,6 +102,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_selected_identifier_pattern(self):
             value = (
                 self.read_one_data(
@@ -108,6 +113,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_selected_macros_pattern(self):
             value = (
                 self.read_one_data(
@@ -118,6 +124,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_selected_identifier_pattern(self, value):
             # self.throw_if_invalid_instance(value, (_re(),))
 
@@ -128,6 +135,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_selected_macros_pattern(self, value):
             # self.throw_if_invalid_instance(value, (_re(),))
             

@@ -17,6 +17,7 @@ def _allocate():
                 "sub_root_key_path": "time_zone"
             })
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def setup_plugin_data(self):
             return (
                 self.base_setup_plugin_data({
@@ -32,6 +33,7 @@ def _allocate():
                 })
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_selected_time_zone_type(self):
             value = (
                 self.read_one_data(
@@ -43,6 +45,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_valid_time_zone_types(self):
             value = (
                 self.read_one_data(
@@ -57,6 +60,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_selected_time_zone_type(self, value):
             self.throw_if_invalid_instance(value, (str))
             

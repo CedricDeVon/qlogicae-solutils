@@ -21,60 +21,72 @@ def _allocate():
         )
 
         @property
+        @AbstractManager().apply_method_decorator()
         def name(self):
             return self._name
 
         @name.setter
+        @AbstractManager().apply_method_decorator()
         def name(self, value):
             self.throw_if_invalid_instance(value, (str))
 
             self._name = value
 
         @property
+        @AbstractManager().apply_method_decorator()
         def data_manager(self):
             return self._data_manager
 
         @data_manager.setter
+        @AbstractManager().apply_method_decorator()
         def data_manager(self, value):
             self.throw_if_invalid_instance(value, (object))
 
             self._data_manager = value
 
         @property
+        @AbstractManager().apply_method_decorator()
         def is_plugin_requirement_check_enabled(self):
             return self._is_plugin_requirement_check_enabled
 
         @is_plugin_requirement_check_enabled.setter
+        @AbstractManager().apply_method_decorator()
         def is_plugin_requirement_check_enabled(self, value):        
             self.throw_if_invalid_instance(value, (set))
 
             self._is_plugin_requirement_check_enabled = value
 
         @property
+        @AbstractManager().apply_method_decorator()
         def required_plugins_before_on_setup(self):
             return self._required_plugins_before_on_setup
 
         @required_plugins_before_on_setup.setter
+        @AbstractManager().apply_method_decorator()
         def required_plugins_before_on_setup(self, value):
             self.throw_if_invalid_instance(value, (set))
 
             self._required_plugins_before_on_setup = value
 
         @property
+        @AbstractManager().apply_method_decorator()
         def required_plugins_before_on_run(self):
             return self._required_plugins_before_on_run
 
         @required_plugins_before_on_run.setter
+        @AbstractManager().apply_method_decorator()
         def required_plugins_before_on_run(self, value):
             self.throw_if_invalid_instance(value, (set))
 
             self._required_plugins_before_on_run = value
 
         @property
+        @AbstractManager().apply_method_decorator()
         def required_plugins_before_on_shutdown(self):
             return self._required_plugins_before_on_shutdown
 
         @required_plugins_before_on_shutdown.setter
+        @AbstractManager().apply_method_decorator()
         def required_plugins_before_on_shutdown(self, value):
             self.throw_if_invalid_instance(value, (set))
 
@@ -83,6 +95,7 @@ def _allocate():
         def __init__(self):
             super().__init__()
 
+        @AbstractManager().apply_method_decorator()
         def base_construct(self, kwargs):
             self.throw_if_invalid_instance(kwargs, (dict))
 
@@ -155,6 +168,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def write_base_construct_kwargs(self, kwargs):
             if "data_manager" not in kwargs:
                 kwargs["data_manager"] = None
@@ -180,24 +194,31 @@ def _allocate():
 
             return kwargs
 
+        @AbstractManager().apply_method_decorator()
         def read_name(self):
             return self._name
 
+        @AbstractManager().apply_method_decorator()
         def read_data_manager(self):
             return self._data_manager
 
+        @AbstractManager().apply_method_decorator()
         def read_is_plugin_requirement_check_enabled(self):
             return self._is_plugin_requirement_check_enabled
 
+        @AbstractManager().apply_method_decorator()
         def read_required_plugins_before_on_setup(self):
             return self._required_plugins_before_on_setup
 
+        @AbstractManager().apply_method_decorator()
         def read_required_plugins_before_on_run(self):
             return self._required_plugins_before_on_run
 
+        @AbstractManager().apply_method_decorator()
         def read_required_plugins_before_on_shutdown(self):
             return self._required_plugins_before_on_shutdown
 
+        @AbstractManager().apply_method_decorator()
         def export_plugin(self):
             if not self._data_manager:
                 raise TypeError("")
@@ -234,6 +255,7 @@ def _allocate():
                 plugin_data
             )
 
+        @AbstractManager().apply_method_decorator()
         def setup_plugin(self):
             data_manager = (
                 self._data_manager()
@@ -263,6 +285,7 @@ def _allocate():
 
             return result
 
+        @AbstractManager().apply_method_decorator()
         def run_plugin(self):
             data_manager = (
                 self._data_manager()
@@ -292,6 +315,7 @@ def _allocate():
 
             return result
 
+        @AbstractManager().apply_method_decorator()
         def shutdown_plugin(self):
             data_manager = (
                 self._data_manager()
@@ -321,18 +345,22 @@ def _allocate():
 
             return result
 
+        @AbstractManager().apply_method_decorator()
         def on_export_plugin(self):
             result = True
             return result
 
+        @AbstractManager().apply_method_decorator()
         def on_setup_plugin(self):
             result = True
             return result
 
+        @AbstractManager().apply_method_decorator()
         def on_run_plugin(self):
             result = True
             return result
 
+        @AbstractManager().apply_method_decorator()
         def on_shutdown_plugin(self):
             result = True
             return result

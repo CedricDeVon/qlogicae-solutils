@@ -27,13 +27,16 @@ def _allocate():
             self.construct()
 
         @property
+        @AbstractManager().apply_method_decorator()
         def start_timestamp(self):
             return self._start_timestamp
 
         @property
+        @AbstractManager().apply_method_decorator()
         def stop_timestamp(self):
             return self._stop_timestamp
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -67,6 +70,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def start_time(self):
             self._start_timestamp = (
                 _TimeManager().read_singleton().current_nanosecond
@@ -74,6 +78,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def stop_time(self):
             self._stop_timestamp = (
                 _TimeManager().read_singleton().current_nanosecond
@@ -81,12 +86,14 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def clear_time(self):
             self._start_timestamp = 0
             self._stop_timestamp = 0
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def reset_time(self):
             self._start_timestamp = (
                 _TimeManager().read_singleton().current_nanosecond
@@ -95,6 +102,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def calculate_elapsed_time(self, time_unit=None):
             if time_unit is None:
                 time_unit = _TimeUnit().SECOND
@@ -112,6 +120,7 @@ def _allocate():
 
             return value
 
+        @AbstractManager().apply_method_decorator()
         def calculate_duration_time(self, time_unit=None):
             if time_unit is None:
                 time_unit = _TimeUnit().SECOND

@@ -22,6 +22,10 @@ def _allocate():
     global _RedundantImplementationManager
 
     class __RedundantImplementationManager:
+        __slots__ = (
+            "_TIME_UNIT_TO_NANOSECONDS"
+        )
+
         @classmethod
         def read_singleton(cls):
             if cls.__dict__.get("_singleton") is None:
@@ -34,6 +38,8 @@ def _allocate():
 
         def construct(self):
             global _ImportManager
+
+            self._TIME_UNIT_TO_NANOSECONDS = {}
 
             if not _ImportManager:
                 from .import_manager import ImportManager
@@ -108,8 +114,23 @@ def _allocate():
                         member="EnumConversionValue",
                         is_member_callable=True
                     )       
-                )
-                
+                )            
+
+                self._TIME_UNIT_TO_NANOSECONDS = {
+                    _TimeUnit().NANOSECOND: 1.0,
+                    _TimeUnit().MICROSECOND: 1e3,
+                    _TimeUnit().MILLISECOND: 1e6,
+                    _TimeUnit().SECOND: 1e9,
+                    _TimeUnit().MINUTE: 60e9,
+                    _TimeUnit().HOUR: 3600e9,
+                    _TimeUnit().DAY: 86400e9,
+                    _TimeUnit().WEEK: 604800e9,
+                    _TimeUnit().MONTH: 2629746e9,
+                    _TimeUnit().YEAR: 31556952e9,
+                    _TimeUnit().DECADE: 315569520e9,
+                    _TimeUnit().CENTURY: 3155695200e9,
+                    _TimeUnit().MILLENNIUM: 31556952000e9,
+                }
 
         def is_styling_supported(self):
             if "NO_COLOR" in _os().environ:
@@ -177,9 +198,7 @@ def _allocate():
 
             return True
 
-        def read_json_file(self, target_filesystem_path):
-
-            
+        def read_json_file(self, target_filesystem_path):            
             self.throw_if_invalid_instance(
                 target_filesystem_path, (str, _pathlib().Path)
             )
@@ -196,21 +215,60 @@ def _allocate():
 
             return data
 
+        def normalize_json_value(self, value):
+            global _datetime
+
+            if callable(value):
+                return repr(value)
+
+            if not _datetime:
+                import datetime
+                _datetime = datetime
+
+            if isinstance(value, _datetime.datetime):
+                return value.isoformat()
+
+            if isinstance(value, _datetime.date):
+                return value.isoformat()
+
+            if isinstance(value, _datetime.time):
+                return value.isoformat()
+
+            return repr(value)
+
         def append_json_file(self, target_filesystem_path, content):
             path = _pathlib().Path(target_filesystem_path)
 
             path.parent.mkdir(parents=True, exist_ok=True)
 
-            if not path.exists():
-                path.write_text("[]", encoding=self.read_default_text_encoding())
+            if not path.exists() or path.stat().st_size == 0:
+                data = []
+            else:
+                with path.open(
+                    'r',
+                    encoding=self.read_default_text_encoding(),
+                ) as file:
+                    data = _json().load(file)
 
-            with path.open("r+", encoding=self.read_default_text_encoding()) as file:
-                data = _json().load(file)
-                data.append(content)
+                if not isinstance(data, list):
+                    raise ValueError(
+                        f'Expected JSON array in {path}'
+                    )
 
-                file.seek(0)
-                _json().dump(data, file, indent=4)
-                file.truncate()
+            data.append(content)
+
+            with path.open(
+                'w',
+                encoding=self.read_default_text_encoding(),
+            ) as file:
+                _json().dump(
+                    data,
+                    file,
+                    indent=4,
+                    default=self.normalize_json_value,
+                )
+
+                file.write('\n')
 
             return True
 
@@ -270,6 +328,70 @@ def _allocate():
 
         def read_default_text_encoding(self):
             return "utf-8"
+
+        def convert_time_unit(
+            self,
+            kwargs,
+        ):
+            self.throw_if_invalid_instance(kwargs, (dict))
+
+            value = (
+                kwargs.get(
+                    "value",
+                    0.0
+                ) or 0.0
+            )
+            self.throw_if_invalid_instance(
+                value, (int, float)
+            )
+
+            EnumConversionValue = (
+                _EnumConversionValue()
+            )
+            input_time_unit = (
+                kwargs.get(
+                    "input_time_unit",
+                    "ns"
+                ) or "ns"
+            )
+            self.throw_if_invalid_instance(
+                input_time_unit, (str)
+            )
+            input_time_unit_value = (
+                self.convert_time_unit_enum_value(
+                    input_time_unit,
+                    EnumConversionValue.ENUM
+                ) or _TimeUnit().NANOSECOND
+            )
+
+            output_time_unit = (
+                kwargs.get(
+                    "output_time_unit",
+                    "ms"
+                ) or "ms"
+            )
+            self.throw_if_invalid_instance(
+                output_time_unit, (str)
+            )
+            output_time_unit_value = (
+                self.convert_time_unit_enum_value(
+                    output_time_unit,
+                    EnumConversionValue.ENUM
+                ) or _TimeUnit().MILLISECOND
+            )
+
+            if input_time_unit_value is output_time_unit_value:
+                return float(value)
+
+            nanoseconds = (
+                value
+                * self._TIME_UNIT_TO_NANOSECONDS[input_time_unit_value]
+            )
+
+            return (
+                nanoseconds
+                / self._TIME_UNIT_TO_NANOSECONDS[output_time_unit_value]
+            )
 
         def generate_current_timestamp(
             self,

@@ -588,9 +588,39 @@ def _allocate():
 
             return result
 
+        def read_debug_log_data(self):
+            value = (
+                ((self._runtime_mode_data.get("debug", {}) or {}).get("log", {}) or {})
+            )
+            redundant_implementation_manager = (
+                _RedundantImplementationManager()
+                    .read_singleton()
+            )
+            
+            redundant_implementation_manager.throw_if_invalid_instance(
+                value, (dict)
+            )
+
+            return value
+
         def read_debug_is_enabled(self):
             value = (
                 ((self._runtime_mode_data.get("debug", {}) or {}).get("is_enabled", True))
+            )
+            redundant_implementation_manager = (
+                _RedundantImplementationManager()
+                    .read_singleton()
+            )
+            
+            redundant_implementation_manager.throw_if_invalid_instance(
+                value, (bool)
+            )
+            
+            return value
+
+        def read_debug_log_is_enabled(self):
+            value = (
+                ((self.read_debug_log_data()).get("is_enabled", True))
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -606,10 +636,10 @@ def _allocate():
         def read_debug_console_is_enabled(self):
             value = (
                 (
-                    self.read_debug_is_enabled()
+                    self.read_debug_log_is_enabled()
                 ) or
                 (
-                    ((self._runtime_mode_data.get("debug", {}) or {})
+                    ((self.read_debug_log_data())
                         .get("console", {}) or {})
                         .get("is_enabled", True)
                 )
@@ -628,10 +658,10 @@ def _allocate():
         def read_debug_file_is_enabled(self):
             value = (
                 (
-                    self.read_debug_is_enabled()
+                    self.read_debug_log_is_enabled()
                 ) or
                 (
-                    ((self._runtime_mode_data.get("debug", {}) or {})
+                    ((self.read_debug_log_data())
                         .get("file", {}) or {})
                         .get("is_enabled", True)     
                 )
@@ -648,7 +678,7 @@ def _allocate():
 
         def read_debug_pagination_is_enabled(self):
             value = (
-                ((self._runtime_mode_data.get("debug", {}) or {})
+                ((self.read_debug_log_data())
                     .get("pagination", {}) or {})
                     .get("is_enabled", False)
             )
@@ -664,7 +694,7 @@ def _allocate():
 
         def read_debug_pagination_count(self):
             value = (
-                ((self._runtime_mode_data.get("debug", {}) or {})
+                ((self.read_debug_log_data())
                     .get("pagination", {}) or {})
                     .get("count", 10)
             )
@@ -680,7 +710,7 @@ def _allocate():
 
         def read_debug_properties(self):
             value = (
-                ((self._runtime_mode_data.get("debug", {}) or {})
+                ((self.read_debug_log_data())
                     .get("properties", tuple()) or tuple())
             )
             redundant_implementation_manager = (
@@ -695,7 +725,7 @@ def _allocate():
 
         def read_debug_filter_is_enabled(self):
             value = (
-                ((self._runtime_mode_data.get("debug", {}) or {})
+                ((self.read_debug_log_data())
                     .get("filter", {}) or {})
                     .get("is_enabled", True)
             )
@@ -711,7 +741,7 @@ def _allocate():
 
         def read_debug_filter_included(self):
             value = (
-                (((self._runtime_mode_data.get("debug", {}) or {})
+                (((self.read_debug_log_data())
                     .get("filter", {}) or {})
                     .get("included", tuple()) or tuple())
             )
@@ -727,7 +757,7 @@ def _allocate():
 
         def read_debug_filter_excluded(self):
             value = (
-                (((self._runtime_mode_data.get("debug", {}) or {})
+                (((self.read_debug_log_data())
                     .get("filter", {}) or {})
                     .get("excluded", tuple()) or tuple())
             )
@@ -743,7 +773,7 @@ def _allocate():
 
         def read_debug_console_is_enabled(self):
             value = (
-                ((self._runtime_mode_data.get("debug", {}) or {})
+                ((self.read_debug_log_data())
                     .get("console", {}) or {})
                     .get("is_enabled", True)
             )
@@ -759,23 +789,40 @@ def _allocate():
 
         def read_debug_console_formats(self):
             value = (
-                (((self._runtime_mode_data.get("debug", {}) or {})
+                (((self.read_debug_log_data())
                     .get("console", {}) or {})
-                    .get("formats", []) or [])
+                    .get("formats", {}) or {})
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
                     .read_singleton()
             )
             redundant_implementation_manager.throw_if_invalid_instance(
-                value, (tuple, list)
+                value, (dict)
+            )
+
+            return value
+
+        def read_debug_console_format(self, checkpoint_type):
+            value = (
+                (((self.read_debug_log_data())
+                    .get("console", {}) or {})
+                    .get("formats", {}) or {})
+                    .get(checkpoint_type, {} or {})                    
+            )
+            redundant_implementation_manager = (
+                _RedundantImplementationManager()
+                    .read_singleton()
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                value, (dict)
             )
 
             return value
 
         def read_debug_console_properties(self):
             value = (
-                ((((self._runtime_mode_data.get("debug", {}) or {})
+                ((((self.read_debug_log_data())
                     .get("console", {}) or {})
                     .get("properties", tuple())) or tuple())
             )
@@ -791,7 +838,7 @@ def _allocate():
 
         def read_debug_file_properties(self):
             value = (
-                ((((self._runtime_mode_data.get("debug", {}) or {})
+                ((((self.read_debug_log_data())
                     .get("file", {}) or {})
                     .get("properties", tuple())) or tuple())
             )
@@ -807,7 +854,7 @@ def _allocate():
 
         def read_debug_file_is_enabled(self):
             value = (
-                ((self._runtime_mode_data.get("debug", {}) or {})
+                ((self.read_debug_log_data())
                     .get("file", {}) or {})
                     .get("is_enabled", True)
             )
@@ -823,7 +870,7 @@ def _allocate():
 
         def read_debug_file_is_immediate(self):
             value = (
-                ((self._runtime_mode_data.get("debug", {}) or {})
+                ((self.read_debug_log_data())
                     .get("file", {}) or {})
                     .get("is_immediate", True)
             )
@@ -839,7 +886,7 @@ def _allocate():
 
         def read_debug_file_internal_is_enabled(self):
             value = (
-                ((((self._runtime_mode_data.get("debug", {}) or {})
+                ((((self.read_debug_log_data())
                     .get("file", {}) or {})
                     .get("internal", {}) or {})
                     .get("is_enabled", True))
@@ -856,7 +903,7 @@ def _allocate():
 
         def read_debug_file_internal_formats(self):
             value = (
-                ((((self._runtime_mode_data.get("debug", {}) or {})
+                ((((self.read_debug_log_data())
                     .get("file", {}) or {})
                     .get("internal", {}) or {})
                     .get("formats", []) or [])
@@ -873,7 +920,7 @@ def _allocate():
 
         def read_debug_file_internal_format_folder_paths(self):
             value = (
-                ((((self._runtime_mode_data.get("debug", {}) or {})
+                ((((self.read_debug_log_data())
                     .get("file", {}) or {})
                     .get("internal", {}) or {})
                     .get("format_folder_paths", []) or [])
@@ -890,7 +937,7 @@ def _allocate():
 
         def read_debug_file_internal_custom_file_paths(self):
             value = (
-                ((((self._runtime_mode_data.get("debug", {}) or {})
+                ((((self.read_debug_log_data())
                     .get("file", {}) or {})
                     .get("internal", {}) or {})
                     .get("custom_file_paths", []) or [])
@@ -907,7 +954,7 @@ def _allocate():
 
         def read_debug_file_external_is_enabled(self):
             value = (
-                ((((self._runtime_mode_data.get("debug", {}) or {})
+                ((((self.read_debug_log_data())
                     .get("file", {}) or {})
                     .get("external", {}) or {})
                     .get("is_enabled", True))
@@ -924,7 +971,7 @@ def _allocate():
 
         def read_debug_file_external_formats(self):
             value = (
-                ((((self._runtime_mode_data.get("debug", {}) or {})
+                ((((self.read_debug_log_data())
                     .get("file", {}) or {})
                     .get("external", {}) or {})
                     .get("formats", []) or [])
@@ -941,7 +988,7 @@ def _allocate():
 
         def read_debug_file_external_format_folder_paths(self):
             value = (
-                ((((self._runtime_mode_data.get("debug", {}) or {})
+                ((((self.read_debug_log_data())
                     .get("file", {}) or {})
                     .get("external", {}) or {})
                     .get("format_folder_paths", []) or [])
@@ -958,7 +1005,7 @@ def _allocate():
 
         def read_debug_file_external_custom_file_paths(self):
             value = (
-                ((((self._runtime_mode_data.get("debug", {}) or {})
+                ((((self.read_debug_log_data())
                     .get("file", {}) or {})
                     .get("external", {}) or {})
                     .get("custom_file_paths", []) or [])

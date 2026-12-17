@@ -22,6 +22,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -43,6 +44,7 @@ def _allocate():
 
             return True
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def setup_plugin_data(self):
             return (
                 self.base_setup_plugin_data({
@@ -69,6 +71,7 @@ def _allocate():
                 })
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_is_terminal_connection_enabled(self):
             value = (
                 self.read_one_data(
@@ -79,6 +82,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (bool))
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_is_output_clearable(self):
             value = (
                 self.read_one_data(
@@ -89,6 +93,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (bool))
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_is_output_hidden(self):
             value = (
                 self.read_one_data(
@@ -99,6 +104,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (bool))
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_selected_script_process_type(self):
             value = (
                 self.read_one_data(
@@ -109,6 +115,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (str))
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_valid_script_process_types(self):
             value = (
                 self.read_one_data(
@@ -121,6 +128,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (set))
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_is_output_clearable(self, value):
             self.throw_if_invalid_instance(value, (bool))
 
@@ -131,6 +139,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_is_terminal_connection_enabled(self, value):
             self.throw_if_invalid_instance(value, (bool))
 
@@ -141,6 +150,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_is_output_hidden(self, value):
             self.throw_if_invalid_instance(value, (bool))
 
@@ -151,6 +161,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_selected_script_process_type(self, value):
             self.throw_if_invalid_instance(value, (str))
 

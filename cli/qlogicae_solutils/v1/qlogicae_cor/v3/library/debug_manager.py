@@ -21,7 +21,6 @@ def _allocate():
         __slots__ = (
             "_checkpoint_logs",
             "_checkpoint_states",            
-            "_valid_checkpoint_types",
             "_current_pagination_count",
             "_valid_checkpoint_log_formats",
             "_valid_format_item_property_names",
@@ -72,16 +71,6 @@ def _allocate():
             self.throw_if_invalid_instance(value, (dict))
             
             self._checkpoint_states = value
-
-        @property
-        def valid_checkpoint_types(self):
-            return self._valid_checkpoint_types
-
-        @valid_checkpoint_types.setter
-        def valid_checkpoint_types(self, value):
-            self.throw_if_invalid_instance(value, (set))
-            
-            self._valid_checkpoint_types = value
 
         @property
         def valid_checkpoint_log_property_types(self):
@@ -185,12 +174,6 @@ def _allocate():
             self._checkpoint_logs = []
             self._checkpoint_states = {}
             self._current_pagination_count = 0
-            self._valid_checkpoint_types = {
-                "end",
-                "start",
-                "middle",
-                "error",
-            }
             self._valid_checkpoint_log_formats = {
                 "text",
                 "json",
@@ -202,6 +185,7 @@ def _allocate():
                 "class_name",
                 "module_name",
                 "rss_maxrss_raw",
+                "runtime_duration",
                 "checkpoint_type",
                 "checkpoint_count",
                 "checkpoint_level",
@@ -225,7 +209,7 @@ def _allocate():
                 "type",
                 "properties",
                 "outputs",
-                "raw_color"
+                "color_raw"
             }
             self._temporary_end_checkpoint_timestamp_raw = 0            
 
@@ -366,10 +350,19 @@ def _allocate():
                 )
             )
             if is_checkpoint_log_filtered:
+                self.handle_post_setup_checkpoint_state(
+                    kwargs,
+                    checkpoint_state
+                )
                 return True
 
-            self.handle_console_outputs(
+            self._checkpoint_logs.append(
                 checkpoint_log
+            )
+
+            self.handle_console_outputs(
+                kwargs,
+                checkpoint_log,
             )
             self.handle_on_checkpoint_file_logging(
                 checkpoint_log
@@ -403,11 +396,6 @@ def _allocate():
             )
             if is_immediate:
                 self.handle_file_outputs(
-                    checkpoint_log
-                )
-
-            else:
-                self._checkpoint_logs.append(
                     checkpoint_log
                 )
 
@@ -470,10 +458,6 @@ def _allocate():
                     )
                     redundant_implementation_manager.throw_if_invalid_instance(
                         value, (str)
-                    )
-                    redundant_implementation_manager.throw_if_not_collection_item(
-                        value,
-                        self._valid_checkpoint_types
                     )
 
                 case "checkpoint_message":
@@ -560,12 +544,6 @@ def _allocate():
                         self._temporary_end_checkpoint_timestamp_raw
                     )
 
-                case _:
-                    redundant_implementation_manager.throw_if_not_collection_item(
-                        checkpoint_type,
-                        self._valid_checkpoint_types
-                    )
-            
             checkpoint_state["checkpoint_count"] += 1
 
             return checkpoint_state
@@ -679,14 +657,16 @@ def _allocate():
                     checkpoint_state["timestamp_raw_start"] = (
                         timestamp_now
                     )
-                    checkpoint_state["timestamp_raw_start"] = (
-                        timestamp_now
+                    checkpoint_state["timestamp_raw_end"] = (
+                        0
                     )
 
-                case _:
-                    redundant_implementation_manager.throw_if_not_collection_item(
-                        checkpoint_type,
-                        self._valid_checkpoint_types
+                case "end":
+                    checkpoint_state["timestamp_raw_start"] = (
+                        0
+                    )
+                    checkpoint_state["timestamp_raw_end"] = (
+                        0
                     )
 
             return checkpoint_state
@@ -886,6 +866,38 @@ def _allocate():
                         checkpoint_type
                     )                        
 
+                case "runtime_duration":
+                    timestamp_raw_end = (
+                        checkpoint_state.get("timestamp_raw_end")
+                    )
+                    timestamp_raw_start = (
+                        checkpoint_state.get("timestamp_raw_start")
+                    )
+                    time_unit = (
+                        debug_property_item_item.get(
+                            "time_unit",
+                            redundant_implementation_manager.read_default_time_unit()
+                        ) or redundant_implementation_manager.read_default_time_unit()
+                    )
+
+                    value = (
+                        timestamp_raw_end - timestamp_raw_start
+                        if timestamp_raw_end
+                        else 0.0
+                    )
+                    value = (
+                        redundant_implementation_manager
+                            .convert_time_unit({
+                                "value": value,
+                                "input_time_unit": "ns",
+                                "output_time_unit": time_unit,
+                            })
+                    )
+
+                    redundant_implementation_manager.throw_if_invalid_instance(
+                        value, (int, float)
+                    )     
+
                 case "runtime_duration_raw":
                     timestamp_raw_end = (
                         checkpoint_state.get("timestamp_raw_end")
@@ -901,7 +913,7 @@ def _allocate():
                     )
                     redundant_implementation_manager.throw_if_invalid_instance(
                         value, (int, float)
-                    )                        
+                    )                       
 
                 case "rss_delta_status_raw":
                     value = (
@@ -1091,7 +1103,7 @@ def _allocate():
 
             return value
 
-        def handle_console_outputs(self, checkpoint_log):
+        def handle_console_outputs(self, checkpoint_kwargs, checkpoint_log):
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
             )
@@ -1113,58 +1125,56 @@ def _allocate():
             if not is_enabled:
                 return True
                 
-            current_logs = []
-            formats_items = (
+            checkpoint_type = (
+                checkpoint_kwargs.get(
+                    "checkpoint_type"
+                )
+            )
+            redundant_implementation_manager.throw_if_undefined(
+                checkpoint_type
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                checkpoint_type, (str)
+            )
+
+            format_item = (
                 internals_configuration_manager
-                    .read_debug_console_formats()
-            )            
-            for format_item in formats_items:
-                redundant_implementation_manager.throw_if_undefined(
+                    .read_debug_console_format(
+                        checkpoint_type
+                    )
+            )   
+
+            format_is_enabled = (
+                self.read_format_item_value(
+                    "is_enabled",
                     format_item
-                )    
-                redundant_implementation_manager.throw_if_invalid_instance(
-                    format_item, (dict)
                 )
+            )
+            if not format_is_enabled:
+                return True
 
-                format_is_enabled = (
-                    self.read_format_item_value(
-                        "is_enabled",
-                        format_item
-                    )
+            format_type = (
+                self.read_format_item_value(
+                    "type",
+                    format_item
                 )
-                if not format_is_enabled:
-                    continue
+            )
+            format_properties = (
+                self.read_format_item_value(
+                    "properties",
+                    format_item,                        
+                ) or checkpoint_log.keys()
+            )
+            current_log = (
+                self.setup_checkpoint_output_log(
+                    checkpoint_log,
+                    format_type,
+                    format_item,
+                    format_properties
+                )
+            )
 
-                format_type = (
-                    self.read_format_item_value(
-                        "type",
-                        format_item
-                    )
-                )
-                format_properties = (
-                    self.read_format_item_value(
-                        "properties",
-                        format_item,                        
-                    ) or checkpoint_log.keys()
-                )
-                current_log = (
-                    self.setup_checkpoint_output_log(
-                        checkpoint_log,
-                        format_type,
-                        format_item,
-                        format_properties
-                    )
-                )
-                current_logs.append(
-                    current_log
-                )
-
-            for current_log in current_logs:
-                redundant_implementation_manager.throw_if_undefined(
-                    current_log
-                )
-
-                print(current_log)
+            print(current_log)
 
             return True
 
@@ -1236,7 +1246,7 @@ def _allocate():
                         value, (tuple, list)
                     )
 
-                case "raw_color":                            
+                case "color_raw":                            
                     value = (
                         format_item.get(
                             property_name
@@ -1364,16 +1374,16 @@ def _allocate():
                 format_item, (dict)
             )
 
-            format_raw_color = (
+            format_color_raw = (
                 format_item.get(
-                    "raw_color", ""
+                    "color_raw", ""
                 ) or ""
             )
             redundant_implementation_manager.throw_if_invalid_instance(
-                format_raw_color, (str)
+                format_color_raw, (str)
             )
             if not redundant_implementation_manager.is_styling_supported():
-                format_raw_color = ""
+                format_color_raw = ""
 
             current_log = ""
             match format_type:
@@ -1418,9 +1428,9 @@ def _allocate():
                         self._valid_checkpoint_log_formats
                     )      
 
-            if format_raw_color:
+            if format_color_raw:
                 current_log = (
-                    f"{format_raw_color}{current_log}\033[0m"
+                    f"{format_color_raw}{current_log}\033[0m"
                 )
 
             return current_log
@@ -1464,9 +1474,119 @@ def _allocate():
                 internal_formats = (
                     internals_configuration_manager
                         .read_debug_file_internal_formats()
+                )                
+                format_folder_paths = (
+                    internals_configuration_manager
+                        .read_debug_file_internal_format_folder_paths()
                 )
-                
+
                 for format_item in internal_formats:
+                    redundant_implementation_manager.throw_if_undefined(
+                        format_item
+                    )
+                    redundant_implementation_manager.throw_if_invalid_instance(
+                        format_item, (dict)
+                    )
+
+                    format_is_enabled = (
+                        self.read_format_item_value(
+                            "is_enabled",
+                            format_item
+                        )
+                    )
+                    if not format_is_enabled:
+                        continue
+
+                    format_type = (
+                        self.read_format_item_value(
+                            "type",
+                            format_item
+                        )
+                    )
+
+                    format_properties = (
+                        self.read_format_item_value(
+                            "properties",
+                            format_item
+                        ) or checkpoint_log.keys()
+                    )
+
+                    format_output_items = (
+                        self.read_format_item_value(
+                            "outputs",
+                            format_item
+                        )
+                    )
+
+                    current_log = (
+                        self.setup_checkpoint_output_log(
+                            checkpoint_log,
+                            format_type,
+                            format_item,
+                            format_properties
+                        )
+                    )
+
+                    if not format_output_items:
+                        continue
+
+                    for format_output_item in format_output_items:
+                        redundant_implementation_manager.throw_if_undefined(
+                            format_output_item
+                        )
+                        redundant_implementation_manager.throw_if_invalid_instance(
+                            format_output_item, (dict)
+                        )
+
+                        format_output_is_enabled = (
+                            self.read_format_output_item_value(
+                                "is_enabled",
+                                format_output_item
+                            )
+                        )                       
+                        if not format_output_is_enabled:
+                            continue
+
+                        format_output_macros_value = (
+                            self.read_format_output_item_value(
+                                "macros_value",
+                                format_output_item
+                            )
+                        )
+                        format_output_file_extension = (
+                            self.read_format_output_item_value(
+                                "file_extension",
+                                format_output_item
+                            )
+                        )
+                        
+                        for format_foler_path in format_folder_paths:
+                            full_filesystem_path = (
+                                entry_executing_script_filesystem_path /
+                                self.setup_full_filesystem_path(
+                                    format_foler_path,
+                                    format_output_macros_value,
+                                    format_output_file_extension
+                                )
+                            )
+
+                            self.handle_file_output(
+                                format_type,
+                                current_log,
+                                full_filesystem_path
+                            )                    
+
+            if file_external_is_enabled:
+                external_formats = (
+                    internals_configuration_manager
+                        .read_debug_file_external_formats()
+                )
+                format_folder_paths = (
+                    internals_configuration_manager
+                        .read_debug_file_external_format_folder_paths()
+                )
+
+                for format_item in external_formats:
                     redundant_implementation_manager.throw_if_undefined(
                         format_item
                     )
@@ -1544,110 +1664,7 @@ def _allocate():
                                 "file_extension",
                                 format_output_item
                             )
-                        )
-                        
-                        format_folder_paths = (
-                            internals_configuration_manager
-                                .read_debug_file_external_format_folder_paths()
-                        )
-
-                        for format_foler_path in format_folder_paths:
-                            full_filesystem_path = (
-                                entry_executing_script_filesystem_path /
-                                self.setup_full_filesystem_path(
-                                    format_foler_path,
-                                    format_output_macros_value,
-                                    format_output_file_extension
-                                )
-                            )
-
-                            self.handle_file_output(
-                                format_type,
-                                current_log,
-                                full_filesystem_path
-                            )                    
-
-            if file_external_is_enabled:
-                external_formats = (
-                    internals_configuration_manager
-                        .read_debug_file_external_formats()
-                )
-
-                for format_item in external_formats:
-                    redundant_implementation_manager.throw_if_undefined(
-                        format_item
-                    )
-                    redundant_implementation_manager.throw_if_invalid_instance(
-                        format_item, (dict)
-                    )
-
-                    format_is_enabled = (
-                        self.read_format_item_value(
-                            "is_enabled",
-                            format_item
-                        )
-                    )
-                    if not format_is_enabled:
-                        continue
-
-                    format_type = (
-                        self.read_format_item_value(
-                            "type",
-                            format_item
-                        )
-                    )
-
-                    format_properties = (
-                        self.read_format_item_value(
-                            "properties",
-                            format_item
-                        ) or checkpoint_log.keys()
-                    )
-
-                    format_outputs = (
-                        self.read_format_item_value(
-                            "outputs",
-                            format_item
-                        )
-                    )
-
-                    if not format_outputs:
-                        continue
-
-                    for format_output_item in format_output_items:
-                        redundant_implementation_manager.throw_if_undefined(
-                            format_output_item
-                        )
-                        redundant_implementation_manager.throw_if_invalid_instance(
-                            format_output_item, (dict)
-                        )
-
-                        format_output_is_enabled = (
-                            self.read_format_output_item_value(
-                                "is_enabled",
-                                format_output_item
-                            )
-                        )                        
-                        if not format_output_is_enabled:
-                            continue
-
-                        format_output_macros_value = (
-                            self.read_format_output_item_value(
-                                "macros_value",
-                                format_output_item
-                            )
-                        )
-                        format_output_file_extension = (
-                            self.read_format_output_item_value(
-                                "file_extension",
-                                format_output_item
-                            )
-                        )
-                        
-                        format_folder_paths = (
-                            internals_configuration_manager
-                                .read_debug_file_external_format_folder_paths()
-                        )
+                        )                                            
 
                         for format_foler_path in format_folder_paths:
                             full_filesystem_path = (
@@ -1746,7 +1763,7 @@ def _allocate():
                 )
                 if self._current_pagination_count >= maximum_pagination_count:
                     input_value = input(
-                        "> 'debug.pagination.is_enabled' has been set to 'true', press 'Enter' to continue debugging"
+                        "> 'debug.log.pagination.is_enabled' has been set to 'true'. To continue debugging, press 'Enter'"
                     )
                     self._current_pagination_count = 0
 

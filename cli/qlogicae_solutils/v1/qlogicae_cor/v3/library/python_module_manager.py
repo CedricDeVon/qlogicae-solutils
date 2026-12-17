@@ -22,6 +22,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -54,6 +55,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def read_imported_modules(
             self,
             target_filesystem_paths,
@@ -134,6 +136,7 @@ def _allocate():
 
             return tuple(modules)
 
+        @AbstractManager().apply_method_decorator()
         def read_loaded_modules(self):
             return (
                 module_name

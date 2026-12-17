@@ -23,6 +23,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -48,6 +49,7 @@ def _allocate():
 
             return True
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def setup_plugin_data(self):
             return (
                 self.base_setup_plugin_data({
@@ -71,6 +73,7 @@ def _allocate():
                 })
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_original_executing_filesystem_path(self):
             value = (
                 self.read_one_data(
@@ -81,6 +84,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_previous_executing_filesystem_path(self):
             value = (
                 self.read_one_data(
@@ -91,6 +95,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_current_executing_filesystem_path(self):
             value = (
                 self.read_one_data(
@@ -101,6 +106,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_original_executing_script_filesystem_path(self):
             value = (
                 self.read_one_data(
@@ -111,6 +117,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_entry_executing_script_filesystem_path(self):
             value = (
                 self.read_one_data(
@@ -121,6 +128,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_original_executing_filesystem_path(self, value):
             self.throw_if_invalid_instance(value, (str, _pathlib().Path))
 
@@ -131,6 +139,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_previous_executing_filesystem_path(self, value):
             self.throw_if_invalid_instance(value, (str, _pathlib().Path))
 
@@ -141,6 +150,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_current_executing_filesystem_path(self, value):
             self.throw_if_invalid_instance(value, (str, _pathlib().Path))
 
@@ -151,6 +161,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_original_executing_script_filesystem_path(self, value):
             self.throw_if_invalid_instance(value, (str, _pathlib().Path))
 
@@ -161,6 +172,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_entry_executing_script_filesystem_path(self, value):
             self.throw_if_invalid_instance(value, (str, _pathlib().Path))
 

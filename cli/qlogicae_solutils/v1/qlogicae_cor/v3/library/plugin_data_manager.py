@@ -20,26 +20,35 @@ def _allocate():
         __slots__ = (
             "_plugin_items",
         )
+
         def __init__(self):
             super().__init__()
 
             self.construct()
 
+
+        @AbstractManager().apply_method_decorator()
         def read_plugin_items(self):
             return (
                 self._plugin_items
             )
 
+
         @property
+        @AbstractManager().apply_method_decorator()
         def plugin_items(self):
             return self._plugin_items
 
+
         @plugin_items.setter
+        @AbstractManager().apply_method_decorator()
         def plugin_items(self, value):
             self.throw_if_invalid_instance(value, (tuple, list))
             
             self._plugin_items = value
 
+
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -86,6 +95,8 @@ def _allocate():
 
             return True
 
+
+        @AbstractManager().apply_method_decorator()
         def setup(
             self,
             kwargs,
@@ -284,6 +295,8 @@ def _allocate():
 
             return True
 
+
+        @AbstractManager().apply_method_decorator()
         def read_all_data(
             self,
             root_key_path
@@ -306,6 +319,8 @@ def _allocate():
                 data
             )
 
+
+        @AbstractManager().apply_method_decorator()
         def read_one_data(
             self,
             root_key_path,
@@ -330,6 +345,8 @@ def _allocate():
                 data
             )
 
+
+        @AbstractManager().apply_method_decorator()
         def write_all_data(
             self,
             root_key_path,
@@ -355,6 +372,8 @@ def _allocate():
                 result
             )
 
+
+        @AbstractManager().apply_method_decorator()
         def write_one_data(
             self,
             root_key_path,
@@ -382,6 +401,8 @@ def _allocate():
                 result
             )
 
+
+        @AbstractManager().apply_method_decorator()
         def remove_one_data(
             self,
             root_key_path,
@@ -407,6 +428,8 @@ def _allocate():
                 result
             )
 
+
+        @AbstractManager().apply_method_decorator()
         def remove_all_data(
             self,
             root_key_path,
@@ -430,6 +453,8 @@ def _allocate():
                 result
             )
 
+
+        @AbstractManager().apply_method_decorator()
         def read_plugin_data_layer(self, plugin_item):
             self.throw_if_invalid_instance(plugin_item, (dict))
 
@@ -440,6 +465,8 @@ def _allocate():
                 ) or 0
             )
 
+
+        @AbstractManager().apply_method_decorator()
         def setup_plugin_data_kwargs(self, kwargs):
             self.throw_if_invalid_instance(kwargs, (dict))
 
@@ -475,6 +502,8 @@ def _allocate():
 
             return kwargs
 
+
+        @AbstractManager().apply_method_decorator()
         def setup_plugin_data(
             self,
             kwargs
@@ -518,6 +547,8 @@ def _allocate():
 
             return result
 
+
+        @AbstractManager().apply_method_decorator()
         def export_plugin(
             self,
             plugin_item,

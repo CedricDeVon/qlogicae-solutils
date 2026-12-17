@@ -36,6 +36,7 @@ def _allocate():
                 database.close()
                 self._database = None
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -82,6 +83,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def setup_properties(self, kwargs):
             persistent_cache_storage_plugin_data_manager = (
                 _PersistentCacheStoragePluginDataManager().read_singleton()
@@ -89,15 +91,18 @@ def _allocate():
             persistent_cache_storage_plugin_data_manager.write_setup_kwargs(kwargs)
             return True
 
+        @AbstractManager().apply_method_decorator()
         def shutdown(self):
             self.close()
             return True
 
         @property
+        @AbstractManager().apply_method_decorator()
         def is_open(self):
             return self._database is not None
 
         @property
+        @AbstractManager().apply_method_decorator()
         def database_path(self):
             return (
                 _PersistentCacheStoragePluginDataManager()
@@ -106,6 +111,7 @@ def _allocate():
             )
 
         @database_path.setter
+        @AbstractManager().apply_method_decorator()
         def database_path(self, value):
             self.throw_if_invalid_instance(value, str)
 
@@ -117,6 +123,7 @@ def _allocate():
             )
 
         @property
+        @AbstractManager().apply_method_decorator()
         def create_missing(self):
             return (
                 _PersistentCacheStoragePluginDataManager()
@@ -125,6 +132,7 @@ def _allocate():
             )
 
         @create_missing.setter
+        @AbstractManager().apply_method_decorator()
         def create_missing(self, value):
             self.throw_if_invalid_instance(value, bool)
 
@@ -136,6 +144,7 @@ def _allocate():
             )
 
         @property
+        @AbstractManager().apply_method_decorator()
         def lifespan_in_seconds(self):
             return (
                 _PersistentCacheStoragePluginDataManager()
@@ -144,6 +153,7 @@ def _allocate():
             )
 
         @lifespan_in_seconds.setter
+        @AbstractManager().apply_method_decorator()
         def lifespan_in_seconds(self, value):
             self.throw_if_invalid_instance(value, (int, float))
 
@@ -156,6 +166,7 @@ def _allocate():
             )
 
         @property
+        @AbstractManager().apply_method_decorator()
         def file_mode(self):
             return (
                 _PersistentCacheStoragePluginDataManager()
@@ -164,6 +175,7 @@ def _allocate():
             )
 
         @file_mode.setter
+        @AbstractManager().apply_method_decorator()
         def file_mode(self, value):
             self.throw_if_invalid_instance(value, int)
 
@@ -180,6 +192,7 @@ def _allocate():
             )
 
         @property
+        @AbstractManager().apply_method_decorator()
         def key_encoding(self):
             return (
                 _PersistentCacheStoragePluginDataManager()
@@ -188,6 +201,7 @@ def _allocate():
             )
 
         @key_encoding.setter
+        @AbstractManager().apply_method_decorator()
         def key_encoding(self, value):
             self.throw_if_invalid_instance(value, str)
 
@@ -205,6 +219,7 @@ def _allocate():
             )
 
         @property
+        @AbstractManager().apply_method_decorator()
         def pickle_protocol(self):
             return (
                 _PersistentCacheStoragePluginDataManager()
@@ -213,6 +228,7 @@ def _allocate():
             )
 
         @pickle_protocol.setter
+        @AbstractManager().apply_method_decorator()
         def pickle_protocol(self, value):
             self.throw_if_invalid_instance(value, int)
             self.throw_if_invalid(
@@ -231,6 +247,7 @@ def _allocate():
             )
 
         @property
+        @AbstractManager().apply_method_decorator()
         def auto_remove_expired(self):
             return (
                 _PersistentCacheStoragePluginDataManager()
@@ -239,6 +256,7 @@ def _allocate():
             )
 
         @auto_remove_expired.setter
+        @AbstractManager().apply_method_decorator()
         def auto_remove_expired(self, value):
             self.throw_if_invalid_instance(value, bool)
 
@@ -249,6 +267,7 @@ def _allocate():
             )
 
         @property
+        @AbstractManager().apply_method_decorator()
         def auto_remove_invalid(self):
             return (
                 _PersistentCacheStoragePluginDataManager()
@@ -257,6 +276,7 @@ def _allocate():
             )
 
         @auto_remove_invalid.setter
+        @AbstractManager().apply_method_decorator()
         def auto_remove_invalid(self, value):
             self.throw_if_invalid_instance(value, bool)
 
@@ -267,6 +287,7 @@ def _allocate():
             )
 
         @property
+        @AbstractManager().apply_method_decorator()
         def sync_on_write(self):
             return (
                 _PersistentCacheStoragePluginDataManager()
@@ -275,6 +296,7 @@ def _allocate():
             )
 
         @sync_on_write.setter
+        @AbstractManager().apply_method_decorator()
         def sync_on_write(self, value):
             self.throw_if_invalid_instance(value, bool)
 
@@ -284,6 +306,7 @@ def _allocate():
                     .write_sync_on_write(value)
             )
 
+        @AbstractManager().apply_method_decorator()
         def _ensure_closed(self):
             self.throw_if_invalid(
                 self._database is not None,
@@ -291,6 +314,7 @@ def _allocate():
                 "database configuration",
             )
 
+        @AbstractManager().apply_method_decorator()
         def _require_database(self):
             database = self._database
             self.throw_if_invalid(
@@ -300,6 +324,7 @@ def _allocate():
             
             return database
 
+        @AbstractManager().apply_method_decorator()
         def open(self):
             if self._database is not None:
                 return False
@@ -324,6 +349,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def close(self):
             database = self._database
             if database is None:
@@ -334,6 +360,7 @@ def _allocate():
                 self._database = None
             return True
 
+        @AbstractManager().apply_method_decorator()
         def _sync_database(self, database):
             persistent_cache_storage_plugin_data_manager = (
                 _PersistentCacheStoragePluginDataManager().read_singleton()
@@ -345,6 +372,7 @@ def _allocate():
             if sync_on_write:
                 database.sync()
 
+        @AbstractManager().apply_method_decorator()
         def _encode_key(self, key_path):
             self.throw_if_invalid_instance(key_path, (str))
 
@@ -359,6 +387,7 @@ def _allocate():
                 key_encoding,
             )
 
+        @AbstractManager().apply_method_decorator()
         def _decode_key(self, key_path):
             persistent_cache_storage_plugin_data_manager = (
                 _PersistentCacheStoragePluginDataManager().read_singleton()
@@ -371,6 +400,7 @@ def _allocate():
                 key_encoding,
             )
 
+        @AbstractManager().apply_method_decorator()
         def _serialize(self, value):
             persistent_cache_storage_plugin_data_manager = (
                 _PersistentCacheStoragePluginDataManager().read_singleton()
@@ -385,9 +415,11 @@ def _allocate():
             )
 
         @staticmethod
+        @AbstractManager().apply_method_decorator()
         def _deserialize(value):
             return _pickle().loads(value)
 
+        @AbstractManager().apply_method_decorator()
         def _is_expired(self, created_at, current_time):
             persistent_cache_storage_plugin_data_manager = (
                 _PersistentCacheStoragePluginDataManager().read_singleton()
@@ -402,6 +434,7 @@ def _allocate():
                 current_time - created_at
             ) >= lifespan_in_seconds
 
+        @AbstractManager().apply_method_decorator()
         def _read_item(
             self,
             database,
@@ -457,6 +490,7 @@ def _allocate():
                 return None
             return item
 
+        @AbstractManager().apply_method_decorator()
         def is_keys_found(self, key_paths):
             database = self._require_database()
             current_time = _time().time()
@@ -475,11 +509,13 @@ def _allocate():
                 )
             return result
 
+        @AbstractManager().apply_method_decorator()
         def is_key_found(self, key_path):
             return self.is_keys_found(
                 (key_path,),
             )[key_path]
 
+        @AbstractManager().apply_method_decorator()
         def is_key_expired(self, key_paths):
             database = self._require_database()
             current_time = _time().time()
@@ -529,11 +565,13 @@ def _allocate():
                 )
             return result
 
+        @AbstractManager().apply_method_decorator()
         def is_item_expired(self, key_path):
             return self.is_key_expired(
                 (key_path,),
             )[key_path]
 
+        @AbstractManager().apply_method_decorator()
         def get_many_values(self, key_paths):
             database = self._require_database()
             current_time = _time().time()
@@ -553,11 +591,13 @@ def _allocate():
                     result[key_path] = item["value"]
             return result
 
+        @AbstractManager().apply_method_decorator()
         def get_one_value(self, key_path):
             return self.get_many_values(
                 (key_path,),
             )[key_path]
 
+        @AbstractManager().apply_method_decorator()
         def set_many_values(self, values):
             database = self._require_database()
             created_at = _time().time()
@@ -574,6 +614,7 @@ def _allocate():
             self._sync_database(database)
             return True
 
+        @AbstractManager().apply_method_decorator()
         def set_one_value(self, key_path, value):
             return self.set_many_values(
                 {
@@ -581,6 +622,7 @@ def _allocate():
                 },
             )
 
+        @AbstractManager().apply_method_decorator()
         def remove_many_values(self, key_paths):
             database = self._require_database()
             result = {}
@@ -596,11 +638,13 @@ def _allocate():
             self._sync_database(database)
             return result
 
+        @AbstractManager().apply_method_decorator()
         def remove_one_value(self, key_path):
             return self.remove_many_values(
                 (key_path,),
             )[key_path]
 
+        @AbstractManager().apply_method_decorator()
         def clear_all_values(self):
             database = self._require_database()
             for key in tuple(database.keys()):
@@ -608,6 +652,7 @@ def _allocate():
             self._sync_database(database)
             return True
 
+        @AbstractManager().apply_method_decorator()
         def remove_expired_values(self):
             database = self._require_database()
             current_time = _time().time()
@@ -654,16 +699,19 @@ def _allocate():
             self._sync_database(database)
             return removed
 
+        @AbstractManager().apply_method_decorator()
         def reorganize(self):
             database = self._require_database()
             database.reorganize()
             return True
 
+        @AbstractManager().apply_method_decorator()
         def sync(self):
             database = self._require_database()
             database.sync()
             return True
 
+        @AbstractManager().apply_method_decorator()
         def display_many_items(self, key_paths):
             values = self.get_many_values(
                 key_paths,
@@ -679,12 +727,14 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def display_one_item(self, key_path):
 
             return self.display_many_items(
                 (key_path,),
             )
 
+        @AbstractManager().apply_method_decorator()
         def display_all_items(self):
             database = self._require_database()
             current_time = _time().time()

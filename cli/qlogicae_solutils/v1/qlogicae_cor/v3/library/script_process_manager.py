@@ -23,6 +23,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -64,6 +65,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def write_execute_script_kwargs(self, kwargs):
             self.throw_if_invalid_instance(kwargs, (dict))
 
@@ -113,6 +115,7 @@ def _allocate():
 
             return kwargs
 
+        @AbstractManager().apply_method_decorator()
         def run_subprocess(self, kwargs):
             self.throw_if_invalid_instance(kwargs, (dict))
 

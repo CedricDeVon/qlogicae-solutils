@@ -17,6 +17,7 @@ def _allocate():
                 "sub_root_key_path": "filesystem_metadata"
             })
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def setup_plugin_data(self):
             return (
                 self.base_setup_plugin_data({
@@ -42,6 +43,7 @@ def _allocate():
                 })
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_properties(self):
             value = (
                 self.read_one_data(

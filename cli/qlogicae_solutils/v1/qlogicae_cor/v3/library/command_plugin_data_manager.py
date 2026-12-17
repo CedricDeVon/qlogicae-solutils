@@ -16,7 +16,7 @@ def _allocate():
             super().__init__({
                 "sub_root_key_path": "command"
             })
-
+        @AbstractPluginDataManager().apply_method_decorator()
         def setup_plugin_data(self):
             return (
                 self.base_setup_plugin_data({
@@ -46,7 +46,7 @@ def _allocate():
                     }
                 })
             )
-
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_functions(self):
             value =  (
                 self.read_one_data(
@@ -56,7 +56,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (dict))
 
             return value
-
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_parser_options(self):
             value =  (
                 self.read_one_data(
@@ -66,7 +66,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (dict))
 
             return value
-
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_functions(self, value):
             self.throw_if_invalid_instance(value, (dict))
 
@@ -76,7 +76,7 @@ def _allocate():
                     value
                 )
             )
-
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_parser_options(self, value):
             self.throw_if_invalid_instance(value, (dict))
 

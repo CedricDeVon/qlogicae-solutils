@@ -21,6 +21,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractPluginManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -65,6 +66,7 @@ def _allocate():
 
             return True
 
+        @AbstractPluginManager().apply_method_decorator()
         def run_workflows(self, targets):
             workflow_manager = (
                 _WorkflowManager()

@@ -12,9 +12,7 @@ def _allocate():
     global _allocate
     global _ImportManager
 
-    from .abstract_manager import AbstractManager
-
-    class __ImportManager(AbstractManager()):
+    class __ImportManager:
         __slots__ = (
             "_import_targets",
             "_is_pre_allocated",
@@ -79,6 +77,13 @@ def _allocate():
             )
 
             return True
+
+        @classmethod
+        def read_singleton(cls):
+            if cls.__dict__.get("_singleton") is None:
+                cls._singleton = cls()
+
+            return cls._singleton
 
         def setup(self, kwargs):
             self.throw_if_invalid_instance(kwargs, (dict))
@@ -281,6 +286,42 @@ def _allocate():
             )
 
             return True
+
+        @classmethod
+        def throw_if_undefined(
+            cls,
+            value,
+        ):
+            if not value:
+                raise ValueError("'defined' type required")
+
+            return False
+
+        @classmethod
+        def throw_if_invalid_instance(
+            cls,
+            value,
+            types,
+        ):
+            if not isinstance(value, types):
+                raise TypeError(
+                    f"'{type(value)}' type must match with '{types}' type(s)"
+                )
+
+            return False
+
+        @classmethod
+        def throw_if_not_collection_item(
+            cls,
+            value,
+            types,
+        ):
+            if value not in types:
+                raise AttributeError(
+                    f"'{types}' options(s) required"
+                )
+
+            return False
 
 
     _ImportManager = __ImportManager

@@ -17,6 +17,7 @@ def _allocate():
                 "sub_root_key_path": "text_io"
             })
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def setup_plugin_data(self):
             return (
                 self.base_setup_plugin_data({
@@ -26,6 +27,7 @@ def _allocate():
                 })
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_valid_file_extensions(self):
             value = (
                 self.read_one_data(

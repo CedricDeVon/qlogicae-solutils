@@ -23,6 +23,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -64,6 +65,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def setup(self, kwargs):
             self.throw_if_invalid_instance(kwargs, (dict))
 
@@ -105,6 +107,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def read_raw_values_from_filesystem_path(
             self,
             target_filesystem_path,
@@ -127,6 +130,7 @@ def _allocate():
             )
             return self.parse(text)
 
+        @AbstractManager().apply_method_decorator()
         def read_all_values_from_os(
             self,
         ):
@@ -136,6 +140,7 @@ def _allocate():
 
             return data
 
+        @AbstractManager().apply_method_decorator()
         def strip_inline_comment(
             self,
             value
@@ -155,6 +160,7 @@ def _allocate():
             return value.rstrip()
 
 
+        @AbstractManager().apply_method_decorator()
         def unescape_double_quoted(
             self,
             value
@@ -179,6 +185,7 @@ def _allocate():
             return "".join(result)
 
 
+        @AbstractManager().apply_method_decorator()
         def is_valid_key(
             self,
             value
@@ -194,6 +201,7 @@ def _allocate():
             return all(c.isalnum() or c == "_" for c in value)
 
 
+        @AbstractManager().apply_method_decorator()
         def parse(
             self,
             text

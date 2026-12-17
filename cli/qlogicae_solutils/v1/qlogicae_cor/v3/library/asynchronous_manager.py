@@ -30,8 +30,9 @@ def _allocate():
 
         def __exit__(self, exc_type, exc_value, traceback):
             self.shutdown()
-
+    
         @property
+        @AbstractManager().apply_method_decorator()
         def thread_executor(self):
             if self._thread_executor is None:
                 self._thread_executor = _concurrent_futures().ThreadPoolExecutor()
@@ -39,12 +40,14 @@ def _allocate():
             return self._thread_executor
 
         @property
+        @AbstractManager().apply_method_decorator()
         def process_executor(self):
             if self._process_executor is None:
                 self._process_executor = _concurrent_futures().ProcessPoolExecutor()
 
             return self._process_executor
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -94,6 +97,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def shutdown(
             self,
             *,
@@ -115,6 +119,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         async def run_thread(
             self,
             function,
@@ -130,6 +135,7 @@ def _allocate():
 
             return result
 
+        @AbstractManager().apply_method_decorator()
         async def run_thread_pool(
             self,
             function,
@@ -150,6 +156,7 @@ def _allocate():
 
             return result
 
+        @AbstractManager().apply_method_decorator()
         async def run_process_pool(
             self,
             function,
@@ -170,6 +177,7 @@ def _allocate():
 
             return result
 
+        @AbstractManager().apply_method_decorator()
         async def gather(
             self,
             *coroutines,
@@ -182,6 +190,7 @@ def _allocate():
 
             return result
 
+        @AbstractManager().apply_method_decorator()
         async def wait(
             self,
             *coroutines,
@@ -199,6 +208,7 @@ def _allocate():
 
             return result
 
+        @AbstractManager().apply_method_decorator()
         def create_task(
             self,
             coroutine,
@@ -211,6 +221,7 @@ def _allocate():
 
             return result
 
+        @AbstractManager().apply_method_decorator()
         async def timeout(
             self,
             coroutine,
@@ -223,6 +234,7 @@ def _allocate():
 
             return result
 
+        @AbstractManager().apply_method_decorator()
         async def map_thread(
             self,
             function,
@@ -243,6 +255,7 @@ def _allocate():
 
             return result
 
+        @AbstractManager().apply_method_decorator()
         async def map_thread_pool(
             self,
             function,
@@ -263,6 +276,7 @@ def _allocate():
 
             return result
 
+        @AbstractManager().apply_method_decorator()
         async def map_process_pool(
             self,
             function,
@@ -283,6 +297,7 @@ def _allocate():
 
             return result
 
+        @AbstractManager().apply_method_decorator()
         def create_thread(
             self,
             function,

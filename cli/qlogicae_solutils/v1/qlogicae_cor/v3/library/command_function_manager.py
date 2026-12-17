@@ -18,6 +18,7 @@ def _allocate():
         def __init__(self):
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
             global _CommandPluginDataManager
@@ -40,6 +41,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def is_function_found(self, target):            
             self.throw_if_invalid_instance(target, (str))
             self.throw_if_undefined(target)
@@ -60,6 +62,7 @@ def _allocate():
                 target in collection
             )
 
+        @AbstractManager().apply_method_decorator()
         def read_all_functions(self):
             command_plugin_data_manager = (
                 _CommandPluginDataManager()
@@ -73,6 +76,7 @@ def _allocate():
                     )
             )
 
+        @AbstractManager().apply_method_decorator()
         def read_one_function(self, target):
             self.throw_if_invalid_instance(target, (str))
             self.throw_if_undefined(target)
@@ -92,6 +96,7 @@ def _allocate():
 
             return command
 
+        @AbstractManager().apply_method_decorator()
         def write_one_function(self, target, callback):
             self.throw_if_invalid_instance(target, (str))
             self.throw_if_undefined(target)
@@ -109,6 +114,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def remove_one_function(self, target):
             self.throw_if_invalid_instance(target, (str))
             self.throw_if_undefined(target)
@@ -124,6 +130,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def run_one_function(self, target, *args, **kwargs):
             self.throw_if_invalid_instance(target, (str))
             self.throw_if_undefined(target)
@@ -151,6 +158,7 @@ def _allocate():
 
             return result
 
+        @AbstractManager().apply_method_decorator()
         def setup_functions(self):
             command_plugin_data_manager = (
                 _CommandPluginDataManager()

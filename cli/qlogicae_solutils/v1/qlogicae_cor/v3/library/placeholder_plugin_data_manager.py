@@ -17,6 +17,7 @@ def _allocate():
                 "sub_root_key_path": "placeholder"
             })
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def setup_plugin_data(self):
             return (
                 self.base_setup_plugin_data({
@@ -30,6 +31,7 @@ def _allocate():
                 })
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_none(self):
             value = (
                 self.read_one_data(
@@ -39,6 +41,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (str))
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_not_a_number(self):
             value = (
                 self.read_one_data(
@@ -48,6 +51,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (str))
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_redacted(self):
             value = (
                 self.read_one_data(
@@ -57,6 +61,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (str))
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_expunged(self):
             value = (
                 self.read_one_data(
@@ -66,6 +71,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (str))
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_censored(self):
             value = (
                 self.read_one_data(
@@ -75,6 +81,7 @@ def _allocate():
             self.throw_if_invalid_instance(value, (str))
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_none(self, value):
             self.throw_if_invalid_instance(value, (str))
             
@@ -85,6 +92,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_not_a_number(self, value):
             self.throw_if_invalid_instance(value, (str))
             
@@ -95,6 +103,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_redacted(self, value):
             self.throw_if_invalid_instance(value, (str))
             
@@ -105,6 +114,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_expunged(self, value):
             self.throw_if_invalid_instance(value, (str))
             
@@ -115,6 +125,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_censored(self, value):
             self.throw_if_invalid_instance(value, (str))
             

@@ -21,6 +21,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractPluginManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
             global _DotenvPluginDataManager
@@ -57,6 +58,7 @@ def _allocate():
 
             return True
 
+        @AbstractPluginManager().apply_method_decorator()
         def on_setup_plugin(self):
             dotenv_manager = (
                 _DotenvManager()

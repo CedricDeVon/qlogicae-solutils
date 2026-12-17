@@ -22,6 +22,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -56,6 +57,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def navigate(self, filesystem_path):
             self.throw_if_invalid_instance(filesystem_path, (str, _pathlib().Path))
                

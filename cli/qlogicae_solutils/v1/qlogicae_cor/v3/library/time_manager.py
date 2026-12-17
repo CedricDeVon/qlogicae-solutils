@@ -28,24 +28,29 @@ def _allocate():
             self.construct()
 
         @property
+        @AbstractManager().apply_method_decorator()
         def current_iso8601_date(self):
             return _datetime().date.today().strftime(
                 "%Y-%m-%d",
             )
 
         @property
+        @AbstractManager().apply_method_decorator()
         def current_nanosecond(self):
             return _time().time_ns()
 
         @property
+        @AbstractManager().apply_method_decorator()
         def current_microsecond(self):
             return self.current_nanosecond // 1_000
 
         @property
+        @AbstractManager().apply_method_decorator()
         def current_millisecond(self):
             return self.current_nanosecond // 1_000_000
 
         @property
+        @AbstractManager().apply_method_decorator()
         def current_second(self):
             return _datetime().now(
                 _TimeZoneManager()
@@ -54,6 +59,7 @@ def _allocate():
             ).second
 
         @property
+        @AbstractManager().apply_method_decorator()
         def current_minute(self):
             return _datetime().now(
                 _TimeZoneManager()
@@ -62,6 +68,7 @@ def _allocate():
             ).minute
 
         @property
+        @AbstractManager().apply_method_decorator()
         def current_hour(self):
             return _datetime().now(
                 _TimeZoneManager()
@@ -70,6 +77,7 @@ def _allocate():
             ).hour
 
         @property
+        @AbstractManager().apply_method_decorator()
         def current_day(self):
             return _datetime().now(
                 _TimeZoneManager()
@@ -78,10 +86,12 @@ def _allocate():
             ).day
 
         @property
+        @AbstractManager().apply_method_decorator()
         def current_week(self):
             return _datetime().now().isocalendar().week
 
         @property
+        @AbstractManager().apply_method_decorator()
         def current_month(self):
             return _datetime().now(
                 _TimeZoneManager()
@@ -90,6 +100,7 @@ def _allocate():
             ).month
 
         @property
+        @AbstractManager().apply_method_decorator()
         def current_year(self):
             return _datetime().now(
                 _TimeZoneManager()
@@ -98,21 +109,25 @@ def _allocate():
             ).year
 
         @property
+        @AbstractManager().apply_method_decorator()
         def current_decade(self):
             return self.current_year // 10
 
         @property
+        @AbstractManager().apply_method_decorator()
         def current_century(self):
             return (
                 self.current_year - 1
             ) // 100 + 1
 
         @property
+        @AbstractManager().apply_method_decorator()
         def current_millenium(self):
             return (
                 self.current_year - 1
             ) // 1000 + 1
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -172,6 +187,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def calculate_elapsed_time(
             self,
             start,
@@ -186,6 +202,7 @@ def _allocate():
                 time_unit,
             )
 
+        @AbstractManager().apply_method_decorator()
         def calculate_duration_time(
             self,
             start,
@@ -201,6 +218,7 @@ def _allocate():
                 time_unit,
             )
 
+        @AbstractManager().apply_method_decorator()
         def convert_time_unit(
             self,
             value,

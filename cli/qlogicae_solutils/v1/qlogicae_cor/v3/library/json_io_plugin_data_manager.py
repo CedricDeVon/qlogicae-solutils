@@ -17,6 +17,7 @@ def _allocate():
                 "sub_root_key_path": "json"
             })
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def setup_plugin_data(self):
             return (
                 self.base_setup_plugin_data({
@@ -31,6 +32,7 @@ def _allocate():
                 })
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_options(self):
             value = (
                 self.read_one_data(
@@ -44,6 +46,7 @@ def _allocate():
             return value
 
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_option(self, key):
             self.throw_if_invalid_instance(
                 key, (str)
@@ -60,6 +63,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_valid_file_extensions(self):
             value = (
                 self.read_one_data(
@@ -72,6 +76,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_is_ascii_format_enabled(self):
             value = (
                 self.read_one_data(
@@ -84,6 +89,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_indent_count(self):
             value = (
                 self.read_one_data(
@@ -96,6 +102,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_is_key_sortable(self):
             value = (
                 self.read_one_data(
@@ -108,6 +115,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_option(self, key, value):
             self.throw_if_invalid_instance(
                 key, (str)
@@ -120,6 +128,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_options(self, value):
             return (
                 self.write_one_data(

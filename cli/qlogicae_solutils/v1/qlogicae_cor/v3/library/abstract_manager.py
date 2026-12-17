@@ -222,7 +222,7 @@ def _allocate():
                                 )
                             })
 
-                            raise Exception("Hello World")
+                            raise Exception("Hello")
 
                         except Exception as exception:
                             debug_manager.run_checkpoint({
@@ -393,7 +393,7 @@ def _allocate():
                             f"- Inspect '{internals_configuration_filesystem_path}'.\n"
                             f"- Set 'runtime.mode' to 'debug'.\n"
                             f"- Inspect '{internals_runtime_mode_configuration_filesystem_path}'.\n"
-                            f"- Set 'debug.is_enabled' to 'true'.\n"
+                            f"- Set 'debug.is_enabled' and 'debug.log.is_enabled' to 'true'.\n"
                             f"- Relaunch the program.\n"
                         )
 

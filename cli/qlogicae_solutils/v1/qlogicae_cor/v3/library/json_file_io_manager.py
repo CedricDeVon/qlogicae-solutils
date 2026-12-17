@@ -23,6 +23,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -65,6 +66,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def read_file(self, file_path, encoding=None):
             self.throw_if_invalid_instance(file_path, (str, _pathlib().Path))
 
@@ -93,6 +95,7 @@ def _allocate():
 
             return output_data
 
+        @AbstractManager().apply_method_decorator()
         def write_file(self, file_path, data, encoding=None):
             self.throw_if_invalid_instance(file_path, (str, _pathlib().Path))
 

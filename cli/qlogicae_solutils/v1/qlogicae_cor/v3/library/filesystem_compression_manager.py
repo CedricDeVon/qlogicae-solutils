@@ -24,6 +24,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -78,6 +79,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def extract_path(
             self,
             kwargs,
@@ -135,6 +137,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def compress_paths(self, kwargs):
             self.throw_if_invalid_instance(kwargs, (dict))
 
@@ -152,6 +155,7 @@ def _allocate():
             self.throw_if_undefined(input_filesystem_paths)
             self.throw_if_undefined(output_filesystem_paths)
 
+            @AbstractManager().apply_method_decorator()
             def normalize(value):
                 if isinstance(value, (str, _pathlib().Path)):
                     return (value,)
@@ -214,9 +218,11 @@ def _allocate():
                 _re().compile(pattern) for pattern in excluded_regex_patterns
             )
 
+            @AbstractManager().apply_method_decorator()
             def absolute_path(value):
                 return _pathlib().Path(_os().path.abspath(_os().fspath(value)))
 
+            @AbstractManager().apply_method_decorator()
             def is_within(path, parent):
                 return path == parent or path.is_relative_to(parent)
 

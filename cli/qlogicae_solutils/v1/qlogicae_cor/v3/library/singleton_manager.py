@@ -16,6 +16,7 @@ def _allocate():
         _singleton_arrays = {}
 
         @classmethod
+        @AbstractManager().apply_method_decorator()
         def reset(cls):
             cls._singletons.clear()
             cls._singleton_arrays.clear()
@@ -23,6 +24,7 @@ def _allocate():
             return True
 
         @classmethod
+        @AbstractManager().apply_method_decorator()
         def read_singleton(cls, constructor):
             instance = cls._singletons.get(constructor)
 
@@ -33,6 +35,7 @@ def _allocate():
             return instance
 
         @classmethod
+        @AbstractManager().apply_method_decorator()
         def get_singleton_from_pool(
             cls,
             constructor,
@@ -55,16 +58,6 @@ def _allocate():
                 cls._singleton_arrays[constructor] = instances
 
             return instances[abs(index) % instance_count]
-
-        @classmethod
-        def setup(cls, kwargs):
-            return True
-
-        @classmethod
-        def shutdown(cls):
-            cls.reset()
-
-            return True
 
 
     _SingletonManager = __SingletonManager

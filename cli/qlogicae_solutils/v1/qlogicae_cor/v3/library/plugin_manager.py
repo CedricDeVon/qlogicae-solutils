@@ -25,40 +25,48 @@ def _allocate():
         )
 
         @property
+        @AbstractManager().apply_method_decorator()
         def is_registered_plugin_check_enabled(self):
             return self._is_registered_plugin_check_enabled
 
         @is_registered_plugin_check_enabled.setter
+        @AbstractManager().apply_method_decorator()
         def is_registered_plugin_check_enabled(self, value):
             self.throw_if_invalid_instance(value, (bool))
 
             self._is_registered_plugin_check_enabled = value
 
         @property
+        @AbstractManager().apply_method_decorator()
         def registered_plugins_on_setup(self):
             return self._registered_plugins_on_setup
 
         @registered_plugins_on_setup.setter
+        @AbstractManager().apply_method_decorator()
         def registered_plugins_on_setup(self, value):
             self.throw_if_invalid_instance(value, (set))
 
             self._registered_plugins_on_setup = value
 
         @property
+        @AbstractManager().apply_method_decorator()
         def registered_plugins_on_run(self):
             return self._registered_plugins_on_run
 
         @registered_plugins_on_run.setter
+        @AbstractManager().apply_method_decorator()
         def registered_plugins_on_run(self, value):
             self.throw_if_invalid_instance(value, (set))
 
             self._registered_plugins_on_run = value
 
         @property
+        @AbstractManager().apply_method_decorator()
         def registered_plugins_on_shutdown(self):
             return self._registered_plugins_on_shutdown
 
         @registered_plugins_on_shutdown.setter
+        @AbstractManager().apply_method_decorator()
         def registered_plugins_on_shutdown(self, value):
             self.throw_if_invalid_instance(value, (set))
 
@@ -69,6 +77,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -111,18 +120,23 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def read_is_registered_plugin_check_enabled(self):
             return self._is_registered_plugin_check_enabled
 
+        @AbstractManager().apply_method_decorator()
         def read_registered_plugins_on_setup(self):
             return self._registered_plugins_on_setup
 
+        @AbstractManager().apply_method_decorator()
         def read_registered_plugins_on_run(self):
             return self._registered_plugins_on_run
 
+        @AbstractManager().apply_method_decorator()
         def read_registered_plugins_on_shutdown(self):
             return self._registered_plugins_on_shutdown
 
+        @AbstractManager().apply_method_decorator()
         def run(self, kwargs):
             self.throw_if_invalid_instance(kwargs, (dict))
 
@@ -176,6 +190,7 @@ def _allocate():
 
             return result
 
+        @AbstractManager().apply_method_decorator()
         def export_plugins(self, kwargs):
             self.throw_if_invalid_instance(kwargs, (dict))
 
@@ -201,6 +216,7 @@ def _allocate():
 
             return plugin_items
 
+        @AbstractManager().apply_method_decorator()
         def write_export_plugin_kwargs(self, kwargs):
             self.throw_if_invalid_instance(kwargs, (dict))
 
@@ -252,6 +268,7 @@ def _allocate():
 
             return kwargs
 
+        @AbstractManager().apply_method_decorator()
         def setup_plugins(self):
             return (
                 self.run_method_plugins(
@@ -259,6 +276,7 @@ def _allocate():
                 )
             )
 
+        @AbstractManager().apply_method_decorator()
         def run_plugins(self):
             return (
                 self.run_method_plugins(
@@ -266,6 +284,7 @@ def _allocate():
                 )
             )
 
+        @AbstractManager().apply_method_decorator()
         def shutdown_plugins(self):
             return (
                 self.run_method_plugins(
@@ -274,6 +293,7 @@ def _allocate():
                 )
             )
 
+        @AbstractManager().apply_method_decorator()
         def run_method_plugins(
             self,
             callback,
@@ -310,6 +330,7 @@ def _allocate():
 
             return result
 
+        @AbstractManager().apply_method_decorator()
         def setup_plugin(
             self,
             plugin_item,
@@ -330,6 +351,7 @@ def _allocate():
                 )
             )
 
+        @AbstractManager().apply_method_decorator()
         def run_plugin(
             self,
             plugin_item,
@@ -350,6 +372,7 @@ def _allocate():
                 )
             )
 
+        @AbstractManager().apply_method_decorator()
         def shutdown_plugin(
             self,
             plugin_item,
@@ -370,6 +393,7 @@ def _allocate():
                 )
             )
 
+        @AbstractManager().apply_method_decorator()
         def run_optional_registered_plugin_check(
             self,
             plugin_item,
@@ -440,6 +464,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def run_optional_plugin_method(
             self,
             plugin_item,
@@ -468,6 +493,7 @@ def _allocate():
                 result
             )
 
+        @AbstractManager().apply_method_decorator()
         def setup_plugin_objects(self, targets):
             self.throw_if_invalid_instance(targets, (tuple, list))
 

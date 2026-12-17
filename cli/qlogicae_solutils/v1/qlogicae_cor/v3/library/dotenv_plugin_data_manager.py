@@ -17,6 +17,7 @@ def _allocate():
                 "sub_root_key_path": "dotenv"
             })
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def setup_plugin_data(self):
             return (
                 self.base_setup_plugin_data({
@@ -30,6 +31,7 @@ def _allocate():
                 })
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_environment_variables(self):
             value = (
                 self.read_one_data(
@@ -40,6 +42,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def read_environment_variable(self, variable_name):
             self.throw_if_invalid_instance(variable_name, (str))
 
@@ -52,6 +55,7 @@ def _allocate():
 
             return value
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_environment_variables(self, value):
             self.throw_if_invalid_instance(value, (str))
 
@@ -62,6 +66,7 @@ def _allocate():
                 )
             )
 
+        @AbstractPluginDataManager().apply_method_decorator()
         def write_environment_variable(self, key, value):
             self.throw_if_invalid_instance(key, (str))
             self.throw_if_invalid_instance(value, (str))

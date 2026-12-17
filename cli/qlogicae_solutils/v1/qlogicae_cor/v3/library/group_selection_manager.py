@@ -14,6 +14,7 @@ def _allocate():
         def __init__(self):
             super().__init__()
 
+        @AbstractManager().apply_method_decorator()
         def flatten_group(
             self,
             target,

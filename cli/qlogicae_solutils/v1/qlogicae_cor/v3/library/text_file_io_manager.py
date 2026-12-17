@@ -21,6 +21,7 @@ def _allocate():
 
             self.construct()
 
+        @AbstractManager().apply_method_decorator()
         def read_file(self, file_path):
             path = _pathlib().Path(file_path)
 
@@ -34,6 +35,7 @@ def _allocate():
 
             return output_data
 
+        @AbstractManager().apply_method_decorator()
         def construct(self):
             global _ImportManager
 
@@ -62,6 +64,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def write_file(
             self,
             file_path,

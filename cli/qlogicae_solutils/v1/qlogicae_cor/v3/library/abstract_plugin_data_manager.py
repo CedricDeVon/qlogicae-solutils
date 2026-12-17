@@ -26,30 +26,36 @@ def _allocate():
             self.base_construct(kwargs)
 
         @property
+        @AbstractManager().apply_method_decorator()
         def main_root_key_path(self):
             return self._main_root_key_path
 
         @main_root_key_path.setter
+        @AbstractManager().apply_method_decorator()
         def main_root_key_path(self, value):
             self.throw_if_invalid_instance(value, (tuple, list))
 
             self._main_root_key_path = value
 
         @property
+        @AbstractManager().apply_method_decorator()
         def sub_root_key_path(self):
             return self._sub_root_key_path
 
         @sub_root_key_path.setter
+        @AbstractManager().apply_method_decorator()
         def sub_root_key_path(self, value):
             self.throw_if_invalid_instance(value, (tuple, list))
 
             self._sub_root_key_path = value
 
+        @AbstractManager().apply_method_decorator()
         def read_root_key_path(self):
             return (
                 f"{self._main_root_key_path}_{self._sub_root_key_path}"
             )
 
+        @AbstractManager().apply_method_decorator()
         def base_construct(self, kwargs):
             self.throw_if_invalid_instance(kwargs, (dict))
 
@@ -88,6 +94,7 @@ def _allocate():
 
             return True
 
+        @AbstractManager().apply_method_decorator()
         def base_setup_plugin_data(self, kwargs):
             self.throw_if_invalid_instance(kwargs, (dict))
 
@@ -104,6 +111,7 @@ def _allocate():
                     })
             )
 
+        @AbstractManager().apply_method_decorator()
         def read_callback(self, callback_name):
             data = (
                 self.read_one_data(
@@ -115,6 +123,7 @@ def _allocate():
                 data
             )
 
+        @AbstractManager().apply_method_decorator()
         def read_all_data(
             self
         ):
@@ -130,6 +139,7 @@ def _allocate():
                 data
             )
 
+        @AbstractManager().apply_method_decorator()
         def read_one_data(
             self,
             key_path,
@@ -149,6 +159,7 @@ def _allocate():
                 data
             )
 
+        @AbstractManager().apply_method_decorator()
         def write_all_data(
             self,
             value
@@ -167,6 +178,7 @@ def _allocate():
                 result
             )
 
+        @AbstractManager().apply_method_decorator()
         def write_one_data(
             self,
             key_path,
@@ -189,6 +201,7 @@ def _allocate():
                 result
             )
 
+        @AbstractManager().apply_method_decorator()
         def remove_one_data(
             self,
             key_path,
@@ -209,6 +222,7 @@ def _allocate():
                 result
             )
 
+        @AbstractManager().apply_method_decorator()
         def remove_all_data(
             self,
         ):
