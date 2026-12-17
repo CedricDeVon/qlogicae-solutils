@@ -123,7 +123,8 @@ def _allocate():
             return True
 
         @AbstractManager().apply_method_decorator()
-        def run_workflow_selections(self, kwargs):        
+        def run_workflow_selections(self, kwargs): 
+            @AbstractManager().apply_method_decorator()
             def handle_pre_execution(kwargs, workflow_name="", job_name=""):
                 workflow_selection_delay = (
                     workflow_plugin_data_manager
@@ -163,6 +164,7 @@ def _allocate():
 
                 return True
 
+            @AbstractManager().apply_method_decorator()
             def handle_warnings(kwargs, workflow_name="", job_name=""):
                 callbacks = (
                     workflow_plugin_data_manager
@@ -188,6 +190,7 @@ def _allocate():
 
                 return True
 
+            @AbstractManager().apply_method_decorator()
             def handle_post_execution(kwargs, result, workflow_name="", job_name=""):        
                 callbacks = (
                     workflow_plugin_data_manager
@@ -238,6 +241,7 @@ def _allocate():
 
                 return True
 
+            @AbstractManager().apply_method_decorator()
             def handle_platform_support_evaluation(
                 kwargs,                
                 workflow_name="",
@@ -308,6 +312,7 @@ def _allocate():
 
                 return True
 
+            @AbstractManager().apply_method_decorator()
             def handle_is_enabled_evaluation(
                 kwargs,
                 workflow_name="",
@@ -338,6 +343,7 @@ def _allocate():
                 
                 return True
 
+            @AbstractManager().apply_method_decorator()
             def handle_targets_kwargs(
                 kwargs,
             ):
@@ -357,6 +363,7 @@ def _allocate():
                 
                 return selections
 
+            @AbstractManager().apply_method_decorator()
             def handle_macros_kwargs(
                 kwargs,
             ):
@@ -373,6 +380,7 @@ def _allocate():
 
                 return workflow_macros
 
+            @AbstractManager().apply_method_decorator()
             def handle_root_data(
                 kwargs,
             ):
@@ -391,6 +399,7 @@ def _allocate():
 
                 return root_data
 
+            @AbstractManager().apply_method_decorator()
             def handle_selection(
                 kwargs,
             ):
@@ -413,6 +422,7 @@ def _allocate():
 
                 return selections
 
+            @AbstractManager().apply_method_decorator()
             def handle_filesystem_path(
                 kwargs,
             ):
@@ -430,6 +440,7 @@ def _allocate():
 
                 return True
 
+            @AbstractManager().apply_method_decorator()
             def handle_macros(
                 kwargs,
             ):
@@ -447,6 +458,7 @@ def _allocate():
 
                 return True
 
+            @AbstractManager().apply_method_decorator()
             def handle_workflow_selection(
                 target,
             ):
@@ -470,6 +482,7 @@ def _allocate():
                 
                 return workflow_selection
 
+            @AbstractManager().apply_method_decorator()
             def handle_workflow_selection_jobs(
                 kwargs,
                 workflow_name="",
@@ -496,6 +509,7 @@ def _allocate():
                 
                 return workflow_selection_jobs
 
+            @AbstractManager().apply_method_decorator()
             def handle_workflow_selection_job_name(
                 kwargs,
                 current_job_count,
@@ -516,6 +530,7 @@ def _allocate():
 
                 return workflow_selection_job_name
 
+            @AbstractManager().apply_method_decorator()
             def handle_workflow_selection_job_run(
                 kwargs,
                 workflow_name="",
@@ -535,6 +550,7 @@ def _allocate():
 
                 return workflow_selection_job_run
 
+            @AbstractManager().apply_method_decorator()
             def handle_workflow_selection_target_evaluation(
                 kwargs
             ):
