@@ -180,7 +180,9 @@ def _allocate():
             def decorator(method):                
                 if (
                     internals_configuration_manager
-                        .read_debug_is_enabled()
+                        .is_debugging_enabled(
+                            method
+                        )
                 ):
                     debug_manager = (
                         _DebugManager()
@@ -221,8 +223,6 @@ def _allocate():
                                     ) or "checkpoint reached"
                                 )
                             })
-
-                            raise Exception("Hello")
 
                         except Exception as exception:
                             debug_manager.run_checkpoint({
@@ -284,7 +284,9 @@ def _allocate():
             def decorator(method):                
                 if (
                     internals_configuration_manager
-                        .read_debug_is_enabled()
+                        .is_debugging_enabled(
+                            method
+                        )
                 ):
                     debug_manager = (
                         _DebugManager()

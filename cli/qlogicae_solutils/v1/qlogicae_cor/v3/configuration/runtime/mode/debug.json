@@ -31,7 +31,7 @@
             "is_enabled": true,
             "pagination": {
                 "is_enabled": false,
-                "count": 100
+                "count": 10
             },
             "properties": [            
                 {
@@ -135,7 +135,7 @@
                     "end": {
                         "is_enabled": true,
                         "type": "text",
-                        "format": "[ ${{ runtime_mode }} | ${{ timestamp_datetime }} | ${{ checkpoint_type }} ]     ${{ module_name }}.${{ class_name }}.${{ method_name }}()   [ ${{ runtime_duration }} ms ]",
+                        "format": "[ ${{ runtime_mode }} | ${{ timestamp_datetime }} |  ${{ checkpoint_type }}  ]   ${{ module_name }}.${{ class_name }}.${{ method_name }}()   [ ${{ runtime_duration }} ms ]",
                         "properties": [
                             "runtime_mode",
                             "timestamp_datetime",
@@ -201,7 +201,16 @@
         },
         "report": {
             "is_enabled": true            
-        } 
+        },
+        "decorator": {
+            "filter": {
+                "is_enabled": true,
+                "included": [
+                    "qlogicae_solutils"
+                ],
+                "excluded": []
+            }
+        }
     },
     "import": {
         "is_pre_allocated": false

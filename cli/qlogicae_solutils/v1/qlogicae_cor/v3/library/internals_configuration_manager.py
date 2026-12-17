@@ -2,6 +2,7 @@ __all__ = (
     "InternalsConfigurationManager",
 )
 
+_re = None
 _time = None
 _pathlib = None
 _InternalsConfigurationManager = None
@@ -188,10 +189,15 @@ def _allocate():
             )
             import pathlib
             import time
+            import re
             
             global _RedundantImplementationManager
-            global _time            
+            global _time      
+            global _re      
             
+            _re = (
+                re
+            )
             _time = (
                 time
             )
@@ -758,6 +764,101 @@ def _allocate():
         def read_debug_filter_excluded(self):
             value = (
                 (((self.read_debug_log_data())
+                    .get("filter", {}) or {})
+                    .get("excluded", tuple()) or tuple())
+            )
+            redundant_implementation_manager = (
+                _RedundantImplementationManager()
+                    .read_singleton()
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                value, (tuple, list)
+            )
+
+            return value
+
+        def is_debugging_enabled(self, method):
+            if not self.read_debug_decorator_filter_is_enabled():
+                return True
+
+            redundant_implementation_manager = (
+                _RedundantImplementationManager()
+                    .read_singleton()
+            )
+            redundant_implementation_manager.throw_if_invalid_callable(
+                method
+            )
+
+            reference = (
+                f"{method.__module__}."
+                f"{method.__qualname__.rsplit(".", 1)[0].split(".")[-1]}."
+                f"{method.__name__}"
+            )
+
+            included_items = self.read_debug_decorator_filter_included()
+            if included_items and not (
+                any(
+                    _re.search(
+                        included_item,
+                        reference,
+                    ) is not None
+                    for included_item in included_items
+                )
+            ):
+                return False
+
+            excluded_items = self.read_debug_decorator_filter_excluded()
+            if excluded_items and (
+                any(
+                    _re.search(
+                        excluded_item,
+                        reference,
+                    ) is not None
+                    for excluded_item in excluded_items
+                )
+            ):
+                return False
+
+            return True
+
+        def read_debug_decorator_filter_is_enabled(self):
+            value = (
+                ((self._runtime_mode_data.get("debug", {})
+                    .get("decorator", {}) or {})
+                    .get("filter", {}) or {})
+                    .get("is_enabled", True)
+            )
+            redundant_implementation_manager = (
+                _RedundantImplementationManager()
+                    .read_singleton()
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                value, (bool)
+            )
+
+            return value
+
+        def read_debug_decorator_filter_included(self):
+            value = (
+                (((self._runtime_mode_data.get("debug", {})
+                    .get("decorator", {}) or {})
+                    .get("filter", {}) or {})
+                    .get("included", tuple()) or tuple())
+            )
+            redundant_implementation_manager = (
+                _RedundantImplementationManager()
+                    .read_singleton()
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                value, (tuple, list)
+            )
+
+            return value
+
+        def read_debug_decorator_filter_excluded(self):
+            value = (
+                (((self._runtime_mode_data.get("debug", {})
+                    .get("decorator", {}) or {})
                     .get("filter", {}) or {})
                     .get("excluded", tuple()) or tuple())
             )
