@@ -32,7 +32,7 @@ def _allocate():
                 _ImportManager = (
                     ImportManager
                 )
-                _TextIoPluginataManager = (
+                _TextIoPluginDataManager = (
                     _ImportManager()
                         .read_singleton()
                         .import_module(
