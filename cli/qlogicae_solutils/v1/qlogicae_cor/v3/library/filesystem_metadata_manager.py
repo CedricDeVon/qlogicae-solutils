@@ -21,6 +21,8 @@ def _allocate():
     from .abstract_manager import AbstractManager
 
     class __FilesystemMetadataManager(AbstractManager()):
+        __slots__ = ()
+        
         def __init__(self):
             super().__init__()
 

@@ -34,15 +34,6 @@ def _allocate():
         },
         {
             "level": 1,
-            "root_key_path": "qlogicae_cor_v3_text_encoding",
-            "data": {
-                "options": {
-                    "selected_encoding_type": "utf-8",  
-                }
-            },
-        },
-        {
-            "level": 1,
             "root_key_path": "qlogicae_cor_v3_command",
             "data": {
                 "is_parser_enabled": True,
@@ -71,7 +62,15 @@ def export_plugin():
 
     return _data
 
-
+# {
+#     "level": 1,
+#     "root_key_path": "qlogicae_cor_v3_text_encoding",
+#     "data": {
+#         "options": {
+#             "selected_encoding_type": "utf-8",  
+#         }
+#     },
+# },
 # {
 #     "level": 1,
 #     "root_key_path": "qlogicae_cor_v3_debug",

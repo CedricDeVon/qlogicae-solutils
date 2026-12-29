@@ -119,6 +119,22 @@ def _allocate():
     "member": "FilesystemPluginManager",
 },
 {
+    "path": "qlogicae_cor.v3.library.ansi_plugin_manager",
+    "member": "AnsiPluginManager",
+},
+{
+    "path": "qlogicae_cor.v3.library.console_theme_plugin_manager",
+    "member": "ConsoleThemePluginManager",
+},
+{
+    "path": "qlogicae_cor.v3.library.console_log_display_plugin_manager",
+    "member": "ConsoleLogDisplayPluginManager",
+},
+{
+    "path": "qlogicae_cor.v3.library.console_tree_display_plugin_manager",
+    "member": "ConsoleTreeDisplayPluginManager",
+},
+{
     "path": "qlogicae_cor.v3.library.workflow_plugin_manager",
     "member": "WorkflowPluginManager",
 },

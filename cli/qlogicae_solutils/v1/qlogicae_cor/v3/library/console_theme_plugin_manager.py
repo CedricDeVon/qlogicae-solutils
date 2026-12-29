@@ -3,7 +3,7 @@ __all__ = (
 )
 
 _ConsoleThemePluginManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _ConsoleThemePluginDataManager = None
 
@@ -15,6 +15,8 @@ def _allocate():
     from .abstract_plugin_manager import AbstractPluginManager
 
     class __ConsoleThemePluginManager(AbstractPluginManager()):
+        __slots__ = ()
+        
         def __init__(self):
             super().__init__()
 
@@ -22,17 +24,17 @@ def _allocate():
 
         @AbstractPluginManager().apply_method_decorator()
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
             global _ConsoleThemePluginDataManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager
+                _ImportManager = (
+                    ImportManager
                 )
                 _ConsoleThemePluginDataManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.console_theme_plugin_data_manager",
@@ -44,7 +46,7 @@ def _allocate():
             self.base_construct({
                 "data_manager": _ConsoleThemePluginDataManager,
                 "required_plugins_before_on_setup": {
-                    "qlogicae_cor_v3_console_theme"
+                    "qlogicae_cor_v3_ansi",
                 },
             })
 
@@ -60,3 +62,5 @@ def ConsoleThemePluginManager():
         _allocate()
 
     return _ConsoleThemePluginManager
+
+

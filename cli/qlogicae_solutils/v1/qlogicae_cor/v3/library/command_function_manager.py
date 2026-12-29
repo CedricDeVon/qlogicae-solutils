@@ -15,6 +15,8 @@ def _allocate():
     from .abstract_manager import AbstractManager
 
     class __CommandFunctionManager(AbstractManager()):
+        __slots__ = ()
+        
         def __init__(self):
             self.construct()
 

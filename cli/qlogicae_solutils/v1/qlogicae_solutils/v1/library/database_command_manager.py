@@ -7,6 +7,7 @@ _ImportManager = None
 
 _KwargsManager = None
 _ValueCacheStorageManager = None
+_ConsoleTreeDisplayManager = None
 
 
 def _allocate():
@@ -32,6 +33,7 @@ def _allocate():
 
                 global _KwargsManager
                 global _ValueCacheStorageManager
+                global _ConsoleTreeDisplayManager
 
                 _ImportManager = (
                     ImportManager()
@@ -42,6 +44,15 @@ def _allocate():
                         .import_module(
                             path="qlogicae_cor.v3.library.value_cache_storage_manager",
                             member="ValueCacheStorageManager",
+                            is_member_callable=True,
+                        )
+                )
+                _ConsoleTreeDisplayManager = (
+                    _ImportManager()
+                        .read_singleton()
+                        .import_module(
+                            path="qlogicae_cor.v3.library.console_tree_display_manager",
+                            member="ConsoleTreeDisplayManager",
                             is_member_callable=True,
                         )
                 )
@@ -65,6 +76,10 @@ def _allocate():
                 _KwargsManager()
                     .read_singleton()
             )
+            console_tree_display_manager = (
+                _ConsoleTreeDisplayManager()
+                    .read_singleton()
+            )
 
             kwargs = (
                 kwargs_manager
@@ -85,16 +100,26 @@ def _allocate():
             data = {}
             if key_path:
                 data = (
-                    value_cache_storage_manager
-                        .display_one_data(
-                            key_path=key_path
-                        )
+                    console_tree_display_manager
+                        .display_tree({
+                            "data": (
+                                value_cache_storage_manager
+                                    .read_one_data(
+                                        key_path=key_path
+                                    )
+                            )
+                        })                          
                 )
 
             else:
                 data = (
-                    value_cache_storage_manager
-                        .display_all_data()
+                    console_tree_display_manager
+                        .display_tree({
+                            "data": (
+                                value_cache_storage_manager
+                                    .read_all_data()
+                            )
+                        })                    
                 )
 
             return data

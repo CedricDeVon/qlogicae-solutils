@@ -3,7 +3,7 @@ __all__ = (
 )
 
 _AnsiPluginManager = None
-_ExternalDependencyManager = None
+_ImportManager = None
 
 _AnsiPluginDataManager = None
 
@@ -15,6 +15,8 @@ def _allocate():
     from .abstract_plugin_manager import AbstractPluginManager
 
     class __AnsiPluginManager(AbstractPluginManager()):
+        __slots__ = ()
+        
         def __init__(self):
             super().__init__()
 
@@ -22,17 +24,17 @@ def _allocate():
 
         @AbstractPluginManager().apply_method_decorator()
         def construct(self):
-            global _ExternalDependencyManager
+            global _ImportManager
             global _AnsiPluginDataManager
 
-            if not _ExternalDependencyManager:
-                from .external_dependency_manager import ExternalDependencyManager
+            if not _ImportManager:
+                from .import_manager import ImportManager
 
-                _ExternalDependencyManager = (
-                    ExternalDependencyManager
+                _ImportManager = (
+                    ImportManager
                 )
                 _AnsiPluginDataManager = (
-                    _ExternalDependencyManager()
+                    _ImportManager()
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.ansi_plugin_data_manager",
@@ -57,3 +59,8 @@ def AnsiPluginManager():
         _allocate()
 
     return _AnsiPluginManager
+
+
+
+
+

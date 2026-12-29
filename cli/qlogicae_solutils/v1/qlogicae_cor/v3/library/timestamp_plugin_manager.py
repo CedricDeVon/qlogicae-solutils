@@ -15,6 +15,8 @@ def _allocate():
     from .abstract_plugin_manager import AbstractPluginManager
 
     class __TimestampPluginManager(AbstractPluginManager()):
+        __slots__ = ()
+        
         def __init__(self):
             super().__init__()
 

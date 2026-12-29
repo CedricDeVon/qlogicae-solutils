@@ -61,6 +61,7 @@ def _allocate():
                     "qlogicae_cor_v3_filesystem_navigation",
                     "qlogicae_cor_v3_script_process",
                     "qlogicae_cor_v3_command",
+                    "qlogicae_cor_v3_console_log_display",
                 },
             })
 

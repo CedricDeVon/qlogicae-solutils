@@ -220,7 +220,7 @@
         "try_catch": {
             "is_enabled": false,
             "throw": {
-                "is_enabled": false,
+                "is_enabled": true,
                 "type": "help"
             }
         }
