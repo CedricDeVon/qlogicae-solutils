@@ -165,7 +165,7 @@
                 }
             },        
             "file": {
-                "is_enabled": false,
+                "is_enabled": true,
                 "is_immediate": false,
                 "internal": {
                     "is_enabled": true,
@@ -220,7 +220,7 @@
         "try_catch": {
             "is_enabled": false,
             "throw": {
-                "is_enabled": true,
+                "is_enabled": false,
                 "type": "help"
             }
         }

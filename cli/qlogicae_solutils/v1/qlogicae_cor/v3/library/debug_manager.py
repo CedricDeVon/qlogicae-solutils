@@ -19,6 +19,7 @@ def _allocate():
 
     class __DebugManager:
         __slots__ = (
+            "_cached_logs",
             "_checkpoint_logs",
             "_checkpoint_states",            
             "_current_pagination_count",
@@ -61,6 +62,16 @@ def _allocate():
             self.throw_if_invalid_instance(value, (tuple, list))
             
             self._checkpoint_logs = value
+
+        @property
+        def cached_logs(self):
+            return self._cached_logs
+
+        @cached_logs.setter
+        def cached_logs(self, value):
+            self.throw_if_invalid_instance(value, (dict))
+            
+            self._cached_logs = value
 
         @property
         def checkpoint_states(self):
@@ -171,6 +182,7 @@ def _allocate():
                     )                    
                 )
 
+            self._cached_logs = {}
             self._checkpoint_logs = []
             self._checkpoint_states = {}
             self._current_pagination_count = 0
@@ -386,18 +398,9 @@ def _allocate():
                 checkpoint_log, (dict)
             )
 
-            internals_configuration_manager = (
-                _InternalsConfigurationManager().read_singleton()
+            self.handle_file_outputs(
+                checkpoint_log
             )
-
-            is_immediate = (
-                internals_configuration_manager
-                    .read_debug_file_is_immediate()
-            )
-            if is_immediate:
-                self.handle_file_outputs(
-                    checkpoint_log
-                )
 
             return True
         
@@ -1449,7 +1452,6 @@ def _allocate():
             internals_configuration_manager = (
                 _InternalsConfigurationManager().read_singleton()
             )
-
             is_enabled = (
                 internals_configuration_manager
                     .read_debug_file_is_enabled()
@@ -1570,7 +1572,12 @@ def _allocate():
                                 )
                             )
 
-                            self.handle_file_output(
+                            self.handle_cached_logs_setup(
+                                format_type,
+                                current_log,
+                                full_filesystem_path
+                            )
+                            self.handle_immediate_file_output(
                                 format_type,
                                 current_log,
                                 full_filesystem_path
@@ -1675,11 +1682,46 @@ def _allocate():
                                 )
                             )
 
-                            self.handle_file_output(
+                            self.handle_cached_logs_setup(
+                                format_type,
+                                current_log,
+                                full_filesystem_path
+                            )
+                            self.handle_immediate_file_output(
                                 format_type,
                                 current_log,
                                 full_filesystem_path
                             )                         
+
+            return True
+
+        def handle_cached_checkpoint_logs(self):
+            if not self._cached_logs or not self._checkpoint_logs:
+                return True
+                
+            internals_configuration_manager = (
+                _InternalsConfigurationManager().read_singleton()
+            )
+
+            is_enabled = (
+                internals_configuration_manager
+                    .read_debug_file_is_enabled()
+            )
+            if not is_enabled:
+                return True
+
+            is_immediate = (
+                internals_configuration_manager
+                    .read_debug_file_is_immediate()
+            )
+            if is_immediate:
+                return True
+
+            for full_filesystem_path, batch_log in self._cached_logs.items():
+                self.handle_batch_file_output(
+                    full_filesystem_path,
+                    batch_log
+                )
 
             return True
 
@@ -1711,14 +1753,39 @@ def _allocate():
 
             return full_filesystem_path
 
-        def handle_file_output(self, format_type, current_log, full_filesystem_path):
+        def handle_immediate_file_output(self, format_type, current_log, full_filesystem_path):
+            internals_configuration_manager = (
+                _InternalsConfigurationManager().read_singleton()
+            )
+            is_immediate = (
+                internals_configuration_manager
+                    .read_debug_file_is_immediate()
+            )
+            if not is_immediate:
+                return True
+
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
             )   
 
             redundant_implementation_manager.throw_if_undefined(
+                format_type
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                format_type, (str)
+            )
+            redundant_implementation_manager.throw_if_not_collection_item(
+                format_type,
+                self._valid_checkpoint_log_formats
+            )
+
+            redundant_implementation_manager.throw_if_undefined(
                 current_log
             )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                current_log, (dict)
+            )
+            
             redundant_implementation_manager.throw_if_undefined(
                 full_filesystem_path
             )
@@ -1769,31 +1836,111 @@ def _allocate():
 
             return True
 
-        def handle_cached_checkpoint_logs(self):
-            if not self._checkpoint_logs:
-                return True
-                
+        def handle_batch_file_output(self, full_filesystem_path, batch_log):
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
             )   
 
+            redundant_implementation_manager.throw_if_undefined(
+                full_filesystem_path
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                full_filesystem_path, (_pathlib().Path, str)
+            )
+
+            redundant_implementation_manager.throw_if_undefined(
+                batch_log
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                batch_log, (dict)
+            )
+
+            format_type = batch_log.get("format_type")
+            log_raw = batch_log.get("log_raw")
+
+            match format_type:
+                case "json":
+                    redundant_implementation_manager.write_json_file(
+                        full_filesystem_path,
+                        log_raw,
+                    )
+
+                case "text":
+                    redundant_implementation_manager.write_text_file(
+                        full_filesystem_path,
+                        log_raw,
+                    )
+
+            return True
+
+        def handle_cached_logs_setup(self, format_type, current_log, full_filesystem_path):
             internals_configuration_manager = (
                 _InternalsConfigurationManager().read_singleton()
             )
+            is_immediate = (
+                internals_configuration_manager
+                    .read_debug_file_is_immediate()
+            )
+            if is_immediate:
+                return True
 
-            for checkpoint_log in self._checkpoint_logs:            
-                redundant_implementation_manager.throw_if_undefined(
-                    checkpoint_log
-                )
-                redundant_implementation_manager.throw_if_invalid_instance(
-                    checkpoint_log, (dict)
-                )
-                
-                self.handle_file_outputs(
-                    checkpoint_log
-                )
+            redundant_implementation_manager = (
+                _RedundantImplementationManager().read_singleton()
+            )   
+
+            redundant_implementation_manager.throw_if_undefined(
+                full_filesystem_path
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                full_filesystem_path, (_pathlib().Path, str)
+            )
+
+            redundant_implementation_manager.throw_if_undefined(
+                current_log
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                current_log, (dict)
+            )
+
+            redundant_implementation_manager.throw_if_undefined(
+                format_type
+            )
+            redundant_implementation_manager.throw_if_invalid_instance(
+                format_type, (str)
+            )
+            redundant_implementation_manager.throw_if_not_collection_item(
+                format_type,
+                self._valid_checkpoint_log_formats
+            )
+
+            if full_filesystem_path not in self._cached_logs:
+                value = ""
+                self._cached_logs[full_filesystem_path] = {
+                    "format_type": format_type,
+                    "log_raw": ""
+                }
+                match format_type:
+                    case "json":
+                        value = []
+
+                    case "text":
+                        value = ""
+
+                self._cached_logs[full_filesystem_path]["log_raw"] = value
+
+            match format_type:
+                case "json":
+                    self._cached_logs[full_filesystem_path]["log_raw"].append(
+                        current_log
+                    )
+
+                case "text":
+                    self._cached_logs[full_filesystem_path]["log_raw"] += (
+                        f"{current_log}\n"
+                    )
 
             return True
+
 
     _DebugManager = __DebugManager
     _allocate = lambda: None
