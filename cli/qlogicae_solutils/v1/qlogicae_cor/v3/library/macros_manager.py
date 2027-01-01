@@ -18,7 +18,7 @@ def _allocate():
 
     class __MacrosManager(AbstractManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__()
 
@@ -34,7 +34,7 @@ def _allocate():
                 global _re
                 global _pathlib
                 global _collections_abc
-                global _MacrosPluginDataManager                
+                global _MacrosPluginDataManager
                 global _TextEncodingPluginDataManager
 
                 _ImportManager = (
@@ -69,7 +69,7 @@ def _allocate():
                         member="TextEncodingPluginDataManager",
                         is_member_callable=True
                     )
-                )                
+                )
 
             return True
 
@@ -80,7 +80,7 @@ def _allocate():
 
             return value
 
-        @AbstractManager().apply_method_decorator()                                            
+        @AbstractManager().apply_method_decorator()
         def resolve_values(self, values):
             macros_plugin_data_manager = (
                 _MacrosPluginDataManager()

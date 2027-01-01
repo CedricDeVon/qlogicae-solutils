@@ -22,7 +22,7 @@ def _allocate():
 
     class __FilesystemManager(AbstractManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__()
 
@@ -86,7 +86,7 @@ def _allocate():
 
             return True
 
-        @AbstractManager().apply_method_decorator()            
+        @AbstractManager().apply_method_decorator()
         def throw_if_filesystem_path_invalid(self, value):
             self.throw_if_invalid_instance(value, (str, _pathlib().Path))
 
@@ -112,7 +112,9 @@ def _allocate():
 
             path = _pathlib().Path(value)
 
-            self.throw_if_invalid(not path.is_dir(), f"path '{path}' is not a directory")
+            self.throw_if_invalid(
+                not path.is_dir(), f"path '{path}' is not a directory"
+            )
 
             return False
 

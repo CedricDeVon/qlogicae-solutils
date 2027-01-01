@@ -32,7 +32,7 @@ def _allocate():
         def valid_special_names(self, value):
             self.throw_if_invalid_instance(value, (set))
             self.throw_if_undefined(value)
-            
+
             self._valid_special_names = value
 
         @property
@@ -43,7 +43,7 @@ def _allocate():
         def valid_property_names(self, value):
             self.throw_if_invalid_instance(value, (set))
             self.throw_if_undefined(value)
-            
+
             self._valid_property_names = value
 
         @AbstractPluginDataManager().apply_method_decorator()
@@ -188,7 +188,7 @@ def _allocate():
                                 "foreground": "\033[39m",
                                 "background": "\033[49m",
                                 "overline": "\033[55m",
-                            }, 
+                            },
                         }
                     }
                 })
@@ -226,7 +226,7 @@ def _allocate():
             self.throw_if_undefined(data)
 
             return data
-        
+
         def read_special_clear_screen(self):
             data = (
                 self.read_one_data(
@@ -261,7 +261,7 @@ def _allocate():
             self.throw_if_invalid_instance(data, (dict))
             self.throw_if_undefined(data)
 
-            return value
+            return data
 
         def read_property_value(self, collection_name, property_name):
             self.throw_if_invalid_instance(collection_name, (str))
@@ -275,7 +275,7 @@ def _allocate():
                     ("properties", collection_name, property_name,),
                 ) or ""
             )
-            
+
             return data
 
 

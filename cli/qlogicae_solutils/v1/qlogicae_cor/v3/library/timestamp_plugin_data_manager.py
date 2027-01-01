@@ -13,7 +13,7 @@ def _allocate():
 
     class __TimestampPluginDataManager(AbstractPluginDataManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__({
                 "sub_root_key_path": "timestamp"
@@ -57,7 +57,7 @@ def _allocate():
             )
 
             self.throw_if_invalid_instance(value, (str))
-            
+
             return value
 
         @AbstractPluginDataManager().apply_method_decorator()
@@ -74,7 +74,7 @@ def _allocate():
         @AbstractPluginDataManager().apply_method_decorator()
         def write_filesystem_timestamp_format(self, value):
             self.throw_if_invalid_instance(value, (str))
-            
+
             return (
                 self.write_one_data(
                     ("options", "filesystem_timestamp_format",),

@@ -35,7 +35,7 @@ def _allocate():
         def valid_log_component_property_names(self, value):
             self.throw_if_invalid_instance(value, (set))
             self.throw_if_undefined(value)
-            
+
             self._valid_log_component_property_names = value
 
         @AbstractPluginDataManager().apply_method_decorator()
@@ -98,7 +98,7 @@ def _allocate():
                     ""
                 ) or ""
             )
-            
+
             return (
                 f"{message}"
             )
@@ -154,7 +154,7 @@ def _allocate():
                 f"{log_level} ]   "
                 f"{message}"
             )
-            
+
             return (
                 ansi_manager.apply_properties_to_text({
                     "text": text,
@@ -166,43 +166,43 @@ def _allocate():
         def setup_plugin_data(self):
             return (
                 self.base_setup_plugin_data({
-                    "data": {            
-                        "themes": {
-                            "default": {
-                                "options": {
-                                    "info": {
-                                        "format_callback": self.default_log_component_format_callback,
-                                        "ansi_properties": {
-                                            "foreground": "cyan",
-                                        }
-                                    },
-                                    "warning": {
-                                        "format_callback": self.default_log_component_format_callback,
-                                        "ansi_properties": {
-                                            "foreground": "yellow",
-                                        }                                            
-                                    },
-                                    "error": {
-                                        "format_callback": self.default_log_component_format_callback,
-                                        "ansi_properties": {
-                                            "foreground": "red",
-                                        }                                            
-                                    },
-                                    "critical": {
-                                        "format_callback": self.default_log_component_format_callback,
-                                        "ansi_properties": {
-                                            "foreground": "none",
-                                        }                                            
-                                    },
-                                    "debug": {
-                                        "format_callback": self.default_log_component_format_callback,
-                                        "ansi_properties": {
-                                            "foreground": "magenta",
-                                        }                                            
-                                    },
-                                }
-                            },
-                        },
+                    "data": {
+"themes": {
+    "default": {
+        "options": {
+            "info": {
+                "format_callback": self.default_log_component_format_callback,
+                "ansi_properties": {
+                    "foreground": "cyan",
+                }
+            },
+            "warning": {
+                "format_callback": self.default_log_component_format_callback,
+                "ansi_properties": {
+                    "foreground": "yellow",
+                }
+            },
+            "error": {
+                "format_callback": self.default_log_component_format_callback,
+                "ansi_properties": {
+                    "foreground": "red",
+                }
+            },
+            "critical": {
+                "format_callback": self.default_log_component_format_callback,
+                "ansi_properties": {
+                    "foreground": "none",
+                }
+            },
+            "debug": {
+                "format_callback": self.default_log_component_format_callback,
+                "ansi_properties": {
+                    "foreground": "magenta",
+                }
+            },
+        }
+    },
+},
                     }
                 })
             )
@@ -231,12 +231,12 @@ def _allocate():
                             self.emtpy_log_component_format_callback
                         ) or self.emtpy_log_component_format_callback
                     )
-                
+
                 case _:
                     self.throw_if_not_collection_item(
                         property_name,
                         self._valid_log_component_property_names,
-                    )            
+                    )
 
             return value
 
@@ -244,7 +244,7 @@ def _allocate():
         def read_theme_option(self, theme_name, option_name):
             self.throw_if_undefined(option_name)
             self.throw_if_invalid_instance(option_name, (str))
-            
+
             self.throw_if_undefined(theme_name)
             self.throw_if_invalid_instance(theme_name, (str))
 
@@ -272,7 +272,7 @@ def _allocate():
         def read_theme(self, key):
             self.throw_if_undefined(key)
             self.throw_if_invalid_instance(key, (str))
-            
+
             value = (
                 self.read_one_data(
                     ("themes", key,),

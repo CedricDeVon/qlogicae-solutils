@@ -38,7 +38,7 @@ def _allocate():
             redundant_implementation_manager.throw_if_invalid_instance(
                 value, (dict)
             )
-            
+
             self._macros_data = value
 
         @property
@@ -65,7 +65,7 @@ def _allocate():
         @valid_macros_data_types.setter
         def valid_macros_data_types(self, value):
             self.throw_if_invalid_instance(value, (set))
-            
+
             self._valid_macros_data_types = value
 
         @property
@@ -75,7 +75,7 @@ def _allocate():
         @valid_runtime_mode_types.setter
         def valid_runtime_mode_types(self, value):
             self.throw_if_invalid_instance(value, (set))
-            
+
             self._valid_runtime_mode_types = value
 
         @property
@@ -180,21 +180,20 @@ def _allocate():
                 "release",
                 "development",
             }
-            
+
             if _pathlib:
                 return True
 
-            from .redundant_implementation_manager import (
-                RedundantImplementationManager
-            )
             import pathlib
-            import time
             import re
-            
+            import time
+
+            from .redundant_implementation_manager import RedundantImplementationManager
+
             global _RedundantImplementationManager
-            global _time      
-            global _re      
-            
+            global _time
+            global _re
+
             _re = (
                 re
             )
@@ -207,7 +206,7 @@ def _allocate():
             _RedundantImplementationManager = (
                 RedundantImplementationManager
             )
-            
+
             self._internals_configuration_filesystem_path = (
                 self.setup_internals_configuration_filesystem_path()
             )
@@ -219,11 +218,11 @@ def _allocate():
             )
             self._runtime_mode_data = (
                 self.setup_internals_runtime_mode_configuration_data()
-            )            
+            )
             self._macros_data = (
                 self.setup_macros_data()
-            )            
-            
+            )
+
             return True
 
         def read_valid_throw_output_types(self):
@@ -243,9 +242,9 @@ def _allocate():
 
         def read_internals_runtime_mode(self):
             runtime_mode = (
-                ((self._internals_configuration_data
+                (self._internals_configuration_data
                     .get("runtime", {}) or {})
-                    .get("mode", "") or "")
+                    .get("mode", "") or ""
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
@@ -343,7 +342,7 @@ def _allocate():
                     self.read_macros_item_value(
                         macros_item, "type"
                     )
-                )                
+                )
                 name = (
                     self.read_macros_item_value(
                         macros_item, "name"
@@ -353,7 +352,7 @@ def _allocate():
                     self.read_macros_item_type_value(
                         macros_item, type_value
                     )
-                )            
+                )
 
                 macros[name] = (
                     macros_value
@@ -368,14 +367,14 @@ def _allocate():
 
         def read_macros_items(self):
             value = (
-                ((self._runtime_mode_data.get("macros", {}) or {})
-                    .get("items", tuple()) or tuple())
+                (self._runtime_mode_data.get("macros", {}) or {})
+                    .get("items", tuple()) or tuple()
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
                     .read_singleton()
             )
-            
+
             redundant_implementation_manager.throw_if_invalid_instance(
                 value, (tuple, list)
             )
@@ -411,8 +410,11 @@ def _allocate():
 
                 case "name":
                     result = (
-                        data.get(property_name, data.get("type", "")) or data.get("type", "")
-                    )                    
+                        data.get(
+                            property_name,
+                            data.get("type", "")
+                        ) or data.get("type", "")
+                    )
                     redundant_implementation_manager.throw_if_undefined(
                         result
                     )
@@ -423,7 +425,7 @@ def _allocate():
                 case "type":
                     result = (
                         data.get(property_name, "") or ""
-                    )                    
+                    )
                     redundant_implementation_manager.throw_if_undefined(
                         result
                     )
@@ -596,13 +598,13 @@ def _allocate():
 
         def read_debug_log_data(self):
             value = (
-                ((self._runtime_mode_data.get("debug", {}) or {}).get("log", {}) or {})
+                (self._runtime_mode_data.get("debug", {}) or {}).get("log", {}) or {}
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
                     .read_singleton()
             )
-            
+
             redundant_implementation_manager.throw_if_invalid_instance(
                 value, (dict)
             )
@@ -611,28 +613,32 @@ def _allocate():
 
         def read_debug_is_enabled(self):
             value = (
-                ((self._runtime_mode_data.get("debug", {}) or {}).get("is_enabled", True))
+                (
+                    self._runtime_mode_data.get(
+                        "debug", {}) or {}
+                    ).get("is_enabled", True
+                )
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
                     .read_singleton()
             )
-            
+
             redundant_implementation_manager.throw_if_invalid_instance(
                 value, (bool)
             )
-            
+
             return value
 
         def read_debug_log_is_enabled(self):
             value = (
-                ((self.read_debug_log_data()).get("is_enabled", True))
+                (self.read_debug_log_data()).get("is_enabled", True)
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
                     .read_singleton()
             )
-            
+
             redundant_implementation_manager.throw_if_invalid_instance(
                 value, (bool)
             )
@@ -669,7 +675,7 @@ def _allocate():
                 (
                     ((self.read_debug_log_data())
                         .get("file", {}) or {})
-                        .get("is_enabled", True)     
+                        .get("is_enabled", True)
                 )
             )
             redundant_implementation_manager = (
@@ -716,8 +722,8 @@ def _allocate():
 
         def read_debug_properties(self):
             value = (
-                ((self.read_debug_log_data())
-                    .get("properties", tuple()) or tuple())
+                (self.read_debug_log_data())
+                    .get("properties", tuple()) or tuple()
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -747,9 +753,9 @@ def _allocate():
 
         def read_debug_filter_included(self):
             value = (
-                (((self.read_debug_log_data())
+                ((self.read_debug_log_data())
                     .get("filter", {}) or {})
-                    .get("included", tuple()) or tuple())
+                    .get("included", tuple()) or tuple()
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -763,9 +769,9 @@ def _allocate():
 
         def read_debug_filter_excluded(self):
             value = (
-                (((self.read_debug_log_data())
+                ((self.read_debug_log_data())
                     .get("filter", {}) or {})
-                    .get("excluded", tuple()) or tuple())
+                    .get("excluded", tuple()) or tuple()
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -778,8 +784,14 @@ def _allocate():
             return value
 
         def is_debugging_enabled(self, method):
+            if (
+                not self.read_debug_is_enabled()
+            ):
+                return False
+
             if not self.read_debug_decorator_filter_is_enabled():
                 return True
+
 
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -840,10 +852,10 @@ def _allocate():
 
         def read_debug_decorator_filter_included(self):
             value = (
-                (((self._runtime_mode_data.get("debug", {})
+                ((self._runtime_mode_data.get("debug", {})
                     .get("decorator", {}) or {})
                     .get("filter", {}) or {})
-                    .get("included", tuple()) or tuple())
+                    .get("included", tuple()) or tuple()
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -857,10 +869,10 @@ def _allocate():
 
         def read_debug_decorator_filter_excluded(self):
             value = (
-                (((self._runtime_mode_data.get("debug", {})
+                ((self._runtime_mode_data.get("debug", {})
                     .get("decorator", {}) or {})
                     .get("filter", {}) or {})
-                    .get("excluded", tuple()) or tuple())
+                    .get("excluded", tuple()) or tuple()
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -872,27 +884,11 @@ def _allocate():
 
             return value
 
-        def read_debug_console_is_enabled(self):
+        def read_debug_console_formats(self):
             value = (
                 ((self.read_debug_log_data())
                     .get("console", {}) or {})
-                    .get("is_enabled", True)
-            )
-            redundant_implementation_manager = (
-                _RedundantImplementationManager()
-                    .read_singleton()
-            )
-            redundant_implementation_manager.throw_if_invalid_instance(
-                value, (bool)
-            )
-
-            return value
-
-        def read_debug_console_formats(self):
-            value = (
-                (((self.read_debug_log_data())
-                    .get("console", {}) or {})
-                    .get("formats", {}) or {})
+                    .get("formats", {}) or {}
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -909,7 +905,7 @@ def _allocate():
                 (((self.read_debug_log_data())
                     .get("console", {}) or {})
                     .get("formats", {}) or {})
-                    .get(checkpoint_type, {} or {})                    
+                    .get(checkpoint_type, {} or {})
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -923,9 +919,9 @@ def _allocate():
 
         def read_debug_console_properties(self):
             value = (
-                ((((self.read_debug_log_data())
+                (((self.read_debug_log_data())
                     .get("console", {}) or {})
-                    .get("properties", tuple())) or tuple())
+                    .get("properties", tuple())) or tuple()
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -939,9 +935,9 @@ def _allocate():
 
         def read_debug_file_properties(self):
             value = (
-                ((((self.read_debug_log_data())
+                (((self.read_debug_log_data())
                     .get("file", {}) or {})
-                    .get("properties", tuple())) or tuple())
+                    .get("properties", tuple())) or tuple()
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -949,22 +945,6 @@ def _allocate():
             )
             redundant_implementation_manager.throw_if_invalid_instance(
                 value, (tuple, list)
-            )
-
-            return value
-
-        def read_debug_file_is_enabled(self):
-            value = (
-                ((self.read_debug_log_data())
-                    .get("file", {}) or {})
-                    .get("is_enabled", True)
-            )
-            redundant_implementation_manager = (
-                _RedundantImplementationManager()
-                    .read_singleton()
-            )
-            redundant_implementation_manager.throw_if_invalid_instance(
-                value, (bool)
             )
 
             return value
@@ -987,10 +967,10 @@ def _allocate():
 
         def read_debug_file_internal_is_enabled(self):
             value = (
-                ((((self.read_debug_log_data())
+                (((self.read_debug_log_data())
                     .get("file", {}) or {})
                     .get("internal", {}) or {})
-                    .get("is_enabled", True))
+                    .get("is_enabled", True)
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -1004,10 +984,10 @@ def _allocate():
 
         def read_debug_file_internal_formats(self):
             value = (
-                ((((self.read_debug_log_data())
+                (((self.read_debug_log_data())
                     .get("file", {}) or {})
                     .get("internal", {}) or {})
-                    .get("formats", []) or [])
+                    .get("formats", []) or []
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -1021,10 +1001,10 @@ def _allocate():
 
         def read_debug_file_internal_format_folder_paths(self):
             value = (
-                ((((self.read_debug_log_data())
+                (((self.read_debug_log_data())
                     .get("file", {}) or {})
                     .get("internal", {}) or {})
-                    .get("format_folder_paths", []) or [])
+                    .get("format_folder_paths", []) or []
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -1038,10 +1018,10 @@ def _allocate():
 
         def read_debug_file_internal_custom_file_paths(self):
             value = (
-                ((((self.read_debug_log_data())
+                (((self.read_debug_log_data())
                     .get("file", {}) or {})
                     .get("internal", {}) or {})
-                    .get("custom_file_paths", []) or [])
+                    .get("custom_file_paths", []) or []
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -1055,10 +1035,10 @@ def _allocate():
 
         def read_debug_file_external_is_enabled(self):
             value = (
-                ((((self.read_debug_log_data())
+                (((self.read_debug_log_data())
                     .get("file", {}) or {})
                     .get("external", {}) or {})
-                    .get("is_enabled", True))
+                    .get("is_enabled", True)
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -1072,10 +1052,10 @@ def _allocate():
 
         def read_debug_file_external_formats(self):
             value = (
-                ((((self.read_debug_log_data())
+                (((self.read_debug_log_data())
                     .get("file", {}) or {})
                     .get("external", {}) or {})
-                    .get("formats", []) or [])
+                    .get("formats", []) or []
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -1089,10 +1069,10 @@ def _allocate():
 
         def read_debug_file_external_format_folder_paths(self):
             value = (
-                ((((self.read_debug_log_data())
+                (((self.read_debug_log_data())
                     .get("file", {}) or {})
                     .get("external", {}) or {})
-                    .get("format_folder_paths", []) or [])
+                    .get("format_folder_paths", []) or []
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -1106,10 +1086,10 @@ def _allocate():
 
         def read_debug_file_external_custom_file_paths(self):
             value = (
-                ((((self.read_debug_log_data())
+                (((self.read_debug_log_data())
                     .get("file", {}) or {})
                     .get("external", {}) or {})
-                    .get("custom_file_paths", []) or [])
+                    .get("custom_file_paths", []) or []
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -1169,10 +1149,10 @@ def _allocate():
 
         def read_decorator_try_catch_throw_is_enabled(self):
             value = (
-                ((((self._runtime_mode_data.get("decorator", {}) or {})
+                (((self._runtime_mode_data.get("decorator", {}) or {})
                     .get("try_catch", {}) or {})
                     .get("throw", {}) or {})
-                    .get("is_enabled", True))
+                    .get("is_enabled", True)
             )
             redundant_implementation_manager = (
                 _RedundantImplementationManager()
@@ -1186,10 +1166,10 @@ def _allocate():
 
         def read_decorator_try_catch_throw_type(self):
             value = (
-                ((((self._runtime_mode_data.get("decorator", {}) or {})
+                (((self._runtime_mode_data.get("decorator", {}) or {})
                     .get("try_catch", {}) or {})
                     .get("throw", {}) or {})
-                    .get("type", "exception") or "exception")               
+                    .get("type", "exception") or "exception"
             )
 
             redundant_implementation_manager = (
@@ -1199,7 +1179,7 @@ def _allocate():
             redundant_implementation_manager.throw_if_not_collection_item(
                 value,
                 self._valid_throw_output_types
-            )            
+            )
 
             return value
 

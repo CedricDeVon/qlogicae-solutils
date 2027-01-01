@@ -8,7 +8,7 @@ _ImportManager = None
 _time = None
 _datetime = None
 _TimeUnit = None
-_TimeZoneManager = None
+_TimeZonePluginDataManager = None
 
 
 def _allocate():
@@ -53,36 +53,36 @@ def _allocate():
         @AbstractManager().apply_method_decorator()
         def current_second(self):
             return _datetime().now(
-                _TimeZoneManager()
+                _TimeZonePluginDataManager()
                     .read_singleton()
-                    .selected_time_zone,
+                    .read_selected_time_zone_type(),
             ).second
 
         @property
         @AbstractManager().apply_method_decorator()
         def current_minute(self):
             return _datetime().now(
-                _TimeZoneManager()
+                _TimeZonePluginDataManager()
                     .read_singleton()
-                    .selected_time_zone,
+                    .read_selected_time_zone_type(),
             ).minute
 
         @property
         @AbstractManager().apply_method_decorator()
         def current_hour(self):
             return _datetime().now(
-                _TimeZoneManager()
+                _TimeZonePluginDataManager()
                     .read_singleton()
-                    .selected_time_zone,
+                    .read_selected_time_zone_type(),
             ).hour
 
         @property
         @AbstractManager().apply_method_decorator()
         def current_day(self):
             return _datetime().now(
-                _TimeZoneManager()
+                _TimeZonePluginDataManager()
                     .read_singleton()
-                    .selected_time_zone,
+                    .read_selected_time_zone_type(),
             ).day
 
         @property
@@ -94,18 +94,18 @@ def _allocate():
         @AbstractManager().apply_method_decorator()
         def current_month(self):
             return _datetime().now(
-                _TimeZoneManager()
+                _TimeZonePluginDataManager()
                     .read_singleton()
-                    .selected_time_zone,
+                    .read_selected_time_zone_type(),
             ).month
 
         @property
         @AbstractManager().apply_method_decorator()
         def current_year(self):
             return _datetime().now(
-                _TimeZoneManager()
+                _TimeZonePluginDataManager()
                     .read_singleton()
-                    .selected_time_zone,
+                    .read_selected_time_zone_type(),
             ).year
 
         @property
@@ -133,12 +133,12 @@ def _allocate():
 
 
             if not _ImportManager:
-                from .external_dependency_manager import ImportManager
+                from .import_manager import ImportManager
 
                 global _time
                 global _datetime
                 global _TimeUnit
-                global _TimeZoneManager
+                global _TimeZonePluginDataManager
 
                 _ImportManager = (
                     ImportManager
@@ -161,10 +161,10 @@ def _allocate():
                         is_member_callable=True,
                     )
                 )
-                _TimeZoneManager = (
+                _TimeZonePluginDataManager = (
                     _ImportManager().read_singleton().import_module(
-                        path="qlogicae_cor.v3.library.time_zone_manager",
-                        member="TimeZoneManager",
+                        path="qlogicae_cor.v3.library.time_zone_plugin_data_manager",
+                        member="TimeZonePluginDataManager",
                         is_member_callable=True,
                     )
                 )

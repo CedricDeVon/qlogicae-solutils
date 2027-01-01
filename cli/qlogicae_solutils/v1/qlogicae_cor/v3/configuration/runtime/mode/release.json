@@ -1,50 +1,49 @@
 {
     "macros": {
-        "items": [
-            {
-                "is_enabled": true,
-                "type": "timestamp_raw",
-                "name": "session_timestamp_raw"
-            },
-            {
-                "is_enabled": true,
-                "type": "timestamp_date",
-                "name": "session_timestamp_date",
-                "timezone_type": "local",
-                "timezone_format": "%Y-%m-%dT%H-%M-%S",
-                "time_unit": "ns"
-            }
-        ]
+        "items": []
     },
     "debug": {
         "is_enabled": false,
-        "pagination": {
+        "log": {
             "is_enabled": false,
-            "count": 0
-        },
-        "properties": [],
-        "console": {
-            "is_enabled": false,
-            "formats": []     
-        },        
-        "file": {
-            "is_enabled": false,
-            "is_immediate": false,
-            "internal": {
+            "pagination": {
                 "is_enabled": false,
-                "formats": [],
-                "format_folder_paths": []
+                "count": 0
             },
-            "external": {
+            "properties": [],
+            "console": {
                 "is_enabled": false,
-                "formats": [],
-                "format_folder_paths": []
+                "formats": []     
+            },        
+            "file": {
+                "is_enabled": false,
+                "is_immediate": false,
+                "internal": {
+                    "is_enabled": false,
+                    "formats": [],
+                    "format_folder_paths": []
+                },
+                "external": {
+                    "is_enabled": false,
+                    "formats": [],
+                    "format_folder_paths": []
+                }
+            },
+            "filter": {
+                "is_enabled": false,
+                "included": [],
+                "excluded": []
             }
         },
-        "filter": {
-            "is_enabled": false,
-            "included": [],
-            "excluded": []
+        "report": {
+            "is_enabled": false            
+        },
+        "decorator": {
+            "filter": {
+                "is_enabled": true,
+                "included": [],
+                "excluded": []
+            }
         }
     },
     "import": {
@@ -56,7 +55,7 @@
             "is_enabled": false,
             "throw": {
                 "is_enabled": false,
-                "type": "exception"
+                "type": "help"
             }
         }
     }

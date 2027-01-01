@@ -19,7 +19,7 @@ def _allocate():
 
     class __WorkflowPluginDataManager(AbstractPluginDataManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__({
                 "sub_root_key_path": "workflow"
@@ -110,7 +110,13 @@ def _allocate():
             )
 
         @AbstractPluginDataManager().apply_method_decorator()
-        def read_workflow_property(self, data, property_name, workflow_name="", job_name=""):
+        def read_workflow_property(
+            self,
+            data,
+            property_name,
+            workflow_name="",
+            job_name=""
+        ):
             self.throw_if_invalid_instance(workflow_name, (str))
             self.throw_if_invalid_instance(job_name, (str))
             self.throw_if_invalid_instance(property_name, (str))
@@ -295,7 +301,7 @@ def _allocate():
                         value = (
                             script_process_plugin_data_manager
                                 .read_selected_script_process_type()
-                        )                        
+                        )
 
                     self.throw_if_not_collection_item_workflow_property(
                         property_name,
@@ -304,7 +310,7 @@ def _allocate():
                         workflow_name,
                         job_name,
                     )
-                    
+
                     return value
 
                 case "encoding_type":
@@ -401,7 +407,7 @@ def _allocate():
                         workflow_name,
                         job_name,
                     )
-                    
+
                     if not value:
                         filesystem_navigation_plugin_data_manager = (
                             _FilesystemNavigationPluginDataManager()
@@ -410,7 +416,7 @@ def _allocate():
                         value = (
                             filesystem_navigation_plugin_data_manager
                                 .read_current_executing_filesystem_path()
-                        )                        
+                        )
 
                     return value
 
@@ -542,7 +548,7 @@ def _allocate():
                             workflow_name,
                             job_name,
                         )
-                        
+
                     return value
 
                 case "on_success":
@@ -557,7 +563,7 @@ def _allocate():
                             workflow_name,
                             job_name,
                         )
-                        
+
                     return value
 
                 case "on_warning":
@@ -572,7 +578,7 @@ def _allocate():
                             workflow_name,
                             job_name,
                         )
-                        
+
                     return value
 
                 case "on_failure":
@@ -587,14 +593,18 @@ def _allocate():
                             workflow_name,
                             job_name,
                         )
-                        
+
                     return value
 
                 case _:
                     raise AttributeError(
                         f"property '{property_name}', "
                         f"{f"of '{job_name}' job, " if job_name else ""}"
-                        f"{f"within '{workflow_name}' workflow, " if workflow_name else ""}"
+                        f"{
+                            f"within '{workflow_name}' workflow, "
+                            if workflow_name
+                            else ""
+                        }"
                         f"does not exist"
                     )
 
@@ -611,13 +621,17 @@ def _allocate():
                     value,
                 )
 
-            except Exception as exception:
+            except Exception:
                 raise TypeError(
                     f"value(s) of '{property_name}' property, "
                     f"{f"of '{job_name}' job, " if job_name else ""}"
-                    f"{f"within '{workflow_name}' workflow, " if workflow_name else ""}"
+                    f"{
+                        f"within '{workflow_name}' workflow, "
+                        if workflow_name
+                        else ""
+                    }"
                     f"must not be undefined"
-                )
+                ) from None
 
         @AbstractPluginDataManager().apply_method_decorator()
         def throw_if_invalid_workflow_property(
@@ -634,13 +648,17 @@ def _allocate():
                     types,
                 )
 
-            except Exception as exception:
+            except Exception:
                 raise TypeError(
                     f"value(s) of '{property_name}' property, "
                     f"{f"of '{job_name}' job, " if job_name else ""}"
-                    f"{f"within '{workflow_name}' workflow, " if workflow_name else ""}"
+                    f"{
+                        f"within '{workflow_name}' workflow, "
+                        if workflow_name
+                        else ""
+                    }"
                     f"must match with '{types}' type(s)"
-                )
+                ) from None
 
         @AbstractPluginDataManager().apply_method_decorator()
         def throw_if_invalid_callable_workflow_property(
@@ -655,13 +673,17 @@ def _allocate():
                     value,
                 )
 
-            except Exception as exception:
+            except Exception:
                 raise TypeError(
                     f"value(s) of '{property_name}' property, "
                     f"{f"of '{job_name}' job, " if job_name else ""}"
-                    f"{f"within '{workflow_name}' workflow, " if workflow_name else ""}"
+                    f"{
+                        f"within '{workflow_name}' workflow, "
+                        if workflow_name
+                        else ""
+                    }"
                     f"must match with 'funcntion' type(s)"
-                )
+                ) from None
 
         @AbstractPluginDataManager().apply_method_decorator()
         def throw_if_not_collection_item_workflow_property(
@@ -678,13 +700,13 @@ def _allocate():
                     types,
                 )
 
-            except Exception as exception:
+            except Exception:
                 raise AttributeError(
                     f"value(s) within '{property_name}' property, "
                     f"{f"of '{job_name}' job, " if job_name else ""}"
                     f"{f"of '{workflow_name}' workflow, " if workflow_name else ""}"
                     f"must match with '{types}' option(s)"
-                )
+                ) from None
 
 
     _WorkflowPluginDataManager = __WorkflowPluginDataManager

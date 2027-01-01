@@ -16,7 +16,7 @@ def _allocate():
 
     class __ScriptProcessPluginDataManager(AbstractPluginDataManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__({
                 "sub_root_key_path": "script_process"

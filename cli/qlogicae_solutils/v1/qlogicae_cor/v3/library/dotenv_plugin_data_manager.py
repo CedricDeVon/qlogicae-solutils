@@ -13,7 +13,7 @@ def _allocate():
 
     class __DotenvPluginDataManager(AbstractPluginDataManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__({
                 "sub_root_key_path": "dotenv"

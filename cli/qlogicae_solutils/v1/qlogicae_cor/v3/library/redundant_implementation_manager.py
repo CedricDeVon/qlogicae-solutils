@@ -58,63 +58,63 @@ def _allocate():
                 _ImportManager = (
                     ImportManager
                 )
-                                
+
                 _os = (
                     _ImportManager().read_singleton().import_module(
                         path="os"
-                    )       
+                    )
                 )
                 _sys = (
                     _ImportManager().read_singleton().import_module(
                         path="sys"
-                    )       
+                    )
                 )
                 _time = (
                     _ImportManager().read_singleton().import_module(
                         path="time"
-                    )       
+                    )
                 )
                 _json = (
                     _ImportManager().read_singleton().import_module(
                         path="json"
-                    )       
+                    )
                 )
                 _pathlib = (
                     _ImportManager().read_singleton().import_module(
                         path="pathlib"
-                    )       
+                    )
                 )
                 _datetime = (
                     _ImportManager().read_singleton().import_module(
                         path="datetime"
-                    )       
+                    )
                 )
                 _resource = (
                     _ImportManager().read_singleton().import_module(
                         path="resource"
-                    )       
+                    )
                 )
                 _TimeUnit = (
                     _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.time_unit",
                         member="TimeUnit",
                         is_member_callable=True
-                    )       
+                    )
                 )
                 _TimeZone = (
                     _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.time_zone",
                         member="TimeZone",
                         is_member_callable=True
-                    )       
+                    )
                 )
                 _EnumConversionValue = (
                     _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.enum_conversion_value",
                         member="EnumConversionValue",
                         is_member_callable=True
-                    )       
-                )            
+                    )
+                )
 
                 self._TIME_UNIT_TO_NANOSECONDS = {
                     _TimeUnit().NANOSECOND: 1.0,
@@ -208,7 +208,7 @@ def _allocate():
 
             return True
 
-        def read_json_file(self, target_filesystem_path):            
+        def read_json_file(self, target_filesystem_path):
             self.throw_if_invalid_instance(
                 target_filesystem_path, (str, _pathlib().Path)
             )
@@ -704,8 +704,8 @@ def _allocate():
                 _pathlib().Path(__file__).parent.parent.parent.parent.resolve()
             )
 
-        def read_rss_via_status(self):            
-            with open("/proc/self/status", "r") as file:
+        def read_rss_via_status(self):
+            with _pathlib().Path.open("/proc/self/status") as file:
                 for line in file:
                     if line.startswith("VmRSS:"):
                         return int(line.split()[1]) * 1024
@@ -713,7 +713,7 @@ def _allocate():
             return 0
 
         def read_rss_via_statm(self):
-            with open("/proc/self/statm", "r") as file:
+            with _pathlib().Path.open("/proc/self/statm") as file:
                 resident_pages = int(file.read().split()[1])
 
             return resident_pages * _os().sysconf("SC_PAGE_SIZE")
@@ -723,7 +723,7 @@ def _allocate():
 
             return usage.ru_maxrss
 
-        
+
     _RedundantImplementationManager = __RedundantImplementationManager
     _allocate = lambda: None
 

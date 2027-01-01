@@ -6,7 +6,7 @@ _ConsoleClearDisplayManager = None
 _ImportManager = None
 
 _AnsiPluginDataManager = None
-_ScriptProcessDataManager = None
+_ScriptProcessPluginDataManager = None
 
 
 def _allocate():
@@ -17,7 +17,7 @@ def _allocate():
 
     class __ConsoleClearDisplayManager(AbstractManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__()
 
@@ -30,7 +30,7 @@ def _allocate():
                 from .import_manager import ImportManager
 
                 global _AnsiPluginDataManager
-                global _ScriptProcessDataManager
+                global _ScriptProcessPluginDataManager
 
                 _ImportManager = (
                     ImportManager
@@ -42,10 +42,10 @@ def _allocate():
                         is_member_callable=True,
                     )
                 )
-                _ScriptProcessDataManager = (
+                _ScriptProcessPluginDataManager = (
                     _ImportManager().read_singleton().import_module(
-                        path="qlogicae_cor.v3.library.script_process_data_manager",
-                        member="ScriptProcessDataManager",
+                        path="qlogicae_cor.v3.library.script_process_plugin_data_manager",
+                        member="ScriptProcessPluginDataManager",
                         is_member_callable=True,
                     )
                 )
@@ -55,12 +55,12 @@ def _allocate():
         def clear_console_lines(self, count):
             self.throw_if_invalid_instance(count, (int))
 
-            script_process_data_manager = (
-                _ScriptProcessDataManager()
+            script_process_plugin_data_manager = (
+                _ScriptProcessPluginDataManager()
                     .read_singleton()
             )
             if (
-                not script_process_data_manager
+                not script_process_plugin_data_manager
                     .read_is_terminal_connection_enabled()
             ):
                 return True
@@ -79,12 +79,12 @@ def _allocate():
             return True
 
         def clear_console_screen(self):
-            script_process_data_manager = (
-                _ScriptProcessDataManager()
+            script_process_plugin_data_manager = (
+                _ScriptProcessPluginDataManager()
                     .read_singleton()
             )
             if (
-                not script_process_data_manager
+                not script_process_plugin_data_manager
                     .read_is_terminal_connection_enabled()
             ):
                 return True

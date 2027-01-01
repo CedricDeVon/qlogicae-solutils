@@ -17,7 +17,7 @@ def _allocate():
 
     class __LogLevelEnumManager(AbstractManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__()
 
@@ -28,7 +28,7 @@ def _allocate():
             global _ImportManager
 
             if not _ImportManager:
-                from .external_dependency_manager import ImportManager
+                from .import_manager import ImportManager
 
                 global _logging
                 global _EnumConversionValue

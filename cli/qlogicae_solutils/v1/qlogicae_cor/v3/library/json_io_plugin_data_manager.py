@@ -13,7 +13,7 @@ def _allocate():
 
     class __JsonIoPluginDataManager(AbstractPluginDataManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__({
                 "sub_root_key_path": "json"
@@ -122,7 +122,7 @@ def _allocate():
             self.throw_if_invalid_instance(
                 key, (str)
             )
-            
+
             return (
                 self.write_one_data(
                     ("options", key,),

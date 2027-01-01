@@ -41,10 +41,10 @@ def _allocate():
             constructor,
             instance_count,
             index,
-        ):            
-            self.throw_if_invalid(
+        ):
+            cls.throw_if_invalid(
                 instance_count <= 0,
-                f"'instance_count' must be lesser then or equal to '0'"
+                "'instance_count' must be lesser then or equal to '0'"
             )
 
             instances = cls._singleton_arrays.get(constructor)

@@ -7,7 +7,7 @@ _WorkspaceCommandManager = None
 
 _KwargsManager = None
 _FilesystemTreeManager = None
-_FilesystemNavigationDataManager = None
+_FilesystemNavigationPluginDataManager = None
 _FileEntityFilesystemTreeSetupOptions = None
 _FolderEntityFilesystemTreeSetupOptions = None
 
@@ -20,7 +20,7 @@ def _allocate():
 
     class __WorkspaceCommandManager(AbstractManager()):
         __slots__ = (
-            "_template_targets",
+            "_boilerplate_targets",
         )
 
         def __init__(self):
@@ -39,19 +39,19 @@ def _allocate():
 
                 global _KwargsManager
                 global _FilesystemTreeManager
-                global _FilesystemNavigationDataManager
+                global _FilesystemNavigationPluginDataManager
                 global _FileEntityFilesystemTreeSetupOptions
                 global _FolderEntityFilesystemTreeSetupOptions
 
                 _ImportManager = (
                     ImportManager()
                 )
-                _FilesystemNavigationDataManager = (
+                _FilesystemNavigationPluginDataManager = (
                     _ImportManager()
                         .read_singleton()
                         .import_module(
-                            path="qlogicae_cor.v3.library.filesystem_navigation_data_manager",
-                            member="FilesystemNavigationDataManager",
+                            path="qlogicae_cor.v3.library.filesystem_navigation_plugin_data_manager",
+                            member="FilesystemNavigationPluginDataManager",
                             is_member_callable=True,
                         )
                 )
@@ -92,12 +92,12 @@ def _allocate():
                         )
                 )
 
-            self._template_targets = {
+            self._boilerplate_targets = {
                 "qlogicae-solutils-v1-init": (
-                    self.run_template_target_qlogicae_solutils_v1_init
+                    self.run_boilerplate_target_qlogicae_solutils_v1_init
                 ),
                 "qlogicae-solutils-v1-init-debug": (
-                    self.run_template_target_qlogicae_solutils_v1_init_debug
+                    self.run_boilerplate_target_qlogicae_solutils_v1_init_debug
                 ),
             }
 
@@ -108,7 +108,22 @@ def _allocate():
             self.throw_if_invalid_instance(arguments, (dict, object))
             self.throw_if_undefined(arguments)
 
-            for key, _value in self._template_targets.items():
+            return True
+
+        @AbstractManager().apply_method_decorator()
+        def run_workspace_setup_template_command(self, arguments):
+            self.throw_if_invalid_instance(arguments, (dict, object))
+            self.throw_if_undefined(arguments)
+
+            result = True
+            return result
+
+        @AbstractManager().apply_method_decorator()
+        def run_workspace_show_boilerplates_command(self, arguments):
+            self.throw_if_invalid_instance(arguments, (dict, object))
+            self.throw_if_undefined(arguments)
+
+            for key, _value in self._boilerplate_targets.items():
                 if not key:
                     continue
 
@@ -117,7 +132,7 @@ def _allocate():
             return True
 
         @AbstractManager().apply_method_decorator()
-        def run_workspace_setup_template_command(self, arguments):
+        def run_workspace_setup_boilerplate_command(self, arguments):
             self.throw_if_invalid_instance(arguments, (dict, object))
             self.throw_if_undefined(arguments)
 
@@ -135,7 +150,7 @@ def _allocate():
                     continue
 
                 command = (
-                    self._template_targets
+                    self._boilerplate_targets
                         .get(
                             target,
                             None
@@ -149,9 +164,9 @@ def _allocate():
             return result
 
         @AbstractManager().apply_method_decorator()
-        def run_template_target_qlogicae_solutils_v1_init_debug(self):
+        def run_boilerplate_target_qlogicae_solutils_v1_init_debug(self):
             filesystem_navigation_data_manager = (
-                _FilesystemNavigationDataManager()
+                _FilesystemNavigationPluginDataManager()
                     .read_singleton()
             )
             filesystem_tree_manager = (
@@ -309,9 +324,9 @@ def export_plugin():
             return result
 
         @AbstractManager().apply_method_decorator()
-        def run_template_target_qlogicae_solutils_v1_init(self):
+        def run_boilerplate_target_qlogicae_solutils_v1_init(self):
             filesystem_navigation_data_manager = (
-                _FilesystemNavigationDataManager()
+                _FilesystemNavigationPluginDataManager()
                     .read_singleton()
             )
             filesystem_tree_manager = (

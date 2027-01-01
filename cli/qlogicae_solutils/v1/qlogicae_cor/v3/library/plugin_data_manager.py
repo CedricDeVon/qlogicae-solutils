@@ -44,7 +44,7 @@ def _allocate():
         @AbstractManager().apply_method_decorator()
         def plugin_items(self, value):
             self.throw_if_invalid_instance(value, (tuple, list))
-            
+
             self._plugin_items = value
 
 

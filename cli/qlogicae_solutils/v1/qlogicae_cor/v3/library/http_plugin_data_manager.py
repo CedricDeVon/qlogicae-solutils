@@ -14,10 +14,10 @@ def _allocate():
 
     class __HttpPluginDataManager(AbstractPluginDataManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__({
-                "sub_root_key_path": "hardware"
+                "sub_root_key_path": "http"
             })
 
             self.construct()

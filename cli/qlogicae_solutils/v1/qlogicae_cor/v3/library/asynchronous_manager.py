@@ -30,7 +30,7 @@ def _allocate():
 
         def __exit__(self, exc_type, exc_value, traceback):
             self.shutdown()
-    
+
         @property
         @AbstractManager().apply_method_decorator()
         def thread_executor(self):
@@ -52,7 +52,7 @@ def _allocate():
             global _ImportManager
 
             if not _ImportManager:
-                from .external_dependency_manager import ImportManager
+                from .import_manager import ImportManager
 
                 global _asyncio
                 global _threading

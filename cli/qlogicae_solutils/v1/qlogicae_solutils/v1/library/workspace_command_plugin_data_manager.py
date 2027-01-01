@@ -13,13 +13,11 @@ def _allocate():
     global _WorkspaceCommandPluginDataManager
 
     from qlogicae_cor.v3.library.abstract_plugin_data_manager import (
-        AbstractPluginDataManager
+        AbstractPluginDataManager,
     )
 
     class __WorkspaceCommandPluginDataManager(AbstractPluginDataManager()):
-        __slots__ = (
-            "_template_targets",
-        )
+        __slots__ = ()
 
         def __init__(self):
             super().__init__({
@@ -77,6 +75,31 @@ def _allocate():
                     "kwargs": { "help": "Apply operations.", },
                     "subcommands": [
                         {
+                            "name": "boilerplates",
+                            "args": (),
+                            "kwargs": { "help": "Apply boilerplates.", },
+                            "command_handler": (
+                                workspace_command_manager
+                                    .run_workspace_setup_boilerplate_command
+                            ),
+                            "arguments": [
+                                {
+                                    "args": (
+                                        "--targets",
+                                        "-t"
+                                    ),
+                                    "kwargs": {
+                                        "dest": "targets",
+                                        "help": "Boilerplate targets.",
+                                        "required": True,
+                                        "default": (),
+                                        "type": str,
+                                        "nargs": "+",
+                                    }
+                                },
+                            ]
+                        },
+                        {
                             "name": "templates",
                             "args": (),
                             "kwargs": { "help": "Apply templates.", },
@@ -108,6 +131,15 @@ def _allocate():
                     "args": (),
                     "kwargs": { "help": "Display operations.", },
                     "subcommands": [
+                        {
+                            "name": "boilerplates",
+                            "args": (),
+                            "kwargs": { "help": "Show list of boilerplates.", },
+                            "command_handler": (
+                                workspace_command_manager
+                                    .run_workspace_show_boilerplates_command
+                            ),
+                        },
                         {
                             "name": "templates",
                             "args": (),

@@ -21,7 +21,7 @@ def _allocate():
         __slots__ = (
             "_cached_logs",
             "_checkpoint_logs",
-            "_checkpoint_states",            
+            "_checkpoint_states",
             "_current_pagination_count",
             "_valid_checkpoint_log_formats",
             "_valid_format_item_property_names",
@@ -40,7 +40,7 @@ def _allocate():
         @temporary_end_checkpoint_timestamp_raw.setter
         def temporary_end_checkpoint_timestamp_raw(self, value):
             self.throw_if_invalid_instance(value, (int))
-            
+
             self._temporary_end_checkpoint_timestamp_raw = value
 
         @property
@@ -50,7 +50,7 @@ def _allocate():
         @current_pagination_count.setter
         def current_pagination_count(self, value):
             self.throw_if_invalid_instance(value, (int))
-            
+
             self._current_pagination_count = value
 
         @property
@@ -60,7 +60,7 @@ def _allocate():
         @raw_checkpoint_logs.setter
         def raw_checkpoint_logs(self, value):
             self.throw_if_invalid_instance(value, (tuple, list))
-            
+
             self._checkpoint_logs = value
 
         @property
@@ -70,7 +70,7 @@ def _allocate():
         @cached_logs.setter
         def cached_logs(self, value):
             self.throw_if_invalid_instance(value, (dict))
-            
+
             self._cached_logs = value
 
         @property
@@ -80,7 +80,7 @@ def _allocate():
         @checkpoint_states.setter
         def checkpoint_states(self, value):
             self.throw_if_invalid_instance(value, (dict))
-            
+
             self._checkpoint_states = value
 
         @property
@@ -90,7 +90,7 @@ def _allocate():
         @valid_checkpoint_log_property_types.setter
         def valid_checkpoint_log_property_types(self, value):
             self.throw_if_invalid_instance(value, (set))
-            
+
             self._valid_checkpoint_log_property_types = value
 
         @property
@@ -100,7 +100,7 @@ def _allocate():
         @valid_checkpoint_log_formats.setter
         def valid_checkpoint_log_formats(self, value):
             self.throw_if_invalid_instance(value, (set))
-            
+
             self._valid_checkpoint_log_formats = value
 
         @property
@@ -110,7 +110,7 @@ def _allocate():
         @valid_format_item_property_names.setter
         def valid_format_item_property_names(self, value):
             self.throw_if_invalid_instance(value, (set))
-            
+
             self._valid_format_item_property_names = value
 
         @property
@@ -120,7 +120,7 @@ def _allocate():
         @valid_format_item_output_property_names.setter
         def valid_format_item_output_property_names(self, value):
             self.throw_if_invalid_instance(value, (set))
-            
+
             self._valid_format_item_output_property_names = value
 
         @classmethod
@@ -150,22 +150,22 @@ def _allocate():
                 _re = (
                     _ImportManager().read_singleton().import_module(
                         path="re"
-                    )                    
+                    )
                 )
                 _time = (
                     _ImportManager().read_singleton().import_module(
                         path="time"
-                    )                    
+                    )
                 )
                 _inspect = (
                     _ImportManager().read_singleton().import_module(
                         path="inspect"
-                    )                    
+                    )
                 )
                 _pathlib = (
                     _ImportManager().read_singleton().import_module(
                         path="pathlib"
-                    )                    
+                    )
                 )
                 _InternalsConfigurationManager = (
                     _ImportManager().read_singleton().import_module(
@@ -179,7 +179,7 @@ def _allocate():
                         path="qlogicae_cor.v3.library.redundant_implementation_manager",
                         member="RedundantImplementationManager",
                         is_member_callable=True
-                    )                    
+                    )
                 )
 
             self._cached_logs = {}
@@ -189,7 +189,7 @@ def _allocate():
             self._valid_checkpoint_log_formats = {
                 "text",
                 "json",
-            }            
+            }
             self._valid_checkpoint_log_property_types = {
                 "name",
                 "macros",
@@ -223,14 +223,11 @@ def _allocate():
                 "outputs",
                 "color_raw"
             }
-            self._temporary_end_checkpoint_timestamp_raw = 0            
+            self._temporary_end_checkpoint_timestamp_raw = 0
 
             return True
 
         def setup_decorator_checkpoint_state(self, kwargs):
-            internals_configuration_manager = (
-                _InternalsConfigurationManager().read_singleton()
-            )
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
             )
@@ -258,11 +255,11 @@ def _allocate():
                 return True
 
             file_reference = (
-                (
+
                     _inspect().getfile(checkpoint_reference)
                     if checkpoint_reference
                     else ""
-                )                
+
             )
 
             module_name = ""
@@ -273,8 +270,14 @@ def _allocate():
 
             class_name = ""
             if checkpoint_reference:
+                value = (
+                    checkpoint_reference
+                        .__qualname__
+                        .rsplit(".", 1)[0]
+                        .split(".")[-1]
+                )
                 class_name = (
-                    f"{checkpoint_reference.__qualname__.rsplit(".", 1)[0].split(".")[-1]}"
+                    f"{value}"
                 )
 
             method_name = ""
@@ -327,15 +330,12 @@ def _allocate():
             self._checkpoint_states[checkpoint_reference] = checkpoint_state
 
             return True
-                
+
         def run_checkpoint(self, kwargs):
             self.handle_pre_setup_checkpoint_state()
 
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
-            )
-            internals_configuration_manager = (
-                _InternalsConfigurationManager().read_singleton()
             )
 
             redundant_implementation_manager.throw_if_undefined(
@@ -349,7 +349,7 @@ def _allocate():
                 self.setup_initial_checkpoint_state(
                     kwargs,
                 )
-            )            
+            )
             checkpoint_log = (
                 self.setup_checkpoint_log(
                     kwargs,
@@ -403,7 +403,7 @@ def _allocate():
             )
 
             return True
-        
+
         def read_run_checkpoint_kwargs_property(self, property_name, kwargs):
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
@@ -482,7 +482,7 @@ def _allocate():
             redundant_implementation_manager.throw_if_invalid_callable(
                 checkpoint_reference
             )
-            
+
             checkpoint_state = (
                 self._checkpoint_states.get(
                     checkpoint_reference,
@@ -588,7 +588,7 @@ def _allocate():
                 item_is_enabled = (
                     self.read_debug_property_item_property(
                         "is_enabled",
-                        debug_property_item, 
+                        debug_property_item,
                     )
                 )
                 if not item_is_enabled:
@@ -597,13 +597,13 @@ def _allocate():
                 debug_property_item_type = (
                     self.read_debug_property_item_property(
                         "type",
-                        debug_property_item, 
+                        debug_property_item,
                     )
                 )
                 debug_property_item_name = (
                     self.read_debug_property_item_property(
                         "name",
-                        debug_property_item, 
+                        debug_property_item,
                     )
                 )
                 value = (
@@ -613,7 +613,7 @@ def _allocate():
                         debug_property_item_type,
                         debug_property_item
                     )
-                )                   
+                )
                 checkpoint_log[debug_property_item_name] = (
                     value
                 )
@@ -627,7 +627,11 @@ def _allocate():
 
             return True
 
-        def handle_post_setup_checkpoint_state(self, checkpoint_kwargs, checkpoint_state):
+        def handle_post_setup_checkpoint_state(
+            self,
+            checkpoint_kwargs,
+            checkpoint_state
+        ):
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
             )
@@ -756,7 +760,7 @@ def _allocate():
                     )
                     redundant_implementation_manager.throw_if_invalid_instance(
                         value, (str)
-                    )                        
+                    )
 
                 case "call_count":
                     value = (
@@ -818,7 +822,7 @@ def _allocate():
                     value = (
                         internals_configuration_manager
                             .read_internals_runtime_mode()
-                    )     
+                    )
 
                 case "macros":
                     macros_name = (
@@ -833,8 +837,8 @@ def _allocate():
                     )
 
                     value = (
-                        macros.get(
-                            mecros_name, ""
+                        macros_data.get(
+                            macros_name, ""
                         ) or ""
                     )
                     redundant_implementation_manager.throw_if_undefined(
@@ -848,12 +852,12 @@ def _allocate():
                     redundant_implementation_manager.throw_if_invalid_instance(
                         value, (str)
                     )
-                
+
                 case "checkpoint_reference":
                     value = (
                         checkpoint_reference
                     )
-    
+
                 case "checkpoint_level":
                     value = (
                         checkpoint_level
@@ -862,12 +866,12 @@ def _allocate():
                 case "checkpoint_message":
                     value = (
                         checkpoint_message
-                    )        
+                    )
 
                 case "checkpoint_type":
                     value = (
                         checkpoint_type
-                    )                        
+                    )
 
                 case "runtime_duration":
                     timestamp_raw_end = (
@@ -899,7 +903,7 @@ def _allocate():
 
                     redundant_implementation_manager.throw_if_invalid_instance(
                         value, (int, float)
-                    )     
+                    )
 
                 case "runtime_duration_raw":
                     timestamp_raw_end = (
@@ -916,15 +920,15 @@ def _allocate():
                     )
                     redundant_implementation_manager.throw_if_invalid_instance(
                         value, (int, float)
-                    )                       
+                    )
 
                 case "rss_delta_status_raw":
                     value = (
-                        redundant_implementation_manager.read_rss_via_status()                
+                        redundant_implementation_manager.read_rss_via_status()
                     )
                     redundant_implementation_manager.throw_if_invalid_instance(
                         value, (int)
-                    )                        
+                    )
 
                 case "rss_delta_statm_raw":
                     value = (
@@ -932,7 +936,7 @@ def _allocate():
                     )
                     redundant_implementation_manager.throw_if_invalid_instance(
                         value, (int)
-                    )                        
+                    )
 
                 case "rss_maxrss_raw":
                     value = (
@@ -946,17 +950,25 @@ def _allocate():
                     timezone_type = (
                         debug_property_item_item.get(
                             "timezone_type",
-                            redundant_implementation_manager.read_default_timezone_type()
-                        ) or redundant_implementation_manager.read_default_timezone_type()
+                            redundant_implementation_manager
+                                .read_default_timezone_type()
+                        ) or (
+                            redundant_implementation_manager
+                                .read_default_timezone_type()
+                        )
                     )
                     redundant_implementation_manager.throw_if_invalid_instance(
                         timezone_type, (str)
-                    )                 
+                    )
                     timezone_format = (
                         debug_property_item_item.get(
                             "timezone_format",
-                            redundant_implementation_manager.read_default_timezone_format()
-                        ) or redundant_implementation_manager.read_default_timezone_format()
+                            redundant_implementation_manager
+                                .read_default_timezone_format()
+                        ) or (
+                            redundant_implementation_manager
+                                .read_default_timezone_format()
+                        )
                     )
                     redundant_implementation_manager.throw_if_invalid_instance(
                         timezone_format, (str)
@@ -964,8 +976,12 @@ def _allocate():
                     time_unit = (
                         debug_property_item_item.get(
                             "time_unit",
-                            redundant_implementation_manager.read_default_time_unit()
-                        ) or redundant_implementation_manager.read_default_time_unit()
+                            redundant_implementation_manager
+                                .read_default_time_unit()
+                        ) or (
+                            redundant_implementation_manager
+                                .read_default_time_unit()
+                        )
                     )
                     redundant_implementation_manager.throw_if_invalid_instance(
                         time_unit, (str)
@@ -1054,7 +1070,7 @@ def _allocate():
                         )
                     )
                     if filter_result:
-                        return True   
+                        return True
 
             return False
 
@@ -1127,7 +1143,7 @@ def _allocate():
             )
             if not is_enabled:
                 return True
-                
+
             checkpoint_type = (
                 checkpoint_kwargs.get(
                     "checkpoint_type"
@@ -1145,7 +1161,7 @@ def _allocate():
                     .read_debug_console_format(
                         checkpoint_type
                     )
-            )   
+            )
 
             format_is_enabled = (
                 self.read_format_item_value(
@@ -1165,7 +1181,7 @@ def _allocate():
             format_properties = (
                 self.read_format_item_value(
                     "properties",
-                    format_item,                        
+                    format_item,
                 ) or checkpoint_log.keys()
             )
             current_log = (
@@ -1200,7 +1216,7 @@ def _allocate():
 
             value = ""
             match property_name:
-                case "is_enabled":                            
+                case "is_enabled":
                     value = (
                         format_item.get(
                             property_name, True
@@ -1249,7 +1265,7 @@ def _allocate():
                         value, (tuple, list)
                     )
 
-                case "color_raw":                            
+                case "color_raw":
                     value = (
                         format_item.get(
                             property_name
@@ -1263,7 +1279,7 @@ def _allocate():
                     redundant_implementation_manager.throw_if_not_collection_item(
                         property_name,
                         self._valid_format_item_property_names
-                    )                    
+                    )
 
             return value
 
@@ -1290,7 +1306,7 @@ def _allocate():
 
             value = ""
             match property_name:
-                case "is_enabled":                            
+                case "is_enabled":
                     value = (
                         format_output_item.get(
                             property_name, True
@@ -1300,7 +1316,7 @@ def _allocate():
                         value, (bool)
                     )
 
-                case "is_overridden":                            
+                case "is_overridden":
                     value = (
                         format_output_item.get(
                             property_name, False
@@ -1362,11 +1378,17 @@ def _allocate():
                     redundant_implementation_manager.throw_if_not_collection_item(
                         property_name,
                         self._valid_format_item_output_property_names
-                    )                    
+                    )
 
             return value
 
-        def setup_checkpoint_output_log(self, checkpoint_log, format_type, format_item, format_properties):
+        def setup_checkpoint_output_log(
+            self,
+            checkpoint_log,
+            format_type,
+            format_item,
+            format_properties
+        ):
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
             )
@@ -1390,18 +1412,18 @@ def _allocate():
 
             current_log = ""
             match format_type:
-                case "text":                            
+                case "text":
                     format_value = (
                         format_item.get(
                             "format", ""
                         ) or ""
-                    )                            
+                    )
                     redundant_implementation_manager.throw_if_invalid_instance(
                         format_value, (str)
                     )
                     redundant_implementation_manager.throw_if_undefined(
                         format_value
-                    )                            
+                    )
 
                     filtered = format_value
                     for format_property in format_properties:
@@ -1429,7 +1451,7 @@ def _allocate():
                     redundant_implementation_manager.throw_if_not_collection_item(
                         format_type,
                         self._valid_checkpoint_log_formats
-                    )      
+                    )
 
             if format_color_raw:
                 current_log = (
@@ -1476,7 +1498,7 @@ def _allocate():
                 internal_formats = (
                     internals_configuration_manager
                         .read_debug_file_internal_formats()
-                )                
+                )
                 format_folder_paths = (
                     internals_configuration_manager
                         .read_debug_file_internal_format_folder_paths()
@@ -1545,7 +1567,7 @@ def _allocate():
                                 "is_enabled",
                                 format_output_item
                             )
-                        )                       
+                        )
                         if not format_output_is_enabled:
                             continue
 
@@ -1561,7 +1583,7 @@ def _allocate():
                                 format_output_item
                             )
                         )
-                        
+
                         for format_foler_path in format_folder_paths:
                             full_filesystem_path = (
                                 entry_executing_script_filesystem_path /
@@ -1581,7 +1603,7 @@ def _allocate():
                                 format_type,
                                 current_log,
                                 full_filesystem_path
-                            )                    
+                            )
 
             if file_external_is_enabled:
                 external_formats = (
@@ -1656,7 +1678,7 @@ def _allocate():
                                 "is_enabled",
                                 format_output_item
                             )
-                        )                        
+                        )
                         if not format_output_is_enabled:
                             continue
 
@@ -1671,7 +1693,7 @@ def _allocate():
                                 "file_extension",
                                 format_output_item
                             )
-                        )                                            
+                        )
 
                         for format_foler_path in format_folder_paths:
                             full_filesystem_path = (
@@ -1691,14 +1713,14 @@ def _allocate():
                                 format_type,
                                 current_log,
                                 full_filesystem_path
-                            )                         
+                            )
 
             return True
 
         def handle_cached_checkpoint_logs(self):
             if not self._cached_logs or not self._checkpoint_logs:
                 return True
-                
+
             internals_configuration_manager = (
                 _InternalsConfigurationManager().read_singleton()
             )
@@ -1725,10 +1747,15 @@ def _allocate():
 
             return True
 
-        def setup_full_filesystem_path(self, folder_path, file_name, file_extension):
+        def setup_full_filesystem_path(
+            self,
+            folder_path,
+            file_name,
+            file_extension
+        ):
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
-            )   
+            )
 
             redundant_implementation_manager.throw_if_undefined(
                 folder_path
@@ -1753,7 +1780,12 @@ def _allocate():
 
             return full_filesystem_path
 
-        def handle_immediate_file_output(self, format_type, current_log, full_filesystem_path):
+        def handle_immediate_file_output(
+            self,
+            format_type,
+            current_log,
+            full_filesystem_path
+        ):
             internals_configuration_manager = (
                 _InternalsConfigurationManager().read_singleton()
             )
@@ -1766,7 +1798,7 @@ def _allocate():
 
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
-            )   
+            )
 
             redundant_implementation_manager.throw_if_undefined(
                 format_type
@@ -1785,7 +1817,7 @@ def _allocate():
             redundant_implementation_manager.throw_if_invalid_instance(
                 current_log, (dict)
             )
-            
+
             redundant_implementation_manager.throw_if_undefined(
                 full_filesystem_path
             )
@@ -1794,7 +1826,7 @@ def _allocate():
             )
 
             match format_type:
-                case "text":                                                                        
+                case "text":
                     redundant_implementation_manager.append_text_file(
                         full_filesystem_path,
                         current_log,
@@ -1829,8 +1861,10 @@ def _allocate():
                     internals_configuration_manager.read_debug_pagination_count()
                 )
                 if self._current_pagination_count >= maximum_pagination_count:
-                    input_value = input(
-                        "> 'debug.log.pagination.is_enabled' has been set to 'true'. To continue debugging, press 'Enter'"
+                    input(
+                        "> 'debug.log.pagination.is_enabled' "
+                        "has been set to 'true'. "
+                        "To continue debugging, press 'Enter'"
                     )
                     self._current_pagination_count = 0
 
@@ -1839,7 +1873,7 @@ def _allocate():
         def handle_batch_file_output(self, full_filesystem_path, batch_log):
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
-            )   
+            )
 
             redundant_implementation_manager.throw_if_undefined(
                 full_filesystem_path
@@ -1873,7 +1907,12 @@ def _allocate():
 
             return True
 
-        def handle_cached_logs_setup(self, format_type, current_log, full_filesystem_path):
+        def handle_cached_logs_setup(
+            self,
+            format_type,
+            current_log,
+            full_filesystem_path
+        ):
             internals_configuration_manager = (
                 _InternalsConfigurationManager().read_singleton()
             )
@@ -1886,7 +1925,7 @@ def _allocate():
 
             redundant_implementation_manager = (
                 _RedundantImplementationManager().read_singleton()
-            )   
+            )
 
             redundant_implementation_manager.throw_if_undefined(
                 full_filesystem_path
@@ -1952,5 +1991,5 @@ def DebugManager():
 
     return _DebugManager
 
-                    
+
 # DebugManager().read_singleton()

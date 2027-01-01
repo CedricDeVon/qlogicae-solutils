@@ -134,7 +134,7 @@ def _allocate():
             return True
 
         @AbstractManager().apply_method_decorator()
-        def run_workflow_selections(self, kwargs): 
+        def run_workflow_selections(self, kwargs):
             @AbstractManager().apply_method_decorator()
             def handle_pre_execution(kwargs, workflow_name="", job_name=""):
                 workflow_selection_delay = (
@@ -146,7 +146,7 @@ def _allocate():
                             job_name,
                         )
                 )
-                if workflow_selection_delay:                    
+                if workflow_selection_delay:
                     script_process_delay_manager.delay_process(
                         workflow_selection_delay
                     )
@@ -202,7 +202,7 @@ def _allocate():
                 return True
 
             @AbstractManager().apply_method_decorator()
-            def handle_post_execution(kwargs, result, workflow_name="", job_name=""):        
+            def handle_post_execution(kwargs, result, workflow_name="", job_name=""):
                 callbacks = (
                     workflow_plugin_data_manager
                         .read_workflow_property(
@@ -211,7 +211,7 @@ def _allocate():
                             workflow_name,
                             job_name,
                         )
-                )    
+                )
                 callback_on_success = (
                     workflow_plugin_data_manager
                         .read_workflow_property(
@@ -254,7 +254,7 @@ def _allocate():
 
             @AbstractManager().apply_method_decorator()
             def handle_platform_support_evaluation(
-                kwargs,                
+                kwargs,
                 workflow_name="",
                 job_name="",
             ):
@@ -275,28 +275,28 @@ def _allocate():
                             kwargs,
                             "platforms_excluded",
                         )
-                )            
+                )
 
                 if (
                     not included_platforms and
                     not excluded_platforms
-                ):  
+                ):
                     return True
 
                 if (
                     excluded_platforms and
                     current_platform in excluded_platforms
-                ):              
+                ):
                     console_log_display_manager.display_log({
                         "message": (
-                            f"operation skipped. "
-                            f"platform '{current_platform}' "
-                            f"{f"of '{job_name}' job, " if job_name else ""}"
-                            f"{f"within '{workflow_name}' workflow, " if workflow_name else ""}"
-                            f"is excluded together with '{excluded_platforms}'"
+f"operation skipped. "
+f"platform '{current_platform}' "
+f"{f"of '{job_name}' job, " if job_name else ""}"
+f"{f"within '{workflow_name}' workflow, " if workflow_name else ""}"
+f"is excluded together with '{excluded_platforms}'"
                         ),
                         "log_level": "warning",
-                    })                    
+                    })
                     handle_warnings(
                         kwargs,
                         workflow_name,
@@ -310,21 +310,21 @@ def _allocate():
                 ):
                     console_log_display_manager.display_log({
                         "message": (
-                            f"operation skipped. "
-                            f"platform '{current_platform}' "
-                            f"{f"of '{job_name}' job, " if job_name else ""}"
-                            f"{f"within '{workflow_name}' workflow, " if workflow_name else ""}"
-                            f"is not included in '{included_platforms}'"
+f"operation skipped. "
+f"platform '{current_platform}' "
+f"{f"of '{job_name}' job, " if job_name else ""}"
+f"{f"within '{workflow_name}' workflow, " if workflow_name else ""}"
+f"is not included in '{included_platforms}'"
                         ),
                         "log_level": "warning",
-                    })  
+                    })
 
                     handle_warnings(
                         kwargs,
                         workflow_name,
                         job_name,
                     )
-                    return False   
+                    return False
 
                 return True
 
@@ -344,14 +344,14 @@ def _allocate():
                 if not is_enabled:
                     console_log_display_manager.display_log({
                         "message": (
-                            f"operation skipped. "
-                            "value within 'is_enabled' property "
-                            f"{f"of '{job_name}' job, " if job_name else ""}"
-                            f"{f"within '{workflow_name}' workflow, " if workflow_name else ""}"
-                            "is set to 'false'"
+f"operation skipped. "
+"value within 'is_enabled' property "
+f"{f"of '{job_name}' job, " if job_name else ""}"
+f"{f"within '{workflow_name}' workflow, " if workflow_name else ""}"
+"is set to 'false'"
                         ),
                         "log_level": "warning",
-                    })  
+                    })
 
                     handle_warnings(
                         kwargs,
@@ -359,7 +359,7 @@ def _allocate():
                         job_name,
                     )
                     return False
-                
+
                 return True
 
             @AbstractManager().apply_method_decorator()
@@ -376,12 +376,12 @@ def _allocate():
                 if not selections:
                     console_log_display_manager.display_log({
                         "message": (
-                            f"operation skipped. "
+                            "operation skipped. "
                             "no workflows have been selected"
                         ),
                         "log_level": "warning",
-                    })  
-                
+                    })
+
                 return selections
 
             @AbstractManager().apply_method_decorator()
@@ -434,11 +434,11 @@ def _allocate():
                 if not selections:
                     console_log_display_manager.display_log({
                         "message": (
-                            f"operation skipped. "
+                            "operation skipped. "
                             "no workflows have been found"
                         ),
                         "log_level": "warning",
-                    })  
+                    })
                     handle_warnings(
                         kwargs,
                     )
@@ -494,18 +494,18 @@ def _allocate():
                 if not workflow_selection:
                     console_log_display_manager.display_log({
                         "message": (
-                            f"operation skipped. "
-                            f"workflow '{target}' "
-                            "does not exist or must contain at least 1 job(s) to run"
+f"operation skipped. "
+f"workflow '{target}' "
+"does not exist or must contain at least 1 job(s) to run"
                         ),
                         "log_level": "warning",
-                    })  
+                    })
 
                     handle_warnings(
                         root_data_workflow_selection,
                         target
                     )
-                
+
                 return workflow_selection
 
             @AbstractManager().apply_method_decorator()
@@ -524,18 +524,18 @@ def _allocate():
                 if not workflow_selection_jobs:
                     console_log_display_manager.display_log({
                         "message": (
-                            f"operation skipped. "
-                            f"workflow '{workflow_name}' "
-                            "must contain at least 1 job(s) to run"
+f"operation skipped. "
+f"workflow '{workflow_name}' "
+"must contain at least 1 job(s) to run"
                         ),
                         "log_level": "warning",
-                    })  
+                    })
 
                     handle_warnings(
                         kwargs,
                         workflow_name
                     )
-                
+
                 return workflow_selection_jobs
 
             @AbstractManager().apply_method_decorator()
@@ -603,16 +603,16 @@ def _allocate():
             console_log_display_manager = (
                 _ConsoleLogDisplayManager()
                     .read_singleton()
-            )            
+            )
 
             workflow_selections = (
                 handle_targets_kwargs(
                     kwargs
                 )
             )
-            if not workflow_selections:                
+            if not workflow_selections:
                 return True
-            
+
             root_data = (
                 handle_root_data(
                     kwargs
@@ -629,35 +629,35 @@ def _allocate():
                     root_data
                 )
             )
-            if not root_data_is_enabled:                
+            if not root_data_is_enabled:
                 return True
 
             root_data_workflow_selection = (
                 handle_selection(
                     root_data
-                )                
+                )
             )
-            if not root_data_workflow_selection:                
+            if not root_data_workflow_selection:
                 return True
 
             hardware_plugin_data_manager = (
                 _HardwarePluginDataManager()
                     .read_singleton()
-            )            
+            )
 
             root_data_is_current_platform_supported = (
                 handle_platform_support_evaluation(
                     root_data,
                 )
             )
-            if not root_data_is_current_platform_supported:                
+            if not root_data_is_current_platform_supported:
                 return True
 
             filesystem_navigation_manager = (
                 _FilesystemNavigationManager()
                     .read_singleton()
-            )         
-              
+            )
+
             handle_filesystem_path(
                 root_data
             )
@@ -671,7 +671,7 @@ def _allocate():
             macros_manager = (
                 _MacrosManager()
                     .read_singleton()
-            )            
+            )
 
             if workflow_macros:
                 macros_manager.resolve_values(
@@ -680,11 +680,6 @@ def _allocate():
 
             handle_macros(
                 root_data
-            )
-
-            macros_plugin_data_manager = (
-                _MacrosPluginDataManager()
-                    .read_singleton()
             )
 
             command_plugin_data_manager = (
@@ -696,7 +691,7 @@ def _allocate():
                 _ScriptProcessDelayManager()
                     .read_singleton()
             )
- 
+
             functions = (
                 command_plugin_data_manager
                     .read_functions()
@@ -767,7 +762,7 @@ def _allocate():
                             workflow_selection_job,
                             current_job_count,
                             workflow_selection_target,
-                        )                        
+                        )
                     )
 
                     workflow_selection_job_is_enabled = (
@@ -787,7 +782,7 @@ def _allocate():
                             workflow_selection_job_name,
                         )
                     )
-                    if not workflow_selection_job_is_current_platform_supported:   
+                    if not workflow_selection_job_is_current_platform_supported:
                         continue
 
                     handle_macros(
@@ -803,7 +798,7 @@ def _allocate():
                             workflow_selection_job,
                             workflow_selection_target,
                             workflow_selection_job_name,
-                        )                        
+                        )
                     )
 
                     handle_pre_execution(
@@ -936,11 +931,11 @@ def _allocate():
 
                         script_process_result = (
                             script_process_manager.run_subprocess({
-                                "command": workflow_selection_job_run,
-                                "process_type": workflow_selection_job_process_type,
-                                "encoding_type": workflow_selection_job_encoding_type,
-                                "is_output_visible": workflow_selection_job_is_output_visible,
-                                "is_output_captured": workflow_selection_job_is_output_captured,
+"command": workflow_selection_job_run,
+"process_type": workflow_selection_job_process_type,
+"encoding_type": workflow_selection_job_encoding_type,
+"is_output_visible": workflow_selection_job_is_output_visible,
+"is_output_captured": workflow_selection_job_is_output_captured,
                             })
                         )
 
@@ -961,7 +956,7 @@ def _allocate():
                         ):
                             workflow_result = False
 
-                    current_job_count += 1         
+                    current_job_count += 1
 
                     handle_post_execution(
                         workflow_selection_job,
@@ -971,7 +966,7 @@ def _allocate():
                     )
 
                     if not workflow_result:
-                        return False         
+                        return False
 
                 handle_post_execution(
                     workflow_selection,

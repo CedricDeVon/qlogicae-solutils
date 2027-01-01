@@ -321,7 +321,7 @@ def _allocate():
                 database is None,
                 "database is not open",
             )
-            
+
             return database
 
         @AbstractManager().apply_method_decorator()

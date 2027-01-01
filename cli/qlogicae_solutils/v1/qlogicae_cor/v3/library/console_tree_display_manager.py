@@ -20,7 +20,7 @@ def _allocate():
 
     class __ConsoleTreeDisplayManager(AbstractManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__()
 
@@ -88,7 +88,7 @@ def _allocate():
             self.throw_if_invalid_instance(data, (dict))
             if not data:
                 return True
-            
+
             console_theme_plugin_data_manager = (
                 _ConsoleThemePluginDataManager()
                     .read_singleton()
@@ -137,60 +137,60 @@ def _allocate():
                     .read_component_tree_property(
                         options,
                         "is_skipped"
-                    )            
+                    )
             )
             indent_count = (
                 console_tree_display_plugin_data_manager
                     .read_component_tree_property(
                         options,
                         "indent_count"
-                    )            
+                    )
             )
             maximum_depth = (
                 console_tree_display_plugin_data_manager
                     .read_component_tree_property(
                         options,
                         "maximum_depth"
-                    )            
+                    )
             )
             vertical_space_count = (
                 console_tree_display_plugin_data_manager
                     .read_component_tree_property(
                         options,
                         "vertical_space_count"
-                    )            
+                    )
             )
             component_branch_ansi_properties = (
                 console_tree_display_plugin_data_manager
                     .read_component_tree_property(
                         options,
                         "component_branch_ansi_properties"
-                    )            
+                    )
             )
             component_key_ansi_properties = (
                 console_tree_display_plugin_data_manager
                     .read_component_tree_property(
                         options,
                         "component_key_ansi_properties"
-                    )            
+                    )
             )
             component_value_ansi_properties = (
                 console_tree_display_plugin_data_manager
                     .read_component_tree_property(
                         options,
                         "component_value_ansi_properties"
-                    )            
+                    )
             )
             component_elipses_ansi_properties = (
                 console_tree_display_plugin_data_manager
                     .read_component_tree_property(
                         options,
                         "component_elipses_ansi_properties"
-                    )            
+                    )
             )
             special_characters = (
                 ansi_plugin_data_manager
-                    .read_special_characters()            
+                    .read_special_characters()
             )
 
             active = set()
@@ -294,7 +294,7 @@ def _allocate():
                             component_branch_ansi_properties
                         )
                     })
-                )            
+                )
 
             def print_line(
                 prefixes,
@@ -670,7 +670,7 @@ def _allocate():
                                 "ansi_properties": (
                                     component_key_ansi_properties
                                 )
-                            }),                      
+                            }),
                             item,
                         )
                         for name, item in attributes.items()

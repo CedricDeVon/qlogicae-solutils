@@ -27,8 +27,8 @@ def _allocate():
         def setup_plugin_data(self):
             return (
                 self.base_setup_plugin_data({
-                    "data": {                                    
-                        "selection": "default"        
+                    "data": {
+                        "selection": "default"
                     }
                 })
             )

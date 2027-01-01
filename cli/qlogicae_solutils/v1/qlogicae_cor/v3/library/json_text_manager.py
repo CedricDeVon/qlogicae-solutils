@@ -17,7 +17,7 @@ def _allocate():
 
     class __JsonTextManager(AbstractManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__()
 

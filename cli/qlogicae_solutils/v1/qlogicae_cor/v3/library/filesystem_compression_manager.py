@@ -20,7 +20,7 @@ def _allocate():
 
     class __FilesystemCompressionManager(AbstractManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__()
 
@@ -161,7 +161,7 @@ def _allocate():
             def normalize(value):
                 if isinstance(value, (str, _pathlib().Path)):
                     return (value,)
-            
+
                 return tuple(value)
 
             input_filesystem_paths = normalize(input_filesystem_paths)

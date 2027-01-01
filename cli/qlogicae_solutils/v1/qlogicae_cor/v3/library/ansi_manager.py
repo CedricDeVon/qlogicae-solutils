@@ -21,7 +21,7 @@ def _allocate():
             self.construct()
 
         @AbstractManager().apply_method_decorator()
-        def construct(self):            
+        def construct(self):
             global _ImportManager
 
             if not _ImportManager:
@@ -147,37 +147,37 @@ def _allocate():
                 ansi_plugin_data_manager.read_property_value(
                     "foreground",
                     ansi_properties.get("foreground", "none") or "none"
-                )                
+                )
             )
             background_property_value = (
                 ansi_plugin_data_manager.read_property_value(
                     "background",
                     ansi_properties.get("background", "none") or "none"
-                )                
+                )
             )
             font_property_value = (
                 ansi_plugin_data_manager.read_property_value(
                     "font",
                     ansi_properties.get("font", "none") or "none"
-                )                
+                )
             )
             decoration_property_value = (
                 ansi_plugin_data_manager.read_property_value(
                     "decoration",
                     ansi_properties.get("decoration", "none") or "none"
-                )                
+                )
             )
             effect_property_value = (
                 ansi_plugin_data_manager.read_property_value(
                     "effect",
                     ansi_properties.get("effect", "none") or "none"
-                )                
+                )
             )
             reset_property_value = (
                 ansi_plugin_data_manager.read_property_value(
                     "reset",
                     ansi_properties.get("reset", "all") or "all"
-                )                
+                )
             )
 
             return (

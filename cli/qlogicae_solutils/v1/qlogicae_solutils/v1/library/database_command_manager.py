@@ -108,7 +108,7 @@ def _allocate():
                                         key_path=key_path
                                     )
                             )
-                        })                          
+                        })
                 )
 
             else:
@@ -119,7 +119,7 @@ def _allocate():
                                 value_cache_storage_manager
                                     .read_all_data()
                             )
-                        })                    
+                        })
                 )
 
             return data

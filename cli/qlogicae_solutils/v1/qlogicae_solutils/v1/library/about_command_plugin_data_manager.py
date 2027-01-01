@@ -13,7 +13,7 @@ def _allocate():
     global _AboutCommandPluginDataManager
 
     from qlogicae_cor.v3.library.abstract_plugin_data_manager import (
-        AbstractPluginDataManager
+        AbstractPluginDataManager,
     )
 
     class __AboutCommandPluginDataManager(AbstractPluginDataManager()):

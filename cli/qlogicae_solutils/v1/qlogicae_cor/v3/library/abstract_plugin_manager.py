@@ -51,7 +51,7 @@ def _allocate():
 
         @is_plugin_requirement_check_enabled.setter
         @AbstractManager().apply_method_decorator()
-        def is_plugin_requirement_check_enabled(self, value):        
+        def is_plugin_requirement_check_enabled(self, value):
             self.throw_if_invalid_instance(value, (set))
 
             self._is_plugin_requirement_check_enabled = value

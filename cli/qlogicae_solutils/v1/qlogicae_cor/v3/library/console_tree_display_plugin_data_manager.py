@@ -35,7 +35,7 @@ def _allocate():
         def valid_tree_component_property_names(self, value):
             self.throw_if_invalid_instance(value, (set))
             self.throw_if_undefined(value)
-            
+
             self._valid_tree_component_property_names = value
 
         @AbstractPluginDataManager().apply_method_decorator()
@@ -67,7 +67,7 @@ def _allocate():
         def setup_plugin_data(self):
             return (
                 self.base_setup_plugin_data({
-                    "data": {            
+                    "data": {
                         "themes": {
                             "default": {
                                 "options": {
@@ -79,29 +79,29 @@ def _allocate():
                                         "components": {
                                             "branch": {
                                                 "ansi_properties": {
-                                                    "foreground": "none",   
+                                                    "foreground": "none",
                                                 }
                                             },
                                             "key": {
                                                 "ansi_properties": {
-                                                    "foreground": "white",   
+                                                    "foreground": "white",
                                                 }
                                             },
                                             "value": {
                                                 "ansi_properties": {
-                                                    "foreground": "green",   
+                                                    "foreground": "green",
                                                 }
                                             },
                                             "elipses": {
                                                 "ansi_properties": {
-                                                    "foreground": "magenta",   
+                                                    "foreground": "magenta",
                                                 }
                                             },
                                         }
                                     }
                                 }
                             },
-                        },   
+                        },
                     }
                 })
             )
@@ -130,7 +130,7 @@ def _allocate():
                             4
                         ) or 4
                     )
-                
+
                 case "maximum_depth":
                     value = (
                         data.get(
@@ -138,7 +138,7 @@ def _allocate():
                             100
                         ) or 100
                     )
-                
+
                 case "vertical_space_count":
                     value = (
                         data.get(
@@ -146,7 +146,7 @@ def _allocate():
                             1
                         ) or 1
                     )
-                
+
                 case "components":
                     value = (
                         data.get(
@@ -157,7 +157,7 @@ def _allocate():
 
                 case "component_branch_ansi_properties":
                     value = (
-                        (((data.get(
+                        ((data.get(
                             "components",
                             {}
                         ) or {}).get(
@@ -166,12 +166,12 @@ def _allocate():
                         ) or {}).get(
                             "ansi_properties",
                             {}
-                        ) or {})
+                        ) or {}
                     )
 
                 case "component_key_ansi_properties":
                     value = (
-                        (((data.get(
+                        ((data.get(
                             "components",
                             {}
                         ) or {}).get(
@@ -180,12 +180,12 @@ def _allocate():
                         ) or {}).get(
                             "ansi_properties",
                             {}
-                        ) or {})
+                        ) or {}
                     )
 
                 case "component_value_ansi_properties":
                     value = (
-                        (((data.get(
+                        ((data.get(
                             "components",
                             {}
                         ) or {}).get(
@@ -194,12 +194,12 @@ def _allocate():
                         ) or {}).get(
                             "ansi_properties",
                             {}
-                        ) or {})
+                        ) or {}
                     )
 
                 case "component_elipses_ansi_properties":
                     value = (
-                        (((data.get(
+                        ((data.get(
                             "components",
                             {}
                         ) or {}).get(
@@ -208,9 +208,9 @@ def _allocate():
                         ) or {}).get(
                             "ansi_properties",
                             {}
-                        ) or {})
+                        ) or {}
                     )
-            
+
                 case _:
                     self.throw_if_not_collection_item(
                         property_name,
@@ -223,7 +223,7 @@ def _allocate():
         def read_theme_option(self, theme_name, option_name):
             self.throw_if_undefined(option_name)
             self.throw_if_invalid_instance(option_name, (str))
-            
+
             self.throw_if_undefined(theme_name)
             self.throw_if_invalid_instance(theme_name, (str))
 
@@ -245,7 +245,7 @@ def _allocate():
         ):
             self.throw_if_undefined(option_name)
             self.throw_if_invalid_instance(option_name, (str))
-            
+
             self.throw_if_undefined(theme_name)
             self.throw_if_invalid_instance(theme_name, (str))
 
@@ -283,7 +283,7 @@ def _allocate():
         def read_theme(self, key):
             self.throw_if_undefined(key)
             self.throw_if_invalid_instance(key, (str))
-            
+
             value = (
                 self.read_one_data(
                     ("themes", key,),

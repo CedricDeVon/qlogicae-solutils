@@ -254,8 +254,14 @@ def _allocate():
                 else:
                     allocated_module = _importlib.import_module(self._path)
 
-                if self._is_package and not hasattr(allocated_module, "__path__"):
-                    raise TypeError(f"'{self._package}' does not contain '{allocated_module}")
+                if self._is_package and not hasattr(
+                    allocated_module,
+                    "__path__"
+                ):
+                    raise TypeError(
+                        f"'{self._package}' "
+                        f"does not contain '{allocated_module}"
+                    )
 
                 if self._member:
                     for name in self._member.split("."):

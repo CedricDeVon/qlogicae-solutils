@@ -17,7 +17,7 @@ def _allocate():
 
     class __TextFileIoManager(AbstractManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__()
 
@@ -59,7 +59,7 @@ def _allocate():
                 _TextEncodingPluginDataManager = (
                     _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.text_encoding_plugin_data_manager",
-                        member="TextEncodingPluginManager",
+                        member="TextEncodingPluginDataManager",
                         is_member_callable=True,
                     )
                 )

@@ -19,7 +19,7 @@ def _allocate():
 
     class __DotenvManager(AbstractManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__()
 
@@ -52,7 +52,7 @@ def _allocate():
                 )
                 _DotenvPluginDataManager = (
                     _ImportManager().read_singleton().import_module(
-                        path="qlogicae_cor.v3.library.dotenv_data_manager",
+                        path="qlogicae_cor.v3.library.dotenv_plugin_data_manager",
                         member="DotenvPluginDataManager",
                         is_member_callable=True
                     )
@@ -60,7 +60,7 @@ def _allocate():
                 _TextEncodingPluginDataManager = (
                     _ImportManager().read_singleton().import_module(
                         path="qlogicae_cor.v3.library.text_encoding_plugin_data_manager",
-                        member="TextEncodingManager",
+                        member="TextEncodingPluginDataManager",
                         is_member_callable=True,
                     )
                 )
@@ -71,16 +71,16 @@ def _allocate():
         def setup(self, kwargs):
             self.throw_if_invalid_instance(kwargs, (dict))
 
-            dotenv_data_manager = (
+            dotenv_plugin_data_manager = (
                 _DotenvPluginDataManager()
                     .read_singleton()
             )
             is_override_enabled = (
-                dotenv_data_manager
+                dotenv_plugin_data_manager
                     .read_is_override_enabled()
             )
             target_filesystem_paths = (
-                dotenv_data_manager
+                dotenv_plugin_data_manager
                     .read_target_filesystem_paths()
             )
 
@@ -103,7 +103,7 @@ def _allocate():
                             data[key] = value
 
 
-            dotenv_data_manager.write_environment_variables(
+            dotenv_plugin_data_manager.write_environment_variables(
                 data
             )
 

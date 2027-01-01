@@ -13,7 +13,7 @@ def _allocate():
 
     class __PlaceholderPluginDataManager(AbstractPluginDataManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__({
                 "sub_root_key_path": "placeholder"
@@ -86,7 +86,7 @@ def _allocate():
         @AbstractPluginDataManager().apply_method_decorator()
         def write_none(self, value):
             self.throw_if_invalid_instance(value, (str))
-            
+
             return (
                 self.write_one_data(
                     ("none",),
@@ -97,7 +97,7 @@ def _allocate():
         @AbstractPluginDataManager().apply_method_decorator()
         def write_not_a_number(self, value):
             self.throw_if_invalid_instance(value, (str))
-            
+
             return (
                 self.write_one_data(
                     ("not_a_number",),
@@ -108,7 +108,7 @@ def _allocate():
         @AbstractPluginDataManager().apply_method_decorator()
         def write_redacted(self, value):
             self.throw_if_invalid_instance(value, (str))
-            
+
             return (
                 self.write_one_data(
                     ("redacted",),
@@ -119,7 +119,7 @@ def _allocate():
         @AbstractPluginDataManager().apply_method_decorator()
         def write_expunged(self, value):
             self.throw_if_invalid_instance(value, (str))
-            
+
             return (
                 self.write_one_data(
                     ("expunged",),
@@ -130,7 +130,7 @@ def _allocate():
         @AbstractPluginDataManager().apply_method_decorator()
         def write_censored(self, value):
             self.throw_if_invalid_instance(value, (str))
-            
+
             return (
                 self.write_one_data(
                     ("censored",),

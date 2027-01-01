@@ -109,7 +109,7 @@ def _allocate():
         ):
             if len(collection_1) != len(collection_2):
                 raise ValueError(
-                    f"unequal length"
+                    "unequal length"
                 )
 
             return False
@@ -166,7 +166,10 @@ def _allocate():
             return False
 
         @classmethod
-        def apply_entry_method_decorator(cls, decorator_kwargs={}):
+        def apply_entry_method_decorator(cls, decorator_kwargs=None):
+            if not decorator_kwargs:
+                decorator_kwargs = {}
+
             cls.throw_if_invalid_instance(
                 decorator_kwargs,
                 (dict)
@@ -177,7 +180,7 @@ def _allocate():
                     .read_singleton()
             )
 
-            def decorator(method):                
+            def decorator(method):
                 if (
                     internals_configuration_manager
                         .is_debugging_enabled(
@@ -190,13 +193,13 @@ def _allocate():
                     )
                     debug_manager.setup_decorator_checkpoint_state({
                         "decorator_kwargs": decorator_kwargs,
-                        "checkpoint_reference": method,   
+                        "checkpoint_reference": method,
                     })
 
                     @_functools().wraps(method)
                     def wrapper(*args, **kwargs):
                         result = True
-                        
+
                         try:
                             debug_manager.run_checkpoint({
                                 "checkpoint_level": "debug",
@@ -235,7 +238,7 @@ def _allocate():
                             })
 
                             debug_manager.handle_cached_checkpoint_logs()
-                            
+
                             cls.handle_decorator_try_catch_throw(
                                 exception
                             )
@@ -243,7 +246,7 @@ def _allocate():
                             return False
 
                         debug_manager.handle_cached_checkpoint_logs()
-                        
+
                         return result
 
                     return wrapper
@@ -252,7 +255,7 @@ def _allocate():
                     @_functools().wraps(method)
                     def wrapper(*args, **kwargs):
                         result = True
-                        
+
                         try:
                             result = method(*args, **kwargs) and result
 
@@ -262,7 +265,7 @@ def _allocate():
                             )
 
                             return False
-                        
+
                         return result
 
                     return wrapper
@@ -270,7 +273,10 @@ def _allocate():
             return decorator
 
         @classmethod
-        def apply_method_decorator(cls, decorator_kwargs={}):
+        def apply_method_decorator(cls, decorator_kwargs=None):
+            if not decorator_kwargs:
+                decorator_kwargs = {}
+
             cls.throw_if_invalid_instance(
                 decorator_kwargs,
                 (dict)
@@ -281,7 +287,7 @@ def _allocate():
                     .read_singleton()
             )
 
-            def decorator(method):                
+            def decorator(method):
                 if (
                     internals_configuration_manager
                         .is_debugging_enabled(
@@ -294,7 +300,7 @@ def _allocate():
                     )
                     debug_manager.setup_decorator_checkpoint_state({
                         "decorator_kwargs": decorator_kwargs,
-                        "checkpoint_reference": method,   
+                        "checkpoint_reference": method,
                     })
 
                     @_functools().wraps(method)
@@ -362,15 +368,15 @@ def _allocate():
                 raise exception
 
             else:
-                decorator_try_catch_throw_type = (
+                try_catch_throw_type = (
                     internals_configuration_manager
                         .read_decorator_try_catch_throw_type()
                 )
-                internals_configuration_filesystem_path = (
+                configuration_filesystem_path = (
                     internals_configuration_manager
                         .read_internals_configuration_filesystem_path()
                 )
-                internals_runtime_mode_configuration_filesystem_path = (
+                runtime_mode_configuration_filesystem_path = (
                     internals_configuration_manager
                         .read_internals_runtime_mode_configuration_filesystem_path()
                 )
@@ -383,7 +389,7 @@ def _allocate():
                         .is_styling_supported()
                 )
 
-                match decorator_try_catch_throw_type:
+                match try_catch_throw_type:
                     case "exception":
                         print(exception)
                         return True
@@ -392,14 +398,17 @@ def _allocate():
                         message = (
                             f"Error: Something went wrong ..."
                             f"\n\n"
-                            f"- Inspect '{internals_configuration_filesystem_path}'.\n"
+                            f"- Inspect "
+                            f"'{configuration_filesystem_path}'.\n"
                             f"- Set 'runtime.mode' to 'debug'.\n"
-                            f"- Inspect '{internals_runtime_mode_configuration_filesystem_path}'.\n"
-                            f"- Set 'debug.is_enabled' and 'debug.log.is_enabled' to 'true'.\n"
+                            f"- Inspect "
+                            f"'{runtime_mode_configuration_filesystem_path}'.\n"
+                            f"- Set 'debug.is_enabled' and "
+                            f"'debug.log.is_enabled' to 'true'.\n"
                             f"- Relaunch the program.\n"
                         )
 
-                        print(                            
+                        print(
                             f"\033[31m\n"
                             f"{message}"
                             f"\033[0m"
@@ -410,12 +419,12 @@ def _allocate():
 
                     case _:
                         redundant_implementation_manager.throw_if_not_collection_item(
-                            decorator_try_catch_throw_type,
+                            try_catch_throw_type,
                             valid_throw_output_types
                         )
 
             return True
-              
+
 
     _AbstractManager = __AbstractManager
     _allocate = lambda: None

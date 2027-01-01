@@ -77,9 +77,7 @@ build-backend = "hatchling.build"
 
 
 [tool.pytest.ini_options]
-pythonpath = [
-    "."
-]
+pythonpath = []
 python_files = [
     "test_*.py"
 ]
@@ -261,7 +259,7 @@ v1-build-local-install = """
 """
 
 v1-archive-output = """
-    python3 -c "import shutil,sys; shutil.copytree(sys.argv[1], sys.argv[2], dirs_exist_ok=True)" output archive/v1.0.0a1/2026-12-30T09-50-51.359665420+08-00
+    python3 -c "import shutil,sys; shutil.copytree(sys.argv[1], sys.argv[2], dirs_exist_ok=True)" output archive/v1.0.0a1/2027-01-01T10-51-58.990417837+08-00
 """
 
 v1-test-check-and-apply-format = """
@@ -273,11 +271,76 @@ v1-test-check-and-apply-lint = """
 """
 
 v1-test-run-unit = """
+    ../../../.././.venv/bin/python -m pytest --rootdir='.' -vv --cov --cov-branch --cov-report=term-missing --cov-report=html:\"output/test/unit/html\" --cov-report=xml:\"output/test/unit/coverage.xml\" --cov-report=json:\"output/test/unit/coverage.json\" --junitxml=\"output/test/unit/junit.xml\"
+"""
+
+v1-test-pre-1-smoke-imports-pre-allocated = """
+    python3 -c "import shutil,sys; [shutil.rmtree(p, ignore_errors=True) for p in sys.argv[1:]]" test/qlogicae_solutils/v1/smoke/imports/pre_allocated/environment/qlogicae_solutils
+"""
+
+v1-test-pre-2-smoke-imports-pre-allocated = """
+    python3 -c "import pathlib,sys; [pathlib.Path(p).mkdir(parents=True, exist_ok=True) for p in sys.argv[1:]]" test/qlogicae_solutils/v1/smoke/imports/pre_allocated/environment
+"""
+
+v1-test-pre-3-smoke-imports-pre-allocated = """
+    python3 -c "import shutil,sys; shutil.copytree(sys.argv[1], sys.argv[2], dirs_exist_ok=True)" qlogicae_solutils test/qlogicae_solutils/v1/smoke/imports/pre_allocated/environment/qlogicae_solutils
+"""
+
+v1-test-pre-1-smoke-imports-pre-allocated-qlogicae-cor-v3 = """
+    python3 -c "import shutil,sys; shutil.copy2(sys.argv[1], sys.argv[2])" test/qlogicae_solutils/v1/smoke/imports/pre_allocated/test_qlogicae_cor_v3.py test/qlogicae_solutils/v1/smoke/imports/pre_allocated/environment/qlogicae_solutils/v1/test_qlogicae_cor_v3.py
+"""
+
+v1-test-pre-1-smoke-imports-pre-allocated-qlogicae-solutils-v1 = """
+    python3 -c "import shutil,sys; shutil.copy2(sys.argv[1], sys.argv[2])" test/qlogicae_solutils/v1/smoke/imports/pre_allocated/test_qlogicae_solutils_v1.py test/qlogicae_solutils/v1/smoke/imports/pre_allocated/environment/qlogicae_solutils/v1/test_qlogicae_solutils_v1.py
+"""
+
+v1-test-on-1-smoke-imports-pre-allocated-qlogicae-cor-v3 = """
+    python3 -m test_qlogicae_cor_v3
+"""
+
+# python3 -m test_qlogicae_cor_v3
+
+v1-test-on-1-smoke-imports-pre-allocated-qlogicae-solutils-v1 = """
+    python3 -m test_qlogicae_solutils_v1
     
 """
 
-v1-test-run-smoke = """
-    pytest -vv test/qlogicae_solutils/v1/smoke/test_imports.py
+# python3 -m test_qlogicae_solutils_v1
+
+v1-test-post-1-smoke-imports-pre-allocated = """
+    python3 -c "import shutil,sys; [shutil.rmtree(p, ignore_errors=True) for p in sys.argv[1:]]" test/qlogicae_solutils/v1/smoke/imports/pre_allocated/environment/qlogicae_solutils
+"""
+
+v1-test-pre-1-smoke-imports-non-pre-allocated = """
+    python3 -c "import shutil,sys; [shutil.rmtree(p, ignore_errors=True) for p in sys.argv[1:]]" test/qlogicae_solutils/v1/smoke/imports/non_pre_allocated/environment/qlogicae_solutils
+"""
+
+v1-test-pre-2-smoke-imports-non-pre-allocated = """
+    python3 -c "import pathlib,sys; [pathlib.Path(p).mkdir(parents=True, exist_ok=True) for p in sys.argv[1:]]" test/qlogicae_solutils/v1/smoke/imports/non_pre_allocated/environment
+"""
+
+v1-test-pre-3-smoke-imports-non-pre-allocated = """
+    python3 -c "import shutil,sys; shutil.copytree(sys.argv[1], sys.argv[2], dirs_exist_ok=True)" qlogicae_solutils test/qlogicae_solutils/v1/smoke/imports/non_pre_allocated/environment/qlogicae_solutils
+"""
+
+v1-test-pre-1-smoke-imports-non-pre-allocated-qlogicae-cor-v3 = """
+    python3 -c "import shutil,sys; shutil.copy2(sys.argv[1], sys.argv[2])" test/qlogicae_solutils/v1/smoke/imports/non_pre_allocated/test_qlogicae_cor_v3.py test/qlogicae_solutils/v1/smoke/imports/non_pre_allocated/environment/qlogicae_solutils/v1/test_qlogicae_cor_v3.py
+"""
+
+v1-test-pre-1-smoke-imports-non-pre-allocated-qlogicae-solutils-v1 = """
+    python3 -c "import shutil,sys; shutil.copy2(sys.argv[1], sys.argv[2])" test/qlogicae_solutils/v1/smoke/imports/non_pre_allocated/test_qlogicae_solutils_v1.py test/qlogicae_solutils/v1/smoke/imports/non_pre_allocated/environment/qlogicae_solutils/v1/test_qlogicae_solutils_v1.py
+"""
+
+v1-test-on-1-smoke-imports-non-pre-allocated-qlogicae-cor-v3 = """
+    python3 -m test_qlogicae_cor_v3
+"""
+
+v1-test-on-1-smoke-imports-non-pre-allocated-qlogicae-solutils-v1 = """
+    python3 -m test_qlogicae_solutils_v1
+"""
+
+v1-test-post-1-smoke-imports-non-pre-allocated = """
+    python3 -c "import shutil,sys; [shutil.rmtree(p, ignore_errors=True) for p in sys.argv[1:]]" test/qlogicae_solutils/v1/smoke/imports/non_pre_allocated/environment/qlogicae_solutils
 """
 
 v1-test-run-e2e = """

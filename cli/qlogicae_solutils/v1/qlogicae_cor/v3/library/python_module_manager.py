@@ -18,7 +18,7 @@ def _allocate():
 
     class __PythonModuleManager(AbstractManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__()
 

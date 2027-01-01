@@ -19,7 +19,7 @@ def _allocate():
 
     class __ScriptProcessManager(AbstractManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__()
 
@@ -158,6 +158,10 @@ def _allocate():
                     )
 
                 case _:
+                    script_process_plugin_data_manager = (
+                        _ScriptProcessPluginDataManager()
+                            .read_singleton()
+                    )
                     valid_script_process_types = (
                         script_process_plugin_data_manager
                             .read_valid_script_process_types()

@@ -19,7 +19,7 @@ def _allocate():
 
     class __JsonFileIoManager(AbstractManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__()
 

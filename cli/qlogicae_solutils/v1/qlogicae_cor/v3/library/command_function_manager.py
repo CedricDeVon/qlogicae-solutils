@@ -16,7 +16,7 @@ def _allocate():
 
     class __CommandFunctionManager(AbstractManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             self.construct()
 
@@ -44,7 +44,7 @@ def _allocate():
             return True
 
         @AbstractManager().apply_method_decorator()
-        def is_function_found(self, target):            
+        def is_function_found(self, target):
             self.throw_if_invalid_instance(target, (str))
             self.throw_if_undefined(target)
 

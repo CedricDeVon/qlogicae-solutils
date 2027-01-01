@@ -43,7 +43,7 @@ def _allocate():
                             is_member_callable=True,
                         )
                 )
-                
+
             return True
 
         @AbstractPluginDataManager().apply_method_decorator()
@@ -92,7 +92,7 @@ def _allocate():
         @AbstractPluginDataManager().apply_method_decorator()
         def write_selected_time_zone_type(self, value):
             self.throw_if_invalid_instance(value, (str))
-            
+
             return (
                 self.write_one_data(
                     ("options", "selected_time_zone_type",),

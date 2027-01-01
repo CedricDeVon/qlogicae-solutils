@@ -13,7 +13,7 @@ def _allocate():
 
     class __TextEncodingPluginDataManager(AbstractPluginDataManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__({
                 "sub_root_key_path": "text_encoding"
@@ -45,7 +45,7 @@ def _allocate():
         @AbstractPluginDataManager().apply_method_decorator()
         def write_selected_encoding_type(self, value):
             self.throw_if_invalid_instance(value, (str))
-            
+
             return (
                 self.write_one_data(
                     ("options", "selected_encoding_type",),

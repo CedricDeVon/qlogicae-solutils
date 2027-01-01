@@ -16,7 +16,7 @@ def _allocate():
 
     class __TextIoPluginManager(AbstractPluginManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__()
 
@@ -39,7 +39,7 @@ def _allocate():
                         .read_singleton()
                         .import_module(
                             path="qlogicae_cor.v3.library.text_io_plugin_data_manager",
-                            member="TextIoPluginataManager",
+                            member="TextIoPluginDataManager",
                             is_member_callable=True,
                         )
                 )

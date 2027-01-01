@@ -16,7 +16,7 @@ def _allocate():
 
     class __ObjectMergeManager(AbstractManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__()
 

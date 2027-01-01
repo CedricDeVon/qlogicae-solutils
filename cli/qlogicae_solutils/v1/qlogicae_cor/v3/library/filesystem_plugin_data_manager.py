@@ -17,7 +17,7 @@ def _allocate():
 
     class __FilesystemPluginDataManager(AbstractPluginDataManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__({
                 "sub_root_key_path": "filesystem"

@@ -12,7 +12,7 @@ def _allocate():
 
     class __HttpManager(AbstractManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__()
 

@@ -16,7 +16,7 @@ def _allocate():
 
     class __FilesystemNavigationPluginManager(AbstractPluginManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__()
 

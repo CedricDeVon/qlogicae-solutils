@@ -17,7 +17,7 @@ def _allocate():
 
     class __FileIoManager(AbstractManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__()
 
@@ -73,7 +73,7 @@ def _allocate():
         @AbstractManager().apply_method_decorator()
         def write_file(self, file_path, data, encoding=None):
             self.throw_if_invalid_instance(file_path, (str, _pathlib().Path))
-            
+
             path = _pathlib().Path(file_path)
 
             path.parent.mkdir(

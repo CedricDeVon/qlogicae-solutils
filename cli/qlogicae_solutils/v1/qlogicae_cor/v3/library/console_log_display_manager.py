@@ -19,7 +19,7 @@ def _allocate():
 
     class __ConsoleLogDisplayManager(AbstractManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__()
 
@@ -80,7 +80,7 @@ def _allocate():
             )
             if not message:
                 return True
-            
+
             console_theme_plugin_data_manager = (
                 _ConsoleThemePluginDataManager()
                     .read_singleton()
@@ -106,16 +106,8 @@ def _allocate():
                 kwargs.get("log_level", "info") or "info"
             )
             self.throw_if_invalid_instance(log_level, (str))
-            self.throw_if_undefined(log_level)        
+            self.throw_if_undefined(log_level)
 
-            ansi_manager = (
-                _AnsiManager()
-                    .read_singleton()
-            )
-            ansi_plugin_data_manager = (
-                _AnsiPluginDataManager()
-                    .read_singleton()
-            )
             options = (
                 console_log_display_plugin_data_manager
                     .read_theme_option(

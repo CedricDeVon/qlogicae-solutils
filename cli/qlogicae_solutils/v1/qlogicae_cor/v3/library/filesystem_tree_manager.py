@@ -18,7 +18,7 @@ def _allocate():
 
     class __FilesystemTreeManager(AbstractManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__()
 
@@ -120,12 +120,21 @@ def _allocate():
             parent_path,
             options,
         ):
-            self.throw_if_invalid_instance(parent_path, (str, _pathlib().Path))
-            self.throw_if_invalid_instance(options, (_FolderEntityFilesystemTreeSetupOptions()))
-            
+            self.throw_if_invalid_instance(
+                parent_path,
+                (str, _pathlib().Path)
+            )
+            self.throw_if_invalid_instance(
+                options,
+                (_FolderEntityFilesystemTreeSetupOptions())
+            )
+
             path = _pathlib().Path(parent_path)
 
-            self.throw_if_invalid(not path.exists(), f"path '{path}' does not exist")
+            self.throw_if_invalid(
+                not path.exists(),
+                f"path '{path}' does not exist"
+            )
 
             path.mkdir(
                 parents=True,

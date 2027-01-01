@@ -17,7 +17,7 @@ def _allocate():
 
     class __MacrosPluginDataManager(AbstractPluginDataManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__({
                 "sub_root_key_path": "macros"
@@ -140,7 +140,7 @@ def _allocate():
         @AbstractPluginDataManager().apply_method_decorator()
         def write_selected_macros_pattern(self, value):
             # self.throw_if_invalid_instance(value, (_re(),))
-            
+
             return (
                 self.write_one_data(
                     ("options", "selected_macros_pattern",),

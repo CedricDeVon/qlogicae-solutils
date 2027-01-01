@@ -16,7 +16,7 @@ def _allocate():
 
     class __HardwarePluginDataManager(AbstractPluginDataManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__({
                 "sub_root_key_path": "hardware"
@@ -110,7 +110,7 @@ def _allocate():
         @AbstractPluginDataManager().apply_method_decorator()
         def write_instruction_architecture_type(self, value):
             self.throw_if_invalid_instance(value, (str))
-            
+
             return (
                 self.write_one_data(
                     ("options", "instruction_architecture_type",),

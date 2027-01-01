@@ -18,7 +18,7 @@ def _allocate():
 
     class __FilesystemNavigationManager(AbstractManager()):
         __slots__ = ()
-        
+
         def __init__(self):
             super().__init__()
 
@@ -62,7 +62,7 @@ def _allocate():
         @AbstractManager().apply_method_decorator()
         def navigate(self, filesystem_path):
             self.throw_if_invalid_instance(filesystem_path, (str, _pathlib().Path))
-               
+
             filesystem_navigation_plugin_data_manager = (
                 _FilesystemNavigationPluginDataManager()
                     .read_singleton()
